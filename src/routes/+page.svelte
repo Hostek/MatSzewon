@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { invoke } from "@tauri-apps/api/core"
     import Problem from "../components/Problem.svelte"
 
     const problems = []
@@ -12,6 +13,16 @@
         <button>Export</button>
         <button>change template</button>
         <button>add problem</button>
+        <button
+            on:click={async () => {
+                try {
+                    const e = await invoke("load_problems")
+                    console.warn({ e })
+                } catch (error) {
+                    console.error(error)
+                }
+            }}>dev</button
+        >
     </div>
     <hr />
     <div>
