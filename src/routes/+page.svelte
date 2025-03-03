@@ -16,8 +16,9 @@
         <button
             on:click={async () => {
                 try {
-                    const e = await invoke("load_problems")
-                    console.warn({ e })
+                    invoke("save_data", {
+                        data: "some data xd",
+                    })
                 } catch (error) {
                     console.error(error)
                 }

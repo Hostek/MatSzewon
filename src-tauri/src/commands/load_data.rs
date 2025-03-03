@@ -3,12 +3,12 @@ use serde::{Deserialize, Serialize};
 use tauri_plugin_dialog::DialogExt;
 
 #[derive(Debug, Serialize, Deserialize)]
-struct ProblemsData {
+pub struct ProblemsData {
     problems: Vec<Problem>,
 }
 
 #[tauri::command]
-pub async fn load_problems(app: tauri::AppHandle) -> Result<Vec<Problem>, String> {
+pub async fn load_data(app: tauri::AppHandle) -> Result<ProblemsData, String> {
     // Use a channel to bridge the callback-based API with async/await
     let (tx, rx) = tokio::sync::oneshot::channel();
 
@@ -38,5 +38,5 @@ pub async fn load_problems(app: tauri::AppHandle) -> Result<Vec<Problem>, String
     let problems_data: ProblemsData =
         serde_json::from_str(&file_content).map_err(|e| format!("Failed to parse JSON: {}", e))?;
 
-    Ok(problems_data.problems)
+    Ok(problems_data)
 }
