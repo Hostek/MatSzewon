@@ -1,0 +1,19 @@
+{
+    "problems": [
+        {
+            "problem_statement": "1",
+            "answer": "2",
+            "images": [],
+            "variables": [{ "var_name": "var1", "var_value": "var_v_test" }]
+        },
+        {
+            "problem_statement": "2",
+            "answer": "3",
+            "images": [],
+            "variables": [
+                { "var_name": "var1", "var_value": "var_v_test" },
+                { "var_name": "var2", "var_value": "var_v_test" }
+            ]
+        }
+    ]
+}
