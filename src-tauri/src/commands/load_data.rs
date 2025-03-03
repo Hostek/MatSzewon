@@ -1,14 +1,9 @@
-use crate::commands::models::Problem;
-use serde::{Deserialize, Serialize};
+use crate::commands::models::JsonData;
 use tauri_plugin_dialog::DialogExt;
 
-#[derive(Debug, Serialize, Deserialize)]
-pub struct ProblemsData {
-    problems: Vec<Problem>,
-}
-
 #[tauri::command]
-pub async fn load_data(app: tauri::AppHandle) -> Result<ProblemsData, String> {
+#[allow(dead_code)]
+pub async fn load_data(app: tauri::AppHandle) -> Result<JsonData, String> {
     // Use a channel to bridge the callback-based API with async/await
     let (tx, rx) = tokio::sync::oneshot::channel();
 
@@ -16,7 +11,6 @@ pub async fn load_data(app: tauri::AppHandle) -> Result<ProblemsData, String> {
         .file()
         .add_filter("JSON", &["json"])
         .pick_file(move |file_path| {
-            // <-- Add closure argument
             let result = match file_path {
                 Some(f) => f
                     .into_path()
@@ -31,11 +25,10 @@ pub async fn load_data(app: tauri::AppHandle) -> Result<ProblemsData, String> {
         .await
         .map_err(|_| "Dialog closed unexpectedly".to_string())??;
 
-    // Rest of your file reading logic...
     let file_content =
         std::fs::read_to_string(&file_path).map_err(|e| format!("Failed to read file: {}", e))?;
 
-    let problems_data: ProblemsData =
+    let problems_data: JsonData =
         serde_json::from_str(&file_content).map_err(|e| format!("Failed to parse JSON: {}", e))?;
 
     Ok(problems_data)

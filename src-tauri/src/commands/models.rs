@@ -23,3 +23,9 @@ pub struct Problem {
     images: Vec<Image>,
     variables: Vec<Variable>,
 }
+
+#[derive(Debug, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct JsonData {
+    problems: Vec<Problem>,
+}
