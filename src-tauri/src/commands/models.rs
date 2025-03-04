@@ -18,6 +18,7 @@ pub struct Variable {
 #[derive(Debug, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct Problem {
+    id: String,
     problem_statement: String,
     answer: String,
     images: Vec<Image>,

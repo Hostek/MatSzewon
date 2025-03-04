@@ -2,4 +2,4 @@
 import type { Image } from "./Image";
 import type { Variable } from "./Variable";
 
-export type Problem = { problem_statement: string, answer: string, images: Array<Image>, variables: Array<Variable>, };
+export type Problem = { id: string, problem_statement: string, answer: string, images: Array<Image>, variables: Array<Variable>, };
