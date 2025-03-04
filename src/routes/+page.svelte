@@ -1,8 +1,17 @@
 <script lang="ts">
     import { invoke } from "@tauri-apps/api/core"
     import Problem from "../components/Problem.svelte"
+    import type { JsonData } from "../../src-tauri/bindings/JsonData"
+    import { problems } from "../lib/stores/problems"
 
-    const problems = []
+    async function fetch_problems() {
+        try {
+            const res = (await invoke("load_data")) as JsonData
+            problems.set(res.problems)
+        } catch (error) {
+            console.error(error)
+        }
+    }
 </script>
 
 <main class="ubuntu-mono-regular">
@@ -15,19 +24,15 @@
         <button>add problem</button>
         <button
             on:click={async () => {
-                try {
-                    invoke("save_data", {
-                        data: "some data xd",
-                    })
-                } catch (error) {
-                    console.error(error)
-                }
+                fetch_problems()
             }}>dev</button
         >
     </div>
     <hr />
     <div>
-        <Problem />
+        {#each $problems as problem}
+            <Problem statement={problem.problem_statement} />
+        {/each}
     </div>
 </main>
 
