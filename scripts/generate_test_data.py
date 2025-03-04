@@ -3,18 +3,15 @@ import random
 import string
 
 def random_string(length=10):
-    """Generate a random alphanumeric string."""
     return ''.join(random.choices(string.ascii_letters + string.digits, k=length))
 
 def generate_problem():
-    """Generate a problem dictionary with random values."""
-    # Randomly choose how many variables and images to include (between 1 and 3)
     num_vars = random.randint(1, 6)
     num_images = random.randint(1, 2)
     
     problem = {
         "problem_statement": random_string(20),
-        "id": "",  # explicitly an empty string
+        "id": "",  
         "answer": random_string(10),
         "variables": [
             {
@@ -33,7 +30,6 @@ def generate_problem():
     }
     return problem
 
-# Create three JSON files with the generated data
 for i in range(1, 4):
     data = {"problems": [generate_problem() for _ in range(1,70)]}
     filename = f"./test1/test{i}.json"
