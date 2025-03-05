@@ -1,0 +1,30 @@
+import type { Image } from "../../src-tauri/bindings/Image"
+import type { JsonData } from "../../src-tauri/bindings/JsonData"
+import type { Problem } from "../../src-tauri/bindings/Problem"
+import type { Variable } from "../../src-tauri/bindings/Variable"
+export type names = `load_data` | `load_tex` | `save_data`
+export type CommandArgs = {
+    load_data: {}
+    load_tex: {}
+    save_data: { data: string; default_name?: string }
+}
+
+export type CommandReturn = {
+    load_data: JsonData
+    load_tex: string
+    save_data: void
+}
+
+export type CommandFunction<T extends names> = (
+    args: CommandArgs[T]
+) => CommandReturn[T]
+
+export type ThirdParam<T extends (...args: any) => any> = Parameters<T>[2]
+import { invoke } from "@tauri-apps/api/core"
+export function invoke_typesafe<T extends names>(
+    name: T,
+    args: CommandArgs[T],
+    options?: ThirdParam<typeof invoke>
+): Promise<CommandReturn[T]> {
+    return invoke(name, args, options)
+}

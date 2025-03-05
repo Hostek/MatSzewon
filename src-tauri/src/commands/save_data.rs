@@ -2,6 +2,8 @@ use tauri_plugin_dialog::{DialogExt, Error};
 use tokio::sync::oneshot;
 
 #[tauri::command]
+#[allow(dead_code)]
+// [gen-types-x] save_data void data:string default_name?:string
 pub async fn save_data(
     app: tauri::AppHandle,
     data: String,
@@ -20,7 +22,7 @@ pub async fn save_data(
             // Convert FilePath to PathBuf explicitly
             Some(f) => {
                 Ok(f.into_path()).map_err(|e: Error| format!("Path conversion failed: {}", e))
-            } // <-- This is the key fix
+            }
             None => Err("No file selected".into()),
         };
         let _ = tx.send(result);

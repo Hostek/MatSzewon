@@ -1,0 +1,9 @@
+# Ignore everything
+*
+
+# Allow only .tex files
+!*.tex
+!.gitignore
+
+# Ensure directories are not ignored (so .tex files inside them are included)
+!*/

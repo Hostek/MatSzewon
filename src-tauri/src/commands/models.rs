@@ -18,8 +18,18 @@ pub struct Variable {
 #[derive(Debug, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct Problem {
+    id: String,
     problem_statement: String,
     answer: String,
     images: Vec<Image>,
     variables: Vec<Variable>,
+}
+
+#[derive(Debug, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct JsonData {
+    problems: Vec<Problem>,
+    test_date: String,
+    test_name: String,
+    test_short_name: String,
 }

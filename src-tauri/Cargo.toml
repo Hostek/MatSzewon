@@ -26,4 +26,5 @@ ts-rs = "10.1.0"
 tauri-plugin-dialog = "2"
 tokio = "1.43.0"
 tauri-plugin-fs = "2"
+tauri-plugin-clipboard-manager = "2"
 

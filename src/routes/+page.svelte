@@ -1,8 +1,72 @@
 <script lang="ts">
-    import { invoke } from "@tauri-apps/api/core"
     import Problem from "../components/Problem.svelte"
+    import { data } from "../lib/stores/data"
+    import { v4 } from "uuid"
+    import { invoke_typesafe } from "../gen/commands"
+    import { template } from "$lib/stores/template"
+    import { writeText } from "@tauri-apps/plugin-clipboard-manager"
 
-    const problems = []
+    async function fetch_data() {
+        try {
+            const res = await invoke_typesafe("load_data", {})
+            res.problems = res.problems.map((problem) => {
+                return {
+                    ...problem,
+                    id: v4(),
+                }
+            })
+
+            data.set(res)
+        } catch (error) {
+            console.error(error)
+        }
+    }
+
+    let locally_generated_test = ""
+
+    function gen_test() {
+        if (!$data) return
+
+        const template_arr = $template.split("\n")
+        const problems_iidx = template_arr.findIndex((str) =>
+            str.includes("[START_PROBLEMS]")
+        )
+
+        console.log({ problems_iidx, template_arr })
+
+        const local_problems = $data.problems.map((p, i) => {
+            return `
+            \\problem[]{${i}}
+
+            ${p.problem_statement}
+            `
+        })
+
+        template_arr.splice(problems_iidx + 1, 0, ...local_problems)
+
+        const setup_idx = template_arr.findIndex((str) =>
+            str.includes("START_DEFINE_COMMANDS")
+        )
+        const end_setup_idx = template_arr.findIndex((str) =>
+            str.includes("END_DEFINE_COMMANDS")
+        )
+
+        console.log({ setup_idx, end_setup_idx })
+
+        const setup_arr = [
+            `\\newcommand{\\testdate}{${$data.test_date}}`,
+            `\\newcommand{\\testname}{${$data.test_name}}`,
+            `\\newcommand{\\shorttestname}{${$data.test_short_name}}`,
+        ]
+
+        template_arr.splice(
+            setup_idx + 1,
+            end_setup_idx - setup_idx - 1,
+            ...setup_arr
+        )
+
+        locally_generated_test = template_arr.join("\n")
+    }
 </script>
 
 <main class="ubuntu-mono-regular">
@@ -11,23 +75,55 @@
         <button>New</button>
         <button>Import</button>
         <button>Export</button>
-        <button>change template</button>
+        <button
+            on:click={async () => {
+                const res = await invoke_typesafe("load_tex", {})
+
+                template.set(res)
+            }}>change template</button
+        >
         <button>add problem</button>
         <button
             on:click={async () => {
-                try {
-                    invoke("save_data", {
-                        data: "some data xd",
-                    })
-                } catch (error) {
-                    console.error(error)
-                }
+                await fetch_data()
             }}>dev</button
         >
+        <button
+            on:click={() => {
+                gen_test()
+            }}>gen</button
+        >
+        <!-- {#if locally_generated_test} -->
+        <button
+            on:click={() => {
+                writeText(locally_generated_test)
+            }}
+        >
+            copy to clipboard (generated test)
+        </button>
+        <!-- {/if} -->
     </div>
     <hr />
+    {#if $data}
+        <div>
+            {#each $data.problems as problem}
+                <Problem
+                    statement={problem.problem_statement}
+                    id={problem.id}
+                />
+            {/each}
+        </div>
+    {/if}
     <div>
-        <Problem />
+        dbg:
+        <div>
+            template:
+            {$template.substring(0, 10)} (\dots)
+        </div>
+
+        <code>
+            {locally_generated_test}
+        </code>
     </div>
 </main>
 
