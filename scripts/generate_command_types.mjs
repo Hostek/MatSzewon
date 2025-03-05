@@ -1,6 +1,15 @@
 import fs from "fs"
 import path from "path"
 import { fileURLToPath } from "url"
+import prettier from "prettier"
+import prettier_config from "../.prettierrc.json" with { type: "json" }
+
+// const config: any = {}
+const config = {}
+
+Object.entries(prettier_config).forEach(([k, v]) => {
+    config[k] = v
+})
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -13,7 +22,9 @@ const filenamesWithoutExtensions = files1.map((file) => path.parse(file).name)
 
 console.log({ commandsDir, outputFile })
 
+// const commandTA: { fname: string; freturn: string; fparams: string }[] = []
 const commandTA = []
+// const commandNames: string[] = []
 const commandNames = []
 
 if (!fs.existsSync(commandsDir)) {
@@ -92,7 +103,12 @@ if (!fs.existsSync(outputDir)) {
     fs.mkdirSync(outputDir, { recursive: true })
 }
 
+const outputContent1 = await prettier.format(outputContent, {
+    parser: "typescript",
+    ...config,
+})
+
 // Write the union type to the output file
-fs.writeFileSync(outputFile, outputContent, "utf8")
+fs.writeFileSync(outputFile, outputContent1, "utf8")
 
 console.log(`Generated ${outputFile}`)
