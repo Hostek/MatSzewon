@@ -1,6 +1,7 @@
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
 mod commands;
 use crate::commands::load_data::load_data;
+use crate::commands::load_tex::load_tex;
 use crate::commands::save_data::save_data;
 
 #[tauri::command]
@@ -14,7 +15,9 @@ pub fn run() {
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![greet, load_data, save_data])
+        .invoke_handler(tauri::generate_handler![
+            greet, load_data, save_data, load_tex
+        ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

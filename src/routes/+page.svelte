@@ -1,13 +1,13 @@
 <script lang="ts">
     import Problem from "../components/Problem.svelte"
-    import type { JsonData } from "../../src-tauri/bindings/JsonData"
     import { problems } from "../lib/stores/problems"
     import { v4 } from "uuid"
     import { invoke_typesafe } from "../gen/commands"
+    import { template } from "$lib/stores/template"
 
     async function fetch_problems() {
         try {
-            const res = (await invoke_typesafe("load_data", {})) as JsonData
+            const res = await invoke_typesafe("load_data", {})
             problems.set(
                 res.problems.map((problem) => {
                     return {
@@ -28,11 +28,17 @@
         <button>New</button>
         <button>Import</button>
         <button>Export</button>
-        <button>change template</button>
+        <button
+            on:click={async () => {
+                const res = await invoke_typesafe("load_tex", {})
+
+                template.set(res)
+            }}>change template</button
+        >
         <button>add problem</button>
         <button
             on:click={async () => {
-                fetch_problems()
+                await fetch_problems()
             }}>dev</button
         >
         <button>gen</button>
@@ -42,6 +48,13 @@
         {#each $problems as problem}
             <Problem statement={problem.problem_statement} id={problem.id} />
         {/each}
+    </div>
+    <div>
+        dbg:
+        <div>
+            template:
+            {$template.substring(0, 10)} (\dots)
+        </div>
     </div>
 </main>
 
