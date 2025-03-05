@@ -1,13 +1,13 @@
 <script lang="ts">
-    import { invoke } from "@tauri-apps/api/core"
     import Problem from "../components/Problem.svelte"
     import type { JsonData } from "../../src-tauri/bindings/JsonData"
     import { problems } from "../lib/stores/problems"
     import { v4 } from "uuid"
+    import { invoke_typesafe } from "../gen/commands"
 
     async function fetch_problems() {
         try {
-            const res = (await invoke("load_data")) as JsonData
+            const res = (await invoke_typesafe("load_data", {})) as JsonData
             problems.set(
                 res.problems.map((problem) => {
                     return {
