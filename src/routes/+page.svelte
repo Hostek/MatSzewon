@@ -1,24 +1,71 @@
 <script lang="ts">
     import Problem from "../components/Problem.svelte"
-    import { problems } from "../lib/stores/problems"
+    import { data } from "../lib/stores/data"
     import { v4 } from "uuid"
     import { invoke_typesafe } from "../gen/commands"
     import { template } from "$lib/stores/template"
+    import { writeText } from "@tauri-apps/plugin-clipboard-manager"
 
-    async function fetch_problems() {
+    async function fetch_data() {
         try {
             const res = await invoke_typesafe("load_data", {})
-            problems.set(
-                res.problems.map((problem) => {
-                    return {
-                        ...problem,
-                        id: v4(),
-                    }
-                })
-            )
+            res.problems = res.problems.map((problem) => {
+                return {
+                    ...problem,
+                    id: v4(),
+                }
+            })
+
+            data.set(res)
         } catch (error) {
             console.error(error)
         }
+    }
+
+    let locally_generated_test = ""
+
+    function gen_test() {
+        if (!$data) return
+
+        const template_arr = $template.split("\n")
+        const problems_iidx = template_arr.findIndex((str) =>
+            str.includes("[START_PROBLEMS]")
+        )
+
+        console.log({ problems_iidx, template_arr })
+
+        const local_problems = $data.problems.map((p, i) => {
+            return `
+            \\problem[]{${i}}
+
+            ${p.problem_statement}
+            `
+        })
+
+        template_arr.splice(problems_iidx + 1, 0, ...local_problems)
+
+        const setup_idx = template_arr.findIndex((str) =>
+            str.includes("START_DEFINE_COMMANDS")
+        )
+        const end_setup_idx = template_arr.findIndex((str) =>
+            str.includes("END_DEFINE_COMMANDS")
+        )
+
+        console.log({ setup_idx, end_setup_idx })
+
+        const setup_arr = [
+            `\\newcommand{\\testdate}{${$data.test_date}}`,
+            `\\newcommand{\\testname}{${$data.test_name}}`,
+            `\\newcommand{\\shorttestname}{${$data.test_short_name}}`,
+        ]
+
+        template_arr.splice(
+            setup_idx + 1,
+            end_setup_idx - setup_idx - 1,
+            ...setup_arr
+        )
+
+        locally_generated_test = template_arr.join("\n")
     }
 </script>
 
@@ -38,23 +85,45 @@
         <button>add problem</button>
         <button
             on:click={async () => {
-                await fetch_problems()
+                await fetch_data()
             }}>dev</button
         >
-        <button>gen</button>
+        <button
+            on:click={() => {
+                gen_test()
+            }}>gen</button
+        >
+        <!-- {#if locally_generated_test} -->
+        <button
+            on:click={() => {
+                writeText(locally_generated_test)
+            }}
+        >
+            copy to clipboard (generated test)
+        </button>
+        <!-- {/if} -->
     </div>
     <hr />
-    <div>
-        {#each $problems as problem}
-            <Problem statement={problem.problem_statement} id={problem.id} />
-        {/each}
-    </div>
+    {#if $data}
+        <div>
+            {#each $data.problems as problem}
+                <Problem
+                    statement={problem.problem_statement}
+                    id={problem.id}
+                />
+            {/each}
+        </div>
+    {/if}
     <div>
         dbg:
         <div>
             template:
             {$template.substring(0, 10)} (\dots)
         </div>
+
+        <code>
+            {locally_generated_test}
+        </code>
     </div>
 </main>
 

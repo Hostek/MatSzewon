@@ -1,7 +1,11 @@
-import { problems } from "../stores/problems"
+import { data } from "../stores/data"
 
 export function moveProblemUp(problemId: string) {
-    problems.update((currentProblems) => {
+    data.update((current_data) => {
+        if (!current_data) return current_data
+
+        const currentProblems = current_data.problems
+
         // 1. Create a copy of the array to avoid mutation
         const newProblems = [...currentProblems]
 
@@ -10,7 +14,7 @@ export function moveProblemUp(problemId: string) {
 
         // 3. Check if the element exists and isn't already at the top
         if (currentIndex === -1 || currentIndex === 0) {
-            return newProblems // No change needed
+            return current_data // No change needed
         }
 
         // 4. Swap with previous element using destructuring
@@ -19,6 +23,9 @@ export function moveProblemUp(problemId: string) {
             newProblems[currentIndex - 1],
         ]
 
-        return newProblems
+        return {
+            ...current_data,
+            problems: newProblems,
+        }
     })
 }
