@@ -29,4 +29,7 @@ pub struct Problem {
 #[ts(export)]
 pub struct JsonData {
     problems: Vec<Problem>,
+    test_date: String,
+    test_name: String,
+    test_short_name: String,
 }

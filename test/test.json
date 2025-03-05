@@ -15,5 +15,8 @@
                 { "var_name": "var2", "var_value": "var_v_test" }
             ]
         }
-    ]
+    ],
+    "test_date": "\\today",
+    "test_name": "test",
+    "test_short_name": "short name"
 }

@@ -31,7 +31,12 @@ def generate_problem():
     return problem
 
 for i in range(1, 4):
-    data = {"problems": [generate_problem() for _ in range(1,70)]}
+    data = {
+        "problems": [generate_problem() for _ in range(1,70)],
+        "test_date": "\\today",
+        "test_name": random_string(12),
+        "test_short_name": random_string(7)
+    }
     filename = f"./test1/test{i}.json"
     with open(filename, 'w') as f:
         json.dump(data, f, indent=4)

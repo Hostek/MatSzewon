@@ -35,6 +35,7 @@
                 fetch_problems()
             }}>dev</button
         >
+        <button>gen</button>
     </div>
     <hr />
     <div>
