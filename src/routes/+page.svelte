@@ -85,22 +85,28 @@
                     denyButtonText: `Don't save`,
                     icon: "warning",
                     theme: "dark",
-                }).then((result) => {
+                }).then(async (result) => {
+                    function f() {
+                        data.set(DEFAULT_DATA)
+                    }
+
                     if (result.isConfirmed) {
+                        await invoke_typesafe("save_data", {
+                            data: JSON.stringify($data),
+                        })
+                        f()
                         Swal.fire({
                             title: "Saved!",
                             icon: "success",
                             theme: "dark",
                         })
                     } else if (result.isDenied) {
+                        f()
                         Swal.fire({
                             title: "Changes are not saved",
                             icon: "info",
                             theme: "dark",
                         })
-                    }
-                    if (result.isConfirmed || result.isDenied) {
-                        data.set(DEFAULT_DATA)
                     }
                 })
             }}>New</button
