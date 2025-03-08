@@ -32,4 +32,5 @@ pub struct JsonData {
     test_date: String,
     test_name: String,
     test_short_name: String,
+    template: String,
 }

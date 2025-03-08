@@ -1,10 +1,11 @@
 <script lang="ts">
-    import Problem from "../components/Problem.svelte"
-    import { data } from "../lib/stores/data"
-    import { v4 } from "uuid"
-    import { invoke_typesafe } from "../gen/commands"
-    import { template } from "$lib/stores/template"
     import { writeText } from "@tauri-apps/plugin-clipboard-manager"
+    import Swal from "sweetalert2"
+    import { v4 } from "uuid"
+    import Problem from "../components/Problem.svelte"
+    import { DEFAULT_DATA, DEFAULT_TEX_FILE } from "../constants"
+    import { invoke_typesafe } from "../gen/commands"
+    import { data } from "../lib/stores/data"
 
     async function fetch_data() {
         try {
@@ -25,9 +26,11 @@
     let locally_generated_test = ""
 
     function gen_test() {
-        if (!$data) return
+        if ($data.template === "default") {
+            data.update((prev) => ({ ...prev, template: DEFAULT_TEX_FILE }))
+        }
 
-        const template_arr = $template.split("\n")
+        const template_arr = $data.template.split("\n")
         const problems_iidx = template_arr.findIndex((str) =>
             str.includes("[START_PROBLEMS]")
         )
@@ -67,32 +70,83 @@
 
         locally_generated_test = template_arr.join("\n")
     }
+
+    function SaveChangesPopup(f: () => void) {
+        Swal.fire({
+            title: "Do you want to save the changes?",
+            showDenyButton: true,
+            showCancelButton: true,
+            confirmButtonText: "Save",
+            denyButtonText: `Don't save`,
+            icon: "warning",
+            theme: "dark",
+        }).then(async (result) => {
+            if (result.isConfirmed) {
+                await invoke_typesafe("save_data", {
+                    data: JSON.stringify($data),
+                })
+                f()
+                Swal.fire({
+                    title: "Saved!",
+                    icon: "success",
+                    theme: "dark",
+                })
+            } else if (result.isDenied) {
+                f()
+                Swal.fire({
+                    title: "Changes are not saved",
+                    icon: "info",
+                    theme: "dark",
+                })
+            }
+        })
+    }
 </script>
 
 <main class="ubuntu-mono-regular">
     <div class="title">MatSzewon</div>
     <div class="btns">
-        <button>New</button>
-        <button>Import</button>
-        <button>Export</button>
+        <button
+            on:click={() => {
+                SaveChangesPopup(() => data.set(DEFAULT_DATA))
+            }}>New</button
+        >
+        <button
+            on:click={async () => {
+                SaveChangesPopup(async () => await fetch_data())
+            }}
+        >
+            Import
+        </button>
+        <button
+            on:click={() => {
+                invoke_typesafe("save_data", {
+                    data: JSON.stringify($data),
+                })
+            }}
+        >
+            Export
+        </button>
         <button
             on:click={async () => {
                 const res = await invoke_typesafe("load_tex", {})
 
-                template.set(res)
-            }}>change template</button
+                data.update((prev) => {
+                    return { ...prev, template: res }
+                })
+            }}
         >
+            Change Template
+        </button>
         <button>add problem</button>
-        <button
-            on:click={async () => {
-                await fetch_data()
-            }}>dev</button
-        >
+        <button> dev </button>
         <button
             on:click={() => {
                 gen_test()
-            }}>gen</button
+            }}
         >
+            gen
+        </button>
         <!-- {#if locally_generated_test} -->
         <button
             on:click={() => {
@@ -118,7 +172,7 @@
         dbg:
         <div>
             template:
-            {$template.substring(0, 10)} (\dots)
+            {$data ? $data.template.substring(0, 10) : ""} (\dots)
         </div>
 
         <code>
