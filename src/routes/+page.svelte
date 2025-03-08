@@ -70,6 +70,37 @@
 
         locally_generated_test = template_arr.join("\n")
     }
+
+    function SaveChangesPopup(f: () => void) {
+        Swal.fire({
+            title: "Do you want to save the changes?",
+            showDenyButton: true,
+            showCancelButton: true,
+            confirmButtonText: "Save",
+            denyButtonText: `Don't save`,
+            icon: "warning",
+            theme: "dark",
+        }).then(async (result) => {
+            if (result.isConfirmed) {
+                await invoke_typesafe("save_data", {
+                    data: JSON.stringify($data),
+                })
+                f()
+                Swal.fire({
+                    title: "Saved!",
+                    icon: "success",
+                    theme: "dark",
+                })
+            } else if (result.isDenied) {
+                f()
+                Swal.fire({
+                    title: "Changes are not saved",
+                    icon: "info",
+                    theme: "dark",
+                })
+            }
+        })
+    }
 </script>
 
 <main class="ubuntu-mono-regular">
@@ -77,43 +108,12 @@
     <div class="btns">
         <button
             on:click={() => {
-                Swal.fire({
-                    title: "Do you want to save the changes?",
-                    showDenyButton: true,
-                    showCancelButton: true,
-                    confirmButtonText: "Save",
-                    denyButtonText: `Don't save`,
-                    icon: "warning",
-                    theme: "dark",
-                }).then(async (result) => {
-                    function f() {
-                        data.set(DEFAULT_DATA)
-                    }
-
-                    if (result.isConfirmed) {
-                        await invoke_typesafe("save_data", {
-                            data: JSON.stringify($data),
-                        })
-                        f()
-                        Swal.fire({
-                            title: "Saved!",
-                            icon: "success",
-                            theme: "dark",
-                        })
-                    } else if (result.isDenied) {
-                        f()
-                        Swal.fire({
-                            title: "Changes are not saved",
-                            icon: "info",
-                            theme: "dark",
-                        })
-                    }
-                })
+                SaveChangesPopup(() => data.set(DEFAULT_DATA))
             }}>New</button
         >
         <button
             on:click={async () => {
-                await fetch_data()
+                SaveChangesPopup(async () => await fetch_data())
             }}
         >
             Import
