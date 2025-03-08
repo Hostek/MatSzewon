@@ -3,7 +3,6 @@
     import { data } from "../lib/stores/data"
     import { v4 } from "uuid"
     import { invoke_typesafe } from "../gen/commands"
-    import { template } from "$lib/stores/template"
     import { writeText } from "@tauri-apps/plugin-clipboard-manager"
 
     async function fetch_data() {
@@ -27,7 +26,7 @@
     function gen_test() {
         if (!$data) return
 
-        const template_arr = $template.split("\n")
+        const template_arr = $data.template.split("\n")
         const problems_iidx = template_arr.findIndex((str) =>
             str.includes("[START_PROBLEMS]")
         )
@@ -73,26 +72,41 @@
     <div class="title">MatSzewon</div>
     <div class="btns">
         <button>New</button>
-        <button>Import</button>
-        <button>Export</button>
+        <button
+            on:click={async () => {
+                await fetch_data()
+            }}
+        >
+            Import
+        </button>
+        <button
+            on:click={() => {
+                invoke_typesafe("save_data", {
+                    data: JSON.stringify($data),
+                })
+            }}
+        >
+            Export
+        </button>
         <button
             on:click={async () => {
                 const res = await invoke_typesafe("load_tex", {})
 
-                template.set(res)
-            }}>change template</button
+                data.update((prev) => {
+                    return { ...prev, template: res }
+                })
+            }}
         >
+            Change Template
+        </button>
         <button>add problem</button>
-        <button
-            on:click={async () => {
-                await fetch_data()
-            }}>dev</button
-        >
+        <button> dev </button>
         <button
             on:click={() => {
                 gen_test()
-            }}>gen</button
-        >
+            }}
+            >gen
+        </button>
         <!-- {#if locally_generated_test} -->
         <button
             on:click={() => {
@@ -118,7 +132,7 @@
         dbg:
         <div>
             template:
-            {$template.substring(0, 10)} (\dots)
+            {$data ? $data.template.substring(0, 10) : ""} (\dots)
         </div>
 
         <code>
