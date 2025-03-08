@@ -4,7 +4,7 @@
     import { v4 } from "uuid"
     import { invoke_typesafe } from "../gen/commands"
     import { writeText } from "@tauri-apps/plugin-clipboard-manager"
-    import { DEFAULT_DATA } from "../constants"
+    import { DEFAULT_DATA, DEFAULT_TEX_FILE } from "../constants"
 
     async function fetch_data() {
         try {
@@ -25,7 +25,9 @@
     let locally_generated_test = ""
 
     function gen_test() {
-        if (!$data) return
+        if ($data.template === "default") {
+            data.update((prev) => ({ ...prev, template: DEFAULT_TEX_FILE }))
+        }
 
         const template_arr = $data.template.split("\n")
         const problems_iidx = template_arr.findIndex((str) =>
@@ -110,7 +112,8 @@
             on:click={() => {
                 gen_test()
             }}
-            >gen
+        >
+            gen
         </button>
         <!-- {#if locally_generated_test} -->
         <button
