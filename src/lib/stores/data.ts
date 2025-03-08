@@ -1,10 +1,5 @@
 import { writable } from "svelte/store"
 import type { JsonData } from "../../../src-tauri/bindings/JsonData"
+import { DEFAULT_DATA } from "../../constants"
 
-export const data = writable<JsonData>({
-    problems: [],
-    template: "",
-    test_date: "",
-    test_name: "",
-    test_short_name: "",
-})
+export const data = writable<JsonData>(DEFAULT_DATA)

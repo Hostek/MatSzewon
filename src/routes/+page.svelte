@@ -4,6 +4,7 @@
     import { v4 } from "uuid"
     import { invoke_typesafe } from "../gen/commands"
     import { writeText } from "@tauri-apps/plugin-clipboard-manager"
+    import { DEFAULT_DATA } from "../constants"
 
     async function fetch_data() {
         try {
@@ -71,7 +72,11 @@
 <main class="ubuntu-mono-regular">
     <div class="title">MatSzewon</div>
     <div class="btns">
-        <button>New</button>
+        <button
+            on:click={() => {
+                data.set(DEFAULT_DATA)
+            }}>New</button
+        >
         <button
             on:click={async () => {
                 await fetch_data()
