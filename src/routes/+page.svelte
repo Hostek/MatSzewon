@@ -1,10 +1,11 @@
 <script lang="ts">
-    import Problem from "../components/Problem.svelte"
-    import { data } from "../lib/stores/data"
-    import { v4 } from "uuid"
-    import { invoke_typesafe } from "../gen/commands"
     import { writeText } from "@tauri-apps/plugin-clipboard-manager"
+    import Swal from "sweetalert2"
+    import { v4 } from "uuid"
+    import Problem from "../components/Problem.svelte"
     import { DEFAULT_DATA, DEFAULT_TEX_FILE } from "../constants"
+    import { invoke_typesafe } from "../gen/commands"
+    import { data } from "../lib/stores/data"
 
     async function fetch_data() {
         try {
@@ -76,7 +77,32 @@
     <div class="btns">
         <button
             on:click={() => {
-                data.set(DEFAULT_DATA)
+                Swal.fire({
+                    title: "Do you want to save the changes?",
+                    showDenyButton: true,
+                    showCancelButton: true,
+                    confirmButtonText: "Save",
+                    denyButtonText: `Don't save`,
+                    icon: "warning",
+                    theme: "dark",
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire({
+                            title: "Saved!",
+                            icon: "success",
+                            theme: "dark",
+                        })
+                    } else if (result.isDenied) {
+                        Swal.fire({
+                            title: "Changes are not saved",
+                            icon: "info",
+                            theme: "dark",
+                        })
+                    }
+                    if (result.isConfirmed || result.isDenied) {
+                        data.set(DEFAULT_DATA)
+                    }
+                })
             }}>New</button
         >
         <button

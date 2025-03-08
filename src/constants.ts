@@ -1,4 +1,7 @@
-export const DEFAULT_TEX_FILE = await (await fetch("/tex/default.tex")).text()
+// export const DEFAULT_TEX_FILE = await (await fetch("/tex/default.tex")).text()
+import defaultTex from "./tex/default.tex?raw"
+
+export const DEFAULT_TEX_FILE = defaultTex
 
 export const DEFAULT_DATA = {
     problems: [],
