@@ -3,7 +3,6 @@ use tokio::sync::oneshot;
 
 #[tauri::command]
 #[allow(dead_code)]
-// [gen-types-x] save_data void data:string default_name?:string
 pub async fn save_data(
     app: tauri::AppHandle,
     data: String,

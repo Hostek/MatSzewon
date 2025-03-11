@@ -11,7 +11,7 @@
         "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
         "tauri": "tauri",
         "run-dev": "./run-tauri.sh",
-        "gen:commands": "node scripts/generate_command_types.mjs",
+        "gen:commands": "python3 ./scripts/generate_command_types_auto.py ./src-tauri/src/commands && node scripts/generate_command_types.mjs",
         "gen:data": "python3 scripts/generate_test_data.py"
     },
     "license": "MIT",

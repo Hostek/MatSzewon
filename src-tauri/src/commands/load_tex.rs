@@ -2,7 +2,6 @@ use tauri_plugin_dialog::DialogExt;
 
 #[tauri::command]
 #[allow(dead_code)]
-// [gen-types-x] load_tex string
 pub async fn load_tex(app: tauri::AppHandle) -> Result<String, String> {
     let (tx, rx) = tokio::sync::oneshot::channel();
 
