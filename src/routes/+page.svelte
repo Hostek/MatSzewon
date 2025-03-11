@@ -1,6 +1,7 @@
 <script lang="ts">
     import { locally_generated_test } from "$lib/stores/locally_generated_test"
     import Buttons from "../components/Buttons.svelte"
+    import CreateProblemForm from "../components/CreateProblemForm.svelte"
     import Problem from "../components/Problem.svelte"
     import TestMetadata from "../components/TestMetadata.svelte"
     import { data } from "../lib/stores/data"
@@ -11,6 +12,8 @@
     <Buttons />
     <hr />
     <TestMetadata />
+    <hr />
+    <CreateProblemForm />
     <hr />
     {#if $data}
         <div>
