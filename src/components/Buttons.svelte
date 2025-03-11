@@ -99,6 +99,13 @@
             }
         })
     }
+
+    async function import_problem() {
+        const res = await invoke_typesafe("load_problem", {})
+        data.update((prev) => {
+            return { ...prev, problems: [...prev.problems, res] }
+        })
+    }
 </script>
 
 <div class="btns">
@@ -135,6 +142,8 @@
         Change Template
     </button>
     <button>add problem</button>
+    <button on:click={async () => await import_problem()}>import problem</button
+    >
     <button> dev </button>
     <button
         on:click={() => {
