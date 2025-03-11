@@ -1,6 +1,6 @@
-type Variable = { var_name: string; var_value: string }
+import type { Variable } from "../../../src-tauri/bindings/Variable"
 
-function evaluateVariables(variables: Variable[]): Variable[] {
+export function evaluateVariables(variables: Variable[]): Variable[] {
     const variableMap = new Map<string, Variable>()
     for (const v of variables) {
         if (variableMap.has(v.var_name)) {
@@ -20,10 +20,18 @@ function evaluateVariables(variables: Variable[]): Variable[] {
         )
     }
 
+    // return variables.map((v) => ({
+    //     var_name: v.var_name,
+    //     var_value: computedValues.get(v.var_name)!.toString(),
+    // }))
     return variables.map((v) => ({
         var_name: v.var_name,
-        var_value: computedValues.get(v.var_name)!.toString(),
+        var_value: roundTo(computedValues.get(v.var_name)!).toString(),
     }))
+}
+
+function roundTo(num: number, decimals = 10): number {
+    return parseFloat(num.toFixed(decimals))
 }
 
 function buildDependencyMap(
@@ -35,7 +43,7 @@ function buildDependencyMap(
         const dependencies = extractDependencies(v.var_value)
         for (const dep of dependencies) {
             if (!variableMap.has(dep)) {
-                throw new Error(`Variable ${dep} not found for ${v.var_name}`)
+                throw new Error(`Undefined variable: $${dep}`)
             }
         }
         dependencyMap.set(v.var_name, dependencies)
@@ -86,7 +94,10 @@ function topologicalSort(
     }
 
     if (sorted.length !== varNames.length) {
-        throw new Error("Circular dependency detected")
+        const missing = varNames.filter((name) => !sorted.includes(name))
+        throw new Error(
+            `Circular dependency detected involving: ${missing.join(", ")}`
+        )
     }
 
     return sorted.map((name) => variables.find((v) => v.var_name === name)!)
@@ -96,14 +107,17 @@ function evaluateVarValue(
     expr: string,
     computedValues: Map<string, number>
 ): number {
+    // First substitute variables
     const substituted = expr.replace(
         /\$([a-zA-Z_][a-zA-Z0-9_]*)/g,
         (_, name) => {
-            if (!computedValues.has(name))
+            if (!computedValues.has(name)) {
                 throw new Error(`Undefined variable: $${name}`)
+            }
             return computedValues.get(name)!.toString()
         }
     )
+
     return evaluateExpression(substituted, computedValues)
 }
 
@@ -112,20 +126,30 @@ function evaluateExpression(
     computedValues: Map<string, number>
 ): number {
     let currentExpr = expr
+    // First pass: Substitute variables
+    currentExpr = currentExpr.replace(
+        /\$([a-zA-Z_][a-zA-Z0-9_]*)/g,
+        (_, name) => computedValues.get(name)?.toString() ?? ""
+    )
+
+    // Second pass: Evaluate functions
     while (currentExpr.includes("ran(")) {
         currentExpr = currentExpr.replace(
-            /ran\(([^)]*)\)/,
+            /ran\(([^)]*)\)/g,
             (match, argsStr) => {
                 const args = splitArgs(argsStr).map((arg) =>
                     evaluateExpression(arg, computedValues)
                 )
                 if (args.length !== 2)
-                    throw new Error(`ran() requires 2 arguments`)
-                const [a, b] = args
-                return (Math.random() * (b - a) + a).toString()
+                    throw new Error("ran() requires 2 arguments")
+                return (
+                    Math.random() * (args[1] - args[0]) +
+                    args[0]
+                ).toString()
             }
         )
     }
+
     return evaluateMath(currentExpr)
 }
 
@@ -151,20 +175,41 @@ function splitArgs(argsStr: string): string[] {
 function evaluateMath(expr: string): number {
     const tokens = tokenize(expr)
     const postfix = shuntingYard(tokens)
-    return evaluatePostfix(postfix)
+    const result = evaluatePostfix(postfix)
+    return result > Number.MAX_SAFE_INTEGER
+        ? Number(result.toExponential())
+        : result
 }
 
 function tokenize(expr: string): (number | string)[] {
-    const regex = /(-?\d+\.?\d*|[-+*/^()])/g
+    const regex =
+        /(-?\d+\.?\d*([eE][+-]?\d+)?|[-+*/^()]|(?<=\s|^|[+\-*/^(])(-[0-9]))/g
     const tokens: (number | string)[] = []
-    let match
+    let lastTokenType: "number" | "operator" | "paren" = "paren"
 
+    let match
     while ((match = regex.exec(expr))) {
         const token = match[0]
-        if (/^[-+]?\d+\.?\d*$/.test(token)) {
+        if (/^[-+]?\d+\.?\d*([eE][+-]?\d+)?$/.test(token)) {
             tokens.push(parseFloat(token))
-        } else {
+            lastTokenType = "number"
+        } else if (/^[-+*/^]$/.test(token)) {
+            // Handle unary minus
+            if (
+                token === "-" &&
+                (lastTokenType === "operator" || lastTokenType === "paren")
+            ) {
+                tokens.push("u-")
+                lastTokenType = "operator"
+            } else {
+                if (lastTokenType !== "number")
+                    throw new Error(`Invalid operator placement for '${token}'`)
+                tokens.push(token)
+                lastTokenType = "operator"
+            }
+        } else if (token === "(" || token === ")") {
             tokens.push(token)
+            lastTokenType = token === "(" ? "paren" : "number"
         }
     }
     return tokens
@@ -175,27 +220,23 @@ function shuntingYard(tokens: (number | string)[]): (number | string)[] {
     const stack: string[] = []
     const precedence: { [key: string]: number } = {
         "^": 4,
+        "u-": 4, // Unary minus
         "*": 3,
         "/": 3,
         "+": 2,
         "-": 2,
     }
 
-    let prevToken: string | number | null = null
-
     for (const token of tokens) {
         if (typeof token === "number") {
             output.push(token)
-            prevToken = token
         } else if (token === "(") {
             stack.push(token)
-            prevToken = token
         } else if (token === ")") {
             while (stack.length && stack[stack.length - 1] !== "(") {
                 output.push(stack.pop()!)
             }
             stack.pop()
-            prevToken = token
         } else {
             while (
                 stack.length &&
@@ -204,7 +245,6 @@ function shuntingYard(tokens: (number | string)[]): (number | string)[] {
                 output.push(stack.pop()!)
             }
             stack.push(token)
-            prevToken = token
         }
     }
 
@@ -218,10 +258,9 @@ function isHigherPrecedence(
     precedence: { [key: string]: number }
 ): boolean {
     if (op1 === "(") return false
-    return (
-        precedence[op1] > precedence[op2] ||
-        (precedence[op1] === precedence[op2] && op2 !== "^")
-    )
+    const prec1 = precedence[op1] || 0
+    const prec2 = precedence[op2] || 0
+    return prec1 > prec2 || (prec1 === prec2 && op1 !== "^" && op1 !== "u-")
 }
 
 function evaluatePostfix(postfix: (number | string)[]): number {
@@ -230,26 +269,32 @@ function evaluatePostfix(postfix: (number | string)[]): number {
         if (typeof token === "number") {
             stack.push(token)
         } else {
-            const b = stack.pop()!
-            const a = stack.pop()!
-            switch (token) {
-                case "+":
-                    stack.push(a + b)
-                    break
-                case "-":
-                    stack.push(a - b)
-                    break
-                case "*":
-                    stack.push(a * b)
-                    break
-                case "/":
-                    stack.push(a / b)
-                    break
-                case "^":
-                    stack.push(Math.pow(a, b))
-                    break
-                default:
-                    throw new Error(`Unknown operator: ${token}`)
+            if (token === "u-") {
+                const a = stack.pop()!
+                stack.push(-a)
+            } else {
+                const b = stack.pop()!
+                const a = stack.pop()!
+                switch (token) {
+                    case "+":
+                        stack.push(a + b)
+                        break
+                    case "-":
+                        stack.push(a - b)
+                        break
+                    case "*":
+                        stack.push(a * b)
+                        break
+                    case "/":
+                        if (b === 0) throw new Error("Division by zero")
+                        stack.push(a / b)
+                        break
+                    case "^":
+                        stack.push(Math.pow(a, b))
+                        break
+                    default:
+                        throw new Error(`Unknown operator: ${token}`)
+                }
             }
         }
     }

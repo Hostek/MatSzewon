@@ -6,6 +6,7 @@
     import { v4 } from "uuid"
     import { DEFAULT_DATA, DEFAULT_TEX_FILE } from "../constants"
     import { invoke_typesafe } from "../gen/commands"
+    import { evaluateVariables } from "$lib/utils/parseVariables"
 
     async function fetch_data() {
         try {
@@ -148,7 +149,18 @@
     <button>add problem</button>
     <button on:click={async () => await import_problem()}>import problem</button
     >
-    <button> dev </button>
+    <button
+        on:click={() => {
+            console.log({
+                data1: evaluateVariables([
+                    { var_name: "x", var_value: "ran(1, 3)" },
+                    { var_name: "y", var_value: "ran($x * 2, 10)" },
+                ]),
+            })
+        }}
+    >
+        dev
+    </button>
     <button
         on:click={() => {
             gen_test()
