@@ -153,8 +153,7 @@
         on:click={() => {
             console.log({
                 data1: evaluateVariables([
-                    { var_name: "x", var_value: "ran(1, 3)" },
-                    { var_name: "y", var_value: "ran($x * 2, 10)" },
+                    { var_name: "result", var_value: "2 + abc" },
                 ]),
             })
         }}

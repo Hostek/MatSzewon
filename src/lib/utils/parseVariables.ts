@@ -118,7 +118,17 @@ function evaluateVarValue(
         }
     )
 
+    if (substituted.trim() === "") {
+        throw new Error("Empty expression")
+    }
+
     return evaluateExpression(substituted, computedValues)
+}
+
+function getRandomIntInclusive(min: number, max: number) {
+    min = Math.floor(min)
+    max = Math.ceil(max)
+    return Math.floor(Math.random() * (max - min + 1) + min)
 }
 
 function evaluateExpression(
@@ -143,9 +153,10 @@ function evaluateExpression(
                 if (args.length !== 2)
                     throw new Error("ran() requires 2 arguments")
                 return (
-                    Math.random() * (args[1] - args[0]) +
-                    args[0]
-                ).toString()
+                    // Math.random() * (args[1] - args[0]) +
+                    // args[0]
+                    getRandomIntInclusive(args[0], args[1]).toString()
+                )
             }
         )
     }
