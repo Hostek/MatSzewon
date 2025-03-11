@@ -23,6 +23,7 @@
             confirmButtonColor: "#3085d6",
             cancelButtonColor: "#d33",
             confirmButtonText: "Yes, delete it!",
+            theme: "dark",
         }).then((result) => {
             if (result.isConfirmed) {
                 try {
@@ -36,12 +37,14 @@
                         title: "Deleted!",
                         text: "Your file has been deleted.",
                         icon: "success",
+                        theme: "dark",
                     })
                 } catch {
                     Swal.fire({
                         icon: "error",
                         title: "Oops...",
                         text: "Something went wrong!",
+                        theme: "dark",
                     })
                 }
             }

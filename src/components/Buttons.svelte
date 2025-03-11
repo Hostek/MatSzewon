@@ -3,74 +3,12 @@
     import { locally_generated_test } from "$lib/stores/locally_generated_test"
     import { writeText } from "@tauri-apps/plugin-clipboard-manager"
     import Swal from "sweetalert2"
-    import { v4 } from "uuid"
     import { DEFAULT_DATA, DEFAULT_TEX_FILE } from "../constants"
     import { invoke_typesafe } from "../gen/commands"
     import { evaluateVariables } from "$lib/utils/parseVariables"
+    import { fetch_data } from "$lib/utils/fetchData"
 
-    async function fetch_data() {
-        try {
-            const res = await invoke_typesafe("load_data", {})
-            res.problems = res.problems.map((problem) => {
-                return {
-                    ...problem,
-                    id: v4(),
-                }
-            })
-
-            data.set(res)
-        } catch (error) {
-            console.error(error)
-        }
-    }
-
-    function gen_test() {
-        if ($data.template === "default") {
-            data.update((prev) => ({ ...prev, template: DEFAULT_TEX_FILE }))
-        }
-
-        const template_arr = $data.template.split("\n")
-        const problems_iidx = template_arr.findIndex((str) =>
-            str.includes("[START_PROBLEMS]")
-        )
-
-        console.log({ problems_iidx, template_arr })
-
-        const local_problems = $data.problems.map((p, i) => {
-            return `
-            \\problem[]{${i}}
-
-            ${p.problem_statement}
-            `
-        })
-
-        template_arr.splice(problems_iidx + 1, 0, ...local_problems)
-
-        const setup_idx = template_arr.findIndex((str) =>
-            str.includes("START_DEFINE_COMMANDS")
-        )
-        const end_setup_idx = template_arr.findIndex((str) =>
-            str.includes("END_DEFINE_COMMANDS")
-        )
-
-        console.log({ setup_idx, end_setup_idx })
-
-        const setup_arr = [
-            `\\newcommand{\\testdate}{${$data.test_date}}`,
-            `\\newcommand{\\testname}{${$data.test_name}}`,
-            `\\newcommand{\\shorttestname}{${$data.test_short_name}}`,
-        ]
-
-        template_arr.splice(
-            setup_idx + 1,
-            end_setup_idx - setup_idx - 1,
-            ...setup_arr
-        )
-
-        locally_generated_test.set(template_arr.join("\n"))
-    }
-
-    function SaveChangesPopup(f: () => void, t = true) {
+    export function SaveChangesPopup(f: () => void, t = true) {
         if ($data === DEFAULT_DATA && t) {
             f()
             return
@@ -103,6 +41,52 @@
                 })
             }
         })
+    }
+
+    function genTest() {
+        if ($data.template === "default") {
+            data.update((prev) => ({ ...prev, template: DEFAULT_TEX_FILE }))
+        }
+
+        const template_arr = $data.template.split("\n")
+        const problems_iidx = template_arr.findIndex((str) =>
+            str.includes("[START_PROBLEMS]")
+        )
+
+        console.log({ problems_iidx, template_arr })
+
+        const local_problems = $data.problems.map((p, i) => {
+            return `
+    \\problem[]{${i}}
+
+    ${p.problem_statement}
+    `
+        })
+
+        template_arr.splice(problems_iidx + 1, 0, ...local_problems)
+
+        const setup_idx = template_arr.findIndex((str) =>
+            str.includes("START_DEFINE_COMMANDS")
+        )
+        const end_setup_idx = template_arr.findIndex((str) =>
+            str.includes("END_DEFINE_COMMANDS")
+        )
+
+        console.log({ setup_idx, end_setup_idx })
+
+        const setup_arr = [
+            `\\newcommand{\\testdate}{${$data.test_date}}`,
+            `\\newcommand{\\testname}{${$data.test_name}}`,
+            `\\newcommand{\\shorttestname}{${$data.test_short_name}}`,
+        ]
+
+        template_arr.splice(
+            setup_idx + 1,
+            end_setup_idx - setup_idx - 1,
+            ...setup_arr
+        )
+
+        locally_generated_test.set(template_arr.join("\n"))
     }
 
     async function import_problem() {
@@ -162,7 +146,7 @@
     </button>
     <button
         on:click={() => {
-            gen_test()
+            genTest()
         }}
     >
         gen
