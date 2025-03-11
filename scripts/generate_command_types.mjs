@@ -13,29 +13,31 @@ Object.entries(prettier_config).forEach(([k, v]) => {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-const commandsDir = path.join(__dirname, "..", "./src-tauri/src/commands")
 const outputFile = path.join(__dirname, "..", "./src/gen/commands.ts")
 const rsTsTypes = path.join(__dirname, "..", "./src-tauri/bindings")
 
 const files1 = fs.readdirSync(rsTsTypes)
 const filenamesWithoutExtensions = files1.map((file) => path.parse(file).name)
 
-console.log({ commandsDir, outputFile })
+// console.log({ commandsDir, outputFile })
 
 // const commandTA: { fname: string; freturn: string; fparams: string }[] = []
 const commandTA = []
 // const commandNames: string[] = []
 const commandNames = []
 
-if (!fs.existsSync(commandsDir)) {
-    console.error("Directory does not exist:", commandsDir)
-    process.exit(1)
-}
+const commandsDir = path.join(__dirname, "..", "./src/gen/command_types.cjs")
 
-const files = fs.readdirSync(commandsDir)
+// if (!fs.existsSync(commandsDir)) {
+//     console.error("Directory does not exist:", commandsDir)
+//     process.exit(1)
+// }
+
+const files = [commandsDir]
 
 files.forEach((file) => {
-    const filePath = path.join(commandsDir, file)
+    // const filePath = path.join(commandsDir, file)
+    const filePath = file
     if (fs.lstatSync(filePath).isFile()) {
         const content = fs.readFileSync(filePath, "utf8")
         const lines = content.split("\n")

@@ -2,15 +2,17 @@ import type { Image } from "../../src-tauri/bindings/Image"
 import type { JsonData } from "../../src-tauri/bindings/JsonData"
 import type { Problem } from "../../src-tauri/bindings/Problem"
 import type { Variable } from "../../src-tauri/bindings/Variable"
-export type names = `load_data` | `load_tex` | `save_data`
+export type names = `load_data` | `load_problem` | `load_tex` | `save_data`
 export type CommandArgs = {
     load_data: {}
+    load_problem: {}
     load_tex: {}
     save_data: { data: string; default_name?: string }
 }
 
 export type CommandReturn = {
     load_data: JsonData
+    load_problem: Problem
     load_tex: string
     save_data: void
 }

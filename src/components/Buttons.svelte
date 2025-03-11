@@ -1,0 +1,171 @@
+<script lang="ts">
+    import { data } from "$lib/stores/data"
+    import { locally_generated_test } from "$lib/stores/locally_generated_test"
+    import { writeText } from "@tauri-apps/plugin-clipboard-manager"
+    import Swal from "sweetalert2"
+    import { DEFAULT_DATA, DEFAULT_TEX_FILE } from "../constants"
+    import { invoke_typesafe } from "../gen/commands"
+    import { evaluateVariables } from "$lib/utils/parseVariables"
+    import { fetch_data } from "$lib/utils/fetchData"
+
+    export function SaveChangesPopup(f: () => void, t = true) {
+        if ($data === DEFAULT_DATA && t) {
+            f()
+            return
+        }
+        Swal.fire({
+            title: "Do you want to save the changes?",
+            showDenyButton: true,
+            showCancelButton: true,
+            confirmButtonText: "Save",
+            denyButtonText: `Don't save`,
+            icon: "warning",
+            theme: "dark",
+        }).then(async (result) => {
+            if (result.isConfirmed) {
+                await invoke_typesafe("save_data", {
+                    data: JSON.stringify($data),
+                })
+                f()
+                Swal.fire({
+                    title: "Saved!",
+                    icon: "success",
+                    theme: "dark",
+                })
+            } else if (result.isDenied) {
+                f()
+                Swal.fire({
+                    title: "Changes are not saved",
+                    icon: "info",
+                    theme: "dark",
+                })
+            }
+        })
+    }
+
+    function genTest() {
+        if ($data.template === "default") {
+            data.update((prev) => ({ ...prev, template: DEFAULT_TEX_FILE }))
+        }
+
+        const template_arr = $data.template.split("\n")
+        const problems_iidx = template_arr.findIndex((str) =>
+            str.includes("[START_PROBLEMS]")
+        )
+
+        console.log({ problems_iidx, template_arr })
+
+        const local_problems = $data.problems.map((p, i) => {
+            return `
+    \\problem[]{${i}}
+
+    ${p.problem_statement}
+    `
+        })
+
+        template_arr.splice(problems_iidx + 1, 0, ...local_problems)
+
+        const setup_idx = template_arr.findIndex((str) =>
+            str.includes("START_DEFINE_COMMANDS")
+        )
+        const end_setup_idx = template_arr.findIndex((str) =>
+            str.includes("END_DEFINE_COMMANDS")
+        )
+
+        console.log({ setup_idx, end_setup_idx })
+
+        const setup_arr = [
+            `\\newcommand{\\testdate}{${$data.test_date}}`,
+            `\\newcommand{\\testname}{${$data.test_name}}`,
+            `\\newcommand{\\shorttestname}{${$data.test_short_name}}`,
+        ]
+
+        template_arr.splice(
+            setup_idx + 1,
+            end_setup_idx - setup_idx - 1,
+            ...setup_arr
+        )
+
+        locally_generated_test.set(template_arr.join("\n"))
+    }
+
+    async function import_problem() {
+        const res = await invoke_typesafe("load_problem", {})
+        data.update((prev) => {
+            return { ...prev, problems: [...prev.problems, res] }
+        })
+    }
+</script>
+
+<div class="btns">
+    <button
+        on:click={() => {
+            SaveChangesPopup(() => data.set(DEFAULT_DATA))
+        }}>New</button
+    >
+    <button
+        on:click={async () => {
+            SaveChangesPopup(async () => await fetch_data())
+        }}
+    >
+        Import
+    </button>
+    <button
+        on:click={() => {
+            invoke_typesafe("save_data", {
+                data: JSON.stringify($data),
+            })
+        }}
+    >
+        Export
+    </button>
+    <button
+        on:click={async () => {
+            const res = await invoke_typesafe("load_tex", {})
+
+            data.update((prev) => {
+                return { ...prev, template: res }
+            })
+        }}
+    >
+        Change Template
+    </button>
+    <button>add problem</button>
+    <button on:click={async () => await import_problem()}>import problem</button
+    >
+    <button
+        on:click={() => {
+            console.log({
+                data1: evaluateVariables([
+                    { var_name: "result", var_value: "2 + abc" },
+                ]),
+            })
+        }}
+    >
+        dev
+    </button>
+    <button
+        on:click={() => {
+            genTest()
+        }}
+    >
+        gen
+    </button>
+    <!-- {#if locally_generated_test} -->
+    <button
+        on:click={() => {
+            writeText($locally_generated_test)
+        }}
+    >
+        copy to clipboard (generated test)
+    </button>
+    <!-- {/if} -->
+</div>
+
+<style lang="scss">
+    .btns {
+        button {
+            font-size: 2rem;
+        }
+    }
+</style>

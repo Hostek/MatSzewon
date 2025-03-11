@@ -3,7 +3,6 @@ use tauri_plugin_dialog::DialogExt;
 
 #[tauri::command]
 #[allow(dead_code)]
-// [gen-types-x] load_data JsonData
 pub async fn load_data(app: tauri::AppHandle) -> Result<JsonData, String> {
     // Use a channel to bridge the callback-based API with async/await
     let (tx, rx) = tokio::sync::oneshot::channel();

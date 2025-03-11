@@ -1,5 +1,6 @@
 // commands/mod.rs
 pub mod load_data;
+pub mod load_problem;
 pub mod load_tex;
 pub mod models;
 pub mod save_data;
