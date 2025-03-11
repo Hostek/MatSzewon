@@ -2,12 +2,15 @@
     import { locally_generated_test } from "$lib/stores/locally_generated_test"
     import Buttons from "../components/Buttons.svelte"
     import Problem from "../components/Problem.svelte"
+    import TestMetadata from "../components/TestMetadata.svelte"
     import { data } from "../lib/stores/data"
 </script>
 
 <main class="ubuntu-mono-regular">
     <div class="title">MatSzewon</div>
     <Buttons />
+    <hr />
+    <TestMetadata />
     <hr />
     {#if $data}
         <div>
