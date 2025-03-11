@@ -69,7 +69,11 @@
         locally_generated_test.set(template_arr.join("\n"))
     }
 
-    function SaveChangesPopup(f: () => void) {
+    function SaveChangesPopup(f: () => void, t = true) {
+        if ($data === DEFAULT_DATA && t) {
+            f()
+            return
+        }
         Swal.fire({
             title: "Do you want to save the changes?",
             showDenyButton: true,
