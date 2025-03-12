@@ -1,6 +1,5 @@
 <script lang="ts">
     import { locally_generated_test } from "$lib/stores/locally_generated_test"
-    import { evaluateVariables } from "$lib/utils/parseVariables"
     import Buttons from "../components/Buttons.svelte"
     import CreateProblemForm from "../components/CreateProblemForm.svelte"
     import Problem from "../components/Problem.svelte"

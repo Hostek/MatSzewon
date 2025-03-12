@@ -7,6 +7,7 @@
     import { invoke_typesafe } from "../gen/commands"
     import { evaluateVariables } from "$lib/utils/parseVariables"
     import { fetch_data } from "$lib/utils/fetchData"
+    import { replaceVariables } from "$lib/utils/replaceVariables"
 
     export function SaveChangesPopup(f: () => void, t = true) {
         if ($data === DEFAULT_DATA && t) {
@@ -56,10 +57,12 @@
         console.log({ problems_iidx, template_arr })
 
         const local_problems = $data.problems.map((p, i) => {
-            return `
-    \\problem[]{${i}}
+            const v = evaluateVariables(p.variables)
 
-    ${p.problem_statement}
+            return `
+    \\problem[]{${i + 1}}
+
+    ${replaceVariables(v, p.problem_statement)}
     `
         })
 
