@@ -44,7 +44,7 @@
         })
     }
 
-    function genTest() {
+    function getSomeBasicDataFromTest() {
         if ($data.template === "default") {
             data.update((prev) => ({ ...prev, template: DEFAULT_TEX_FILE }))
         }
@@ -54,20 +54,10 @@
             str.includes("[START_PROBLEMS]")
         )
 
-        console.log({ problems_iidx, template_arr })
+        return { problems_iidx, template_arr }
+    }
 
-        const local_problems = $data.problems.map((p, i) => {
-            const v = evaluateVariables(p.variables)
-
-            return `
-    \\problem[]{${i + 1}}
-
-    ${replaceVariables(v, p.problem_statement)}
-    `
-        })
-
-        template_arr.splice(problems_iidx + 1, 0, ...local_problems)
-
+    function addMetadataToTest(template_arr: string[]) {
         const setup_idx = template_arr.findIndex((str) =>
             str.includes("START_DEFINE_COMMANDS")
         )
@@ -88,6 +78,47 @@
             end_setup_idx - setup_idx - 1,
             ...setup_arr
         )
+
+        return template_arr
+    }
+
+    function genAnswerSheet() {
+        let { problems_iidx, template_arr } = getSomeBasicDataFromTest()
+        // console.log({ problems_iidx, template_arr })
+
+        const local_problems = $data.problems.map((p, i) => {
+            return `
+    \\problem[]{${i + 1}}
+
+    ${p.answer}
+    `
+        })
+
+        template_arr.splice(problems_iidx + 1, 0, ...local_problems)
+
+        template_arr = addMetadataToTest(template_arr)
+
+        locally_generated_test.set(template_arr.join("\n"))
+    }
+
+    function genTest() {
+        let { problems_iidx, template_arr } = getSomeBasicDataFromTest()
+
+        // console.log({ problems_iidx, template_arr })
+
+        const local_problems = $data.problems.map((p, i) => {
+            const v = evaluateVariables(p.variables)
+
+            return `
+    \\problem[]{${i + 1}}
+
+    ${replaceVariables(v, p.problem_statement)}
+    `
+        })
+
+        template_arr.splice(problems_iidx + 1, 0, ...local_problems)
+
+        template_arr = addMetadataToTest(template_arr)
 
         locally_generated_test.set(template_arr.join("\n"))
     }
@@ -153,6 +184,14 @@
         }}
     >
         gen
+    </button>
+
+    <button
+        on:click={() => {
+            genAnswerSheet()
+        }}
+    >
+        gen ans sheet
     </button>
     <!-- {#if locally_generated_test} -->
     <button
