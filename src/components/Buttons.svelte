@@ -8,6 +8,8 @@
     import { evaluateVariables } from "$lib/utils/parseVariables"
     import { fetch_data } from "$lib/utils/fetchData"
     import { replaceVariables } from "$lib/utils/replaceVariables"
+    import type { JsonData } from "../../src-tauri/bindings/JsonData"
+    import type { StringKeys } from "../types"
 
     export function SaveChangesPopup(f: () => void, t = true) {
         if ($data === DEFAULT_DATA && t) {
@@ -44,12 +46,12 @@
         })
     }
 
-    function getSomeBasicDataFromTest() {
-        if ($data.template === "default") {
-            data.update((prev) => ({ ...prev, template: DEFAULT_TEX_FILE }))
+    function getSomeBasicDataFromTest(key: StringKeys<JsonData>) {
+        if ($data[key] === "default") {
+            data.update((prev) => ({ ...prev, [key]: DEFAULT_TEX_FILE }))
         }
 
-        const template_arr = $data.template.split("\n")
+        const template_arr = $data[key].split("\n")
         const problems_iidx = template_arr.findIndex((str) =>
             str.includes("[START_PROBLEMS]")
         )
@@ -82,27 +84,9 @@
         return template_arr
     }
 
-    function genAnswerSheet() {
-        let { problems_iidx, template_arr } = getSomeBasicDataFromTest()
-        // console.log({ problems_iidx, template_arr })
-
-        const local_problems = $data.problems.map((p, i) => {
-            return `
-    \\problem[]{${i + 1}}
-
-    ${p.answer}
-    `
-        })
-
-        template_arr.splice(problems_iidx + 1, 0, ...local_problems)
-
-        template_arr = addMetadataToTest(template_arr)
-
-        locally_generated_test.set(template_arr.join("\n"))
-    }
-
     function genTest() {
-        let { problems_iidx, template_arr } = getSomeBasicDataFromTest()
+        let { problems_iidx, template_arr } =
+            getSomeBasicDataFromTest("template")
 
         // console.log({ problems_iidx, template_arr })
 
@@ -113,6 +97,26 @@
     \\problem[]{${i + 1}}
 
     ${replaceVariables(v, p.problem_statement)}
+    `
+        })
+
+        template_arr.splice(problems_iidx + 1, 0, ...local_problems)
+
+        template_arr = addMetadataToTest(template_arr)
+
+        locally_generated_test.set(template_arr.join("\n"))
+    }
+
+    function genAnswerSheet() {
+        let { problems_iidx, template_arr } =
+            getSomeBasicDataFromTest("ans_sheet_template")
+        // console.log({ problems_iidx, template_arr })
+
+        const local_problems = $data.problems.map((p, i) => {
+            return `
+    \\problem[]{${i + 1}}
+
+    ${p.answer}
     `
         })
 
@@ -163,6 +167,17 @@
         }}
     >
         Change Template
+    </button>
+    <button
+        on:click={async () => {
+            const res = await invoke_typesafe("load_tex", {})
+
+            data.update((prev) => {
+                return { ...prev, ans_sheet_template: res }
+            })
+        }}
+    >
+        Change Answer Sheet Template
     </button>
     <button>add problem</button>
     <button on:click={async () => await import_problem()}>import problem</button

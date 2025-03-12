@@ -43,7 +43,8 @@ for i in range(1, 4):
         "test_date": "\\today",
         "test_name": random_string(12),
         "test_short_name": random_string(7),
-        "template": "default"
+        "template": "default",
+        "ans_sheet_template": "default"
     }
     filename = f"./test1/test{i}.json"
     with open(filename, 'w') as f:
