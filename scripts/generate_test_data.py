@@ -27,13 +27,14 @@ def generate_problem():
             }
             for _ in range(num_vars)
         ],
-        "images": [
-            {
-                "image_name": random_string(6),
-                "image_path": f"{random_string(12)}.png"
-            }
-            for _ in range(num_images)
-        ]
+        "images":[]
+        # "images": [
+        #     {
+        #         "image_name": random_string(6),
+        #         "image_path": f"{random_string(12)}.png"
+        #     }
+        #     for _ in range(num_images)
+        # ]
     }
     return problem
 
