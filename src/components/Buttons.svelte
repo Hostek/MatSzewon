@@ -10,6 +10,9 @@
     import { replaceVariables } from "$lib/utils/replaceVariables"
     import type { JsonData } from "../../src-tauri/bindings/JsonData"
     import type { StringKeys } from "../types"
+    import { replaceImageTags } from "$lib/utils/replaceImageTags"
+    import { appDataDir } from "@tauri-apps/api/path"
+    import { join } from "path-browserify"
 
     export function SaveChangesPopup(f: () => void, t = true) {
         if ($data === DEFAULT_DATA && t) {
@@ -84,11 +87,13 @@
         return template_arr
     }
 
-    function genTest() {
+    async function genTest() {
         let { problems_iidx, template_arr } =
             getSomeBasicDataFromTest("template")
 
         // console.log({ problems_iidx, template_arr })
+
+        const pref = join(await appDataDir(), "img")
 
         const local_problems = $data.problems.map((p, i) => {
             const v = evaluateVariables(p.variables)
@@ -96,7 +101,7 @@
             return `
     \\problem[]{${i + 1}}
 
-    ${replaceVariables(v, p.problem_statement)}
+    ${replaceImageTags(replaceVariables(v, p.problem_statement), p.images, pref)}
     `
         })
 
