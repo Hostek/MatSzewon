@@ -7,6 +7,7 @@ pub struct Image {
     image_name: String,
     image_path: String,
     image_caption: String,
+    custom_options: String,
 }
 
 #[derive(Debug, Serialize, Deserialize, TS)]
