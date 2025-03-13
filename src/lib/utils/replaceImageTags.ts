@@ -14,7 +14,7 @@ export function replaceImageTags(
             return `\\begin{figure}[H]
       \\centering
       \\includegraphics[width=1\\textwidth]{${join(prefix, foundImage.image_path)}}
-      % \\caption{}
+      ${foundImage.image_caption ? `\\caption{${foundImage.image_caption}}` : "% \\caption{}"}
   \\end{figure}`
         }
         return match

@@ -6,6 +6,7 @@ use ts_rs::TS;
 pub struct Image {
     image_name: String,
     image_path: String,
+    image_caption: String,
 }
 
 #[derive(Debug, Serialize, Deserialize, TS)]
