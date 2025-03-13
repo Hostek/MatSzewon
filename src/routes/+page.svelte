@@ -6,7 +6,6 @@
     import Problem from "../components/Problem.svelte"
     import TestMetadata from "../components/TestMetadata.svelte"
     import { data } from "../lib/stores/data"
-    import { appDataDir } from "@tauri-apps/api/path"
 
     // async function tester() {
     //     const dir = await appDataDir()

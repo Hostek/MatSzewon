@@ -6,6 +6,7 @@ export const DEFAULT_TEX_FILE = defaultTex
 
 export const DEFAULT_DATA: JsonData = {
     problems: [],
+    images: [],
     template: DEFAULT_TEX_FILE,
     ans_sheet_template: DEFAULT_TEX_FILE,
     test_date: "",

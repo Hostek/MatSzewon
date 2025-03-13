@@ -23,7 +23,6 @@ pub struct Problem {
     id: String,
     problem_statement: String,
     answer: String,
-    images: Vec<Image>,
     variables: Vec<Variable>,
 }
 
@@ -31,6 +30,7 @@ pub struct Problem {
 #[ts(export)]
 pub struct JsonData {
     problems: Vec<Problem>,
+    images: Vec<Image>,
     test_date: String,
     test_name: String,
     test_short_name: String,

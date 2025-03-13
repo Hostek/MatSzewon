@@ -101,7 +101,7 @@
             return `
     \\problem[]{${i + 1}}
 
-    ${replaceImageTags(replaceVariables(v, p.problem_statement), p.images, pref)}
+    ${replaceImageTags(replaceVariables(v, p.problem_statement), $data.images, pref)}
     `
         })
 
