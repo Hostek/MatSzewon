@@ -2,6 +2,9 @@ import re
 import os
 from pathlib import Path
 
+def snake_to_camel(snake: str) -> str:
+    return ''.join(word.capitalize() if i else word for i, word in enumerate(snake.split('_')))
+
 type_mapping = {
     'String': 'string',
     'i32': 'number',
@@ -38,7 +41,7 @@ def generate_comment_line(match):
         else:
             mapped_type = type_mapping.get(type_str, type_str)
 
-        param_str = f"{name}?:{mapped_type}" if is_optional else f"{name}:{mapped_type}"
+        param_str = f"{snake_to_camel(name)}?:{mapped_type}" if is_optional else f"{snake_to_camel(name)}:{mapped_type}"
         processed_params.append(param_str)
 
     # Process return type

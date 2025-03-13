@@ -1,5 +1,6 @@
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
 mod commands;
+use crate::commands::copy_image::copy_image;
 use crate::commands::load_data::load_data;
 use crate::commands::load_image_path::load_image_path;
 use crate::commands::load_problem::load_problem;
@@ -24,7 +25,8 @@ pub fn run() {
             save_data,
             load_tex,
             load_problem,
-            load_image_path
+            load_image_path,
+            copy_image
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
