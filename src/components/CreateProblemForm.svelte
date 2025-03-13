@@ -24,7 +24,6 @@
     <form
         on:submit={(e) => {
             e.preventDefault()
-            clear_stuff()
             data.update((prev) => {
                 return {
                     ...prev,
@@ -33,13 +32,13 @@
                         {
                             id: v4(),
                             answer,
-                            images: [],
                             problem_statement,
                             variables,
                         },
                     ],
                 }
             })
+            clear_stuff()
         }}
     >
         <div>

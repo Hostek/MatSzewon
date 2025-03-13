@@ -1,5 +1,7 @@
 // commands/mod.rs
+pub mod copy_image;
 pub mod load_data;
+pub mod load_image_path;
 pub mod load_problem;
 pub mod load_tex;
 pub mod models;

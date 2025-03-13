@@ -7,6 +7,12 @@
     import { invoke_typesafe } from "../gen/commands"
     import { evaluateVariables } from "$lib/utils/parseVariables"
     import { fetch_data } from "$lib/utils/fetchData"
+    import { replaceVariables } from "$lib/utils/replaceVariables"
+    import type { JsonData } from "../../src-tauri/bindings/JsonData"
+    import type { StringKeys } from "../types"
+    import { replaceImageTags } from "$lib/utils/replaceImageTags"
+    import { appDataDir } from "@tauri-apps/api/path"
+    import { join } from "path-browserify"
 
     export function SaveChangesPopup(f: () => void, t = true) {
         if ($data === DEFAULT_DATA && t) {
@@ -43,28 +49,20 @@
         })
     }
 
-    function genTest() {
-        if ($data.template === "default") {
-            data.update((prev) => ({ ...prev, template: DEFAULT_TEX_FILE }))
+    function getSomeBasicDataFromTest(key: StringKeys<JsonData>) {
+        if ($data[key] === "default") {
+            data.update((prev) => ({ ...prev, [key]: DEFAULT_TEX_FILE }))
         }
 
-        const template_arr = $data.template.split("\n")
+        const template_arr = $data[key].split("\n")
         const problems_iidx = template_arr.findIndex((str) =>
             str.includes("[START_PROBLEMS]")
         )
 
-        console.log({ problems_iidx, template_arr })
+        return { problems_iidx, template_arr }
+    }
 
-        const local_problems = $data.problems.map((p, i) => {
-            return `
-    \\problem[]{${i}}
-
-    ${p.problem_statement}
-    `
-        })
-
-        template_arr.splice(problems_iidx + 1, 0, ...local_problems)
-
+    function addMetadataToTest(template_arr: string[]) {
         const setup_idx = template_arr.findIndex((str) =>
             str.includes("START_DEFINE_COMMANDS")
         )
@@ -85,6 +83,51 @@
             end_setup_idx - setup_idx - 1,
             ...setup_arr
         )
+
+        return template_arr
+    }
+
+    async function genTest() {
+        let { problems_iidx, template_arr } =
+            getSomeBasicDataFromTest("template")
+
+        // console.log({ problems_iidx, template_arr })
+
+        const pref = join(await appDataDir(), "img")
+
+        const local_problems = $data.problems.map((p, i) => {
+            const v = evaluateVariables(p.variables)
+
+            return `
+    \\problem[]{${i + 1}}
+
+    ${replaceImageTags(replaceVariables(v, p.problem_statement), $data.images, pref)}
+    `
+        })
+
+        template_arr.splice(problems_iidx + 1, 0, ...local_problems)
+
+        template_arr = addMetadataToTest(template_arr)
+
+        locally_generated_test.set(template_arr.join("\n"))
+    }
+
+    function genAnswerSheet() {
+        let { problems_iidx, template_arr } =
+            getSomeBasicDataFromTest("ans_sheet_template")
+        // console.log({ problems_iidx, template_arr })
+
+        const local_problems = $data.problems.map((p, i) => {
+            return `
+    \\problem[]{${i + 1}}
+
+    ${p.answer}
+    `
+        })
+
+        template_arr.splice(problems_iidx + 1, 0, ...local_problems)
+
+        template_arr = addMetadataToTest(template_arr)
 
         locally_generated_test.set(template_arr.join("\n"))
     }
@@ -130,6 +173,17 @@
     >
         Change Template
     </button>
+    <button
+        on:click={async () => {
+            const res = await invoke_typesafe("load_tex", {})
+
+            data.update((prev) => {
+                return { ...prev, ans_sheet_template: res }
+            })
+        }}
+    >
+        Change Answer Sheet Template
+    </button>
     <button>add problem</button>
     <button on:click={async () => await import_problem()}>import problem</button
     >
@@ -151,6 +205,14 @@
     >
         gen
     </button>
+
+    <button
+        on:click={() => {
+            genAnswerSheet()
+        }}
+    >
+        gen ans sheet
+    </button>
     <!-- {#if locally_generated_test} -->
     <button
         on:click={() => {
@@ -159,6 +221,17 @@
     >
         copy to clipboard (generated test)
     </button>
+    <button
+        on:click={async () => {
+            Swal.fire({
+                title: "Images Directory",
+                text: join(await appDataDir(), "img"),
+                icon: "info",
+                theme: "dark",
+                width: "70vw",
+            })
+        }}>show images dir</button
+    >
     <!-- {/if} -->
 </div>
 

@@ -6,6 +6,8 @@ use ts_rs::TS;
 pub struct Image {
     image_name: String,
     image_path: String,
+    image_caption: String,
+    custom_options: String,
 }
 
 #[derive(Debug, Serialize, Deserialize, TS)]
@@ -21,7 +23,6 @@ pub struct Problem {
     id: String,
     problem_statement: String,
     answer: String,
-    images: Vec<Image>,
     variables: Vec<Variable>,
 }
 
@@ -29,8 +30,10 @@ pub struct Problem {
 #[ts(export)]
 pub struct JsonData {
     problems: Vec<Problem>,
+    images: Vec<Image>,
     test_date: String,
     test_name: String,
     test_short_name: String,
     template: String,
+    ans_sheet_template: String,
 }

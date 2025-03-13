@@ -9,24 +9,31 @@ def generate_problem():
     num_vars = random.randint(1, 6)
     num_images = random.randint(1, 2)
     
+    some_name = random_string(4)
+
     problem = {
-        "problem_statement": random_string(20),
+        "problem_statement": f"{random_string(20)}: ${some_name}",
         "id": "",  
         "answer": random_string(10),
         "variables": [
             {
+                "var_name": some_name,
+                "var_value": f"{random.randint(1, 10)}"
+            }
+        ] + [
+            {
                 "var_name": random_string(3),
-                "var_value": f"{random.randint(1,10)}"
+                "var_value": f"{random.randint(1, 10)}"
             }
             for _ in range(num_vars)
         ],
-        "images": [
-            {
-                "image_name": random_string(6),
-                "image_path": f"{random_string(12)}.png"
-            }
-            for _ in range(num_images)
-        ]
+        # "images": [
+        #     {
+        #         "image_name": random_string(6),
+        #         "image_path": f"{random_string(12)}.png"
+        #     }
+        #     for _ in range(num_images)
+        # ]
     }
     return problem
 
@@ -36,7 +43,9 @@ for i in range(1, 4):
         "test_date": "\\today",
         "test_name": random_string(12),
         "test_short_name": random_string(7),
-        "template": "default"
+        "template": "default",
+        "ans_sheet_template": "default",
+        "images": []
     }
     filename = f"./test1/test{i}.json"
     with open(filename, 'w') as f:

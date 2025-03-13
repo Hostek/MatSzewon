@@ -1,11 +1,17 @@
 <script lang="ts">
     import { locally_generated_test } from "$lib/stores/locally_generated_test"
-    import { evaluateVariables } from "$lib/utils/parseVariables"
     import Buttons from "../components/Buttons.svelte"
     import CreateProblemForm from "../components/CreateProblemForm.svelte"
+    import ImportImage from "../components/ImportImage.svelte"
     import Problem from "../components/Problem.svelte"
     import TestMetadata from "../components/TestMetadata.svelte"
     import { data } from "../lib/stores/data"
+
+    // async function tester() {
+    //     const dir = await appDataDir()
+    //     console.log("App data directory:", dir)
+    // }
+    // tester()
 </script>
 
 <main class="ubuntu-mono-regular">
@@ -15,6 +21,8 @@
     <TestMetadata />
     <hr />
     <CreateProblemForm />
+    <hr />
+    <ImportImage />
     <hr />
     {#if $data}
         <div>
@@ -40,6 +48,10 @@
 </main>
 
 <style lang="scss">
+    * {
+        font-size: 2rem;
+    }
+
     main {
         background-color: rgb(62, 50, 45);
         color: white;
