@@ -221,6 +221,17 @@
     >
         copy to clipboard (generated test)
     </button>
+    <button
+        on:click={async () => {
+            Swal.fire({
+                title: "Images Directory",
+                text: join(await appDataDir(), "img"),
+                icon: "info",
+                theme: "dark",
+                width: "70vw",
+            })
+        }}>show images dir</button
+    >
     <!-- {/if} -->
 </div>
 
