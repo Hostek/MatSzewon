@@ -12,7 +12,7 @@ def generate_problem():
     some_name = random_string(4)
 
     problem = {
-        "problem_statement": f"{random_string(20)}: ${some_name}",
+        "problem_statement": f"{random_string(20)}: #{some_name} | $x^2 = {random_string(2)}$ |",
         "id": "",  
         "answer": random_string(10),
         "variables": [
