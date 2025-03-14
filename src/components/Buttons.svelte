@@ -13,6 +13,7 @@
     import { replaceImageTags } from "$lib/utils/replaceImageTags"
     import { appDataDir } from "@tauri-apps/api/path"
     import { join } from "path-browserify"
+    import { locally_generated_ans_sheet } from "$lib/stores/locally_generated_ans_sheet"
 
     export function SaveChangesPopup(f: () => void, t = true) {
         if ($data === DEFAULT_DATA && t) {
@@ -91,12 +92,25 @@
         let { problems_iidx, template_arr } =
             getSomeBasicDataFromTest("template")
 
+        let {
+            problems_iidx: problems_iidx_ans_sheet,
+            template_arr: template_arr_ans_sheet,
+        } = getSomeBasicDataFromTest("ans_sheet_template")
+
         // console.log({ problems_iidx, template_arr })
 
         const pref = join(await appDataDir(), "img")
 
+        const local_answers: string[] = []
+
         const local_problems = $data.problems.map((p, i) => {
             const v = evaluateVariables(p.variables)
+
+            local_answers.push(`
+    \\problem[]{${i + 1}}
+
+    ${replaceImageTags(replaceVariables(v, p.answer), $data.images, pref)}
+            `)
 
             return `
     \\problem[]{${i + 1}}
@@ -106,30 +120,16 @@
         })
 
         template_arr.splice(problems_iidx + 1, 0, ...local_problems)
-
         template_arr = addMetadataToTest(template_arr)
-
         locally_generated_test.set(template_arr.join("\n"))
-    }
 
-    function genAnswerSheet() {
-        let { problems_iidx, template_arr } =
-            getSomeBasicDataFromTest("ans_sheet_template")
-        // console.log({ problems_iidx, template_arr })
-
-        const local_problems = $data.problems.map((p, i) => {
-            return `
-    \\problem[]{${i + 1}}
-
-    ${p.answer}
-    `
-        })
-
-        template_arr.splice(problems_iidx + 1, 0, ...local_problems)
-
-        template_arr = addMetadataToTest(template_arr)
-
-        locally_generated_test.set(template_arr.join("\n"))
+        template_arr_ans_sheet.splice(
+            problems_iidx_ans_sheet + 1,
+            0,
+            ...local_answers
+        )
+        template_arr_ans_sheet = addMetadataToTest(template_arr_ans_sheet)
+        locally_generated_ans_sheet.set(template_arr_ans_sheet.join("\n"))
     }
 
     async function import_problem() {
@@ -208,18 +208,17 @@
 
     <button
         on:click={() => {
-            genAnswerSheet()
-        }}
-    >
-        gen ans sheet
-    </button>
-    <!-- {#if locally_generated_test} -->
-    <button
-        on:click={() => {
             writeText($locally_generated_test)
         }}
     >
         copy to clipboard (generated test)
+    </button>
+    <button
+        on:click={() => {
+            writeText($locally_generated_ans_sheet)
+        }}
+    >
+        copy to clipboard (ans sheet)
     </button>
     <button
         on:click={async () => {
