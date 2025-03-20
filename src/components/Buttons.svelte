@@ -64,7 +64,10 @@
         return { problems_iidx, template_arr }
     }
 
-    function addMetadataToTest(template_arr: string[]) {
+    function addMetadataToTest(
+        template_arr: string[],
+        use_students_list = false
+    ) {
         const setup_idx = template_arr.findIndex((str) =>
             str.includes("START_DEFINE_COMMANDS")
         )
@@ -80,6 +83,12 @@
             `\\newcommand{\\shorttestname}{${$data.test_short_name}}`,
         ]
 
+        if (use_students_list) {
+            setup_arr.push(
+                `\\newcommand{\\studentlist}{${$students_list.students.map((s) => `{${s.name}}`).join(",")}}`
+            )
+        }
+
         template_arr.splice(
             setup_idx + 1,
             end_setup_idx - setup_idx - 1,
@@ -89,7 +98,9 @@
         return template_arr
     }
 
-    async function genTest() {
+    async function genTest(
+        { use_students_list } = { use_students_list: false }
+    ) {
         let { problems_iidx, template_arr } =
             getSomeBasicDataFromTest("template")
 
@@ -121,7 +132,7 @@
         })
 
         template_arr.splice(problems_iidx + 1, 0, ...local_problems)
-        template_arr = addMetadataToTest(template_arr)
+        template_arr = addMetadataToTest(template_arr, use_students_list)
         locally_generated_test.set(template_arr.join("\n"))
 
         template_arr_ans_sheet.splice(
@@ -129,7 +140,10 @@
             0,
             ...local_answers
         )
-        template_arr_ans_sheet = addMetadataToTest(template_arr_ans_sheet)
+        template_arr_ans_sheet = addMetadataToTest(
+            template_arr_ans_sheet,
+            use_students_list
+        )
         locally_generated_ans_sheet.set(template_arr_ans_sheet.join("\n"))
     }
 
@@ -240,6 +254,13 @@
         }}
     >
         gen
+    </button>
+    <button
+        on:click={() => {
+            genTest({ use_students_list: true })
+        }}
+    >
+        gen with students
     </button>
 
     <button

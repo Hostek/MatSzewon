@@ -1,8 +1,10 @@
 // export const DEFAULT_TEX_FILE = await (await fetch("/tex/default.tex")).text()
 import type { JsonData } from "../src-tauri/bindings/JsonData"
 import defaultTex from "./tex/default.tex?raw"
+import defaultMultipleTex from "./tex/default_multiple.tex?raw"
 
 export const DEFAULT_TEX_FILE = defaultTex
+export const DEFAULT_TEX_MULTIPLE_FILE = defaultMultipleTex
 
 export const DEFAULT_DATA: JsonData = {
     problems: [],
