@@ -37,3 +37,15 @@ pub struct JsonData {
     template: String,
     ans_sheet_template: String,
 }
+
+#[derive(Debug, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct Student {
+    name: String,
+}
+
+#[derive(Debug, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct StudentsJsonData {
+    students: Vec<Student>,
+}

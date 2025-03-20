@@ -4,6 +4,7 @@ use crate::commands::copy_image::copy_image;
 use crate::commands::load_data::load_data;
 use crate::commands::load_image_path::load_image_path;
 use crate::commands::load_problem::load_problem;
+use crate::commands::load_students_list::load_students_list;
 use crate::commands::load_tex::load_tex;
 use crate::commands::save_data::save_data;
 
@@ -26,7 +27,8 @@ pub fn run() {
             load_tex,
             load_problem,
             load_image_path,
-            copy_image
+            copy_image,
+            load_students_list
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
