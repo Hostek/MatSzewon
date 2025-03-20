@@ -1,0 +1,98 @@
+% DEFAULT TEMPLATE FOR STUDENTS LIST
+
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{ifthen}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{tikz} % For foreach loop
+\usepackage{tcolorbox}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{grffile}
+
+\setlength{\headheight}{14.49998pt}
+
+% [START_DEFINE_COMMANDS]
+\newcommand{\testdate}{\today}
+\newcommand{\testname}{TEST}
+\newcommand{\shorttestname}{Test}
+\newcommand{\studentlist}{{Alice Adams}, {Bob Brown}, {Charlie Davis}}
+% [END_DEFINE_COMMANDS]
+
+% Geometry settings for page layout
+\geometry{
+	a4paper,
+	left=1in,
+	right=1in,
+	top=1in,
+	bottom=1in
+}
+
+\titleformat{\section}[block]{\normalfont\large\bfseries}{\thesection}{1em}{}
+
+% Header and Footer
+\fancypagestyle{mainpage}{
+	\fancyhf{} % Clear header/footer
+}
+\fancypagestyle{normalpage}{}
+
+% Title Section
+\newcommand{\testtitle}{\textbf{\testname}}
+
+% Custom commands for consistent formatting
+\newcommand{\problem}[2][false]{%
+	\ifthenelse{\equal{#1}{true}}{% Force problem to stay on one page
+		\clearpage
+		\section*{Problem #2}
+	}{% Normal problem formatting
+		\section*{Problem #2}
+	}
+}
+\newcommand{\subproblem}[1]{\subsection*{#1}}
+\newcommand{\points}[1]{\textit{[#1 p]}}
+
+% Option to adjust font size
+\newcommand{\adjustfontsize}[1]{\renewcommand{\normalsize}{\fontsize{#1}{#1*1.2}\selectfont}\normalsize}
+
+\begin{document}
+\pagestyle{empty} % Disable default page style
+
+\foreach \studentname [count=\i] in \studentlist {
+	\fancypagestyle{normalpage}{
+		\fancyhf{} % Clear header/footer
+		\lhead{\begin{minipage}{0.99\textwidth}\centering \textbf{Full
+					name:}
+				\studentname \quad \end{minipage}}
+		\lfoot{\textit{\shorttestname}}
+		\rfoot{\thepage/\pageref{LastPage-\i}}
+	}
+
+	\pagestyle{normalpage} % Changed from \thispagestyle to affect all pages
+	% Start new student section
+	\newpage
+	\setcounter{page}{1} % Reset page counter for each student
+	\pagestyle{normalpage} % Changed from \thispagestyle to affect all pages
+
+	% Student header
+	\begin{center}
+		\testtitle\\
+		\vspace{0.4cm}
+		\textbf{Date:} \testdate \quad \textbf{Score:}
+		\rule{1cm}{0.15mm}
+	\end{center}
+
+	% [START_PROBLEMS]
+
+	% [END_PROBLEMS]
+
+	\label{LastPage-\i}
+	\vfill % Push content to top
+}
+
+\end{document}

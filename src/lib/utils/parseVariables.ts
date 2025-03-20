@@ -43,7 +43,7 @@ function buildDependencyMap(
         const dependencies = extractDependencies(v.var_value)
         for (const dep of dependencies) {
             if (!variableMap.has(dep)) {
-                throw new Error(`Undefined variable: $${dep}`)
+                throw new Error(`Undefined variable: #${dep}`)
             }
         }
         dependencyMap.set(v.var_name, dependencies)
@@ -52,7 +52,7 @@ function buildDependencyMap(
 }
 
 function extractDependencies(varValue: string): string[] {
-    const regex = /\$([a-zA-Z_][a-zA-Z0-9_]*)/g
+    const regex = /#([a-zA-Z_][a-zA-Z0-9_]*)/g
     const deps = new Set<string>()
     let match
     while ((match = regex.exec(varValue))) {
@@ -109,10 +109,10 @@ function evaluateVarValue(
 ): number {
     // First substitute variables
     const substituted = expr.replace(
-        /\$([a-zA-Z_][a-zA-Z0-9_]*)/g,
+        /#([a-zA-Z_][a-zA-Z0-9_]*)/g,
         (_, name) => {
             if (!computedValues.has(name)) {
-                throw new Error(`Undefined variable: $${name}`)
+                throw new Error(`Undefined variable: #${name}`)
             }
             return computedValues.get(name)!.toString()
         }
@@ -138,7 +138,7 @@ function evaluateExpression(
     let currentExpr = expr
     // First pass: Substitute variables
     currentExpr = currentExpr.replace(
-        /\$([a-zA-Z_][a-zA-Z0-9_]*)/g,
+        /#([a-zA-Z_][a-zA-Z0-9_]*)/g,
         (_, name) => computedValues.get(name)?.toString() ?? ""
     )
 

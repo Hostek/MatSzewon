@@ -3,6 +3,7 @@ pub mod copy_image;
 pub mod load_data;
 pub mod load_image_path;
 pub mod load_problem;
+pub mod load_students_list;
 pub mod load_tex;
 pub mod models;
 pub mod save_data;
