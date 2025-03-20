@@ -1,4 +1,4 @@
-% DEFAULT TEMPLATE MODIFIED FOR MULTIPLE STUDENTS
+% DEFAULT TEMPLATE FOR STUDENTS LIST
 
 \documentclass[12pt]{article}
 \usepackage[utf8]{inputenc}
@@ -9,7 +9,6 @@
 \usepackage{enumitem}
 \usepackage{ifthen}
 \usepackage{lastpage}
-% \usepackage[polish]{babel}
 \usepackage{titlesec}
 \usepackage{tikz} % For foreach loop
 \usepackage{tcolorbox}
@@ -41,7 +40,6 @@
 \fancypagestyle{mainpage}{
 	\fancyhf{} % Clear header/footer
 }
-% Normal page style will be redefined in the loop
 \fancypagestyle{normalpage}{}
 
 % Title Section
@@ -65,24 +63,26 @@
 \begin{document}
 \pagestyle{empty} % Disable default page style
 
-% Loop through each student
-\foreach \studentname in \studentlist {
-	% Redefine normalpage style for current student
+\foreach \studentname [count=\i] in \studentlist {
 	\fancypagestyle{normalpage}{
 		\fancyhf{} % Clear header/footer
 		\lhead{\begin{minipage}{0.99\textwidth}\centering \textbf{Full
-					name:} \studentname \quad
-			\end{minipage}}
+					name:}
+				\studentname \quad \end{minipage}}
 		\lfoot{\textit{\shorttestname}}
-		\rfoot{\thepage/\pageref{LastPage}}
+		\rfoot{\thepage/\pageref{LastPage-\i}}
 	}
-	% Start new page with student's test
+
+	\pagestyle{normalpage} % Changed from \thispagestyle to affect all pages
+	% Start new student section
 	\newpage
-	\thispagestyle{normalpage}
+	\setcounter{page}{1} % Reset page counter for each student
+	\pagestyle{normalpage} % Changed from \thispagestyle to affect all pages
+
+	% Student header
 	\begin{center}
 		\testtitle\\
-		\vspace{0.2cm}
-		\vspace{0.2cm}
+		\vspace{0.4cm}
 		\textbf{Date:} \testdate \quad \textbf{Score:}
 		\rule{1cm}{0.15mm}
 	\end{center}
@@ -91,7 +91,8 @@
 
 	% [END_PROBLEMS]
 
-	\vfill % Push content to top (adjust as needed)
+	\label{LastPage-\i}
+	\vfill % Push content to top
 }
-\label{LastPage} % Label for last page number
+
 \end{document}
