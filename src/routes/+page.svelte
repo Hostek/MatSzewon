@@ -2,6 +2,7 @@
     import { locally_generated_test } from "$lib/stores/locally_generated_test"
     import Buttons from "../components/Buttons.svelte"
     import CreateProblemForm from "../components/CreateProblemForm.svelte"
+    import EditStudentsList from "../components/EditStudentsList.svelte"
     import ImportImage from "../components/ImportImage.svelte"
     import Problem from "../components/Problem.svelte"
     import TestMetadata from "../components/TestMetadata.svelte"
@@ -23,6 +24,8 @@
     <CreateProblemForm />
     <hr />
     <ImportImage />
+    <hr />
+    <EditStudentsList />
     <hr />
     {#if $data}
         <div>

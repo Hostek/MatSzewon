@@ -14,6 +14,7 @@
     import { appDataDir } from "@tauri-apps/api/path"
     import { join } from "path-browserify"
     import { locally_generated_ans_sheet } from "$lib/stores/locally_generated_ans_sheet"
+    import { students_list } from "$lib/stores/students_list"
 
     export function SaveChangesPopup(f: () => void, t = true) {
         if ($data === DEFAULT_DATA && t) {
@@ -154,6 +155,32 @@
         Import
     </button>
     <button
+        on:click={async () => {
+            if ($students_list.students.length > 0) {
+                const res1 = await Swal.fire({
+                    title: "Are you sure?",
+                    text: "This will erase current students list!",
+                    icon: "warning",
+                    theme: "dark",
+                    confirmButtonText: "Yes",
+                    cancelButtonText: "Cancel",
+                    confirmButtonColor: "#bf0a49",
+                    showCancelButton: true,
+                })
+
+                if (!res1.isConfirmed) {
+                    return
+                }
+            }
+
+            const res = await invoke_typesafe("load_students_list", {})
+
+            students_list.set(res)
+        }}
+    >
+        Import Students List
+    </button>
+    <button
         on:click={() => {
             invoke_typesafe("save_data", {
                 data: JSON.stringify($data),
@@ -161,6 +188,15 @@
         }}
     >
         Export
+    </button>
+    <button
+        on:click={async () => {
+            const res = await invoke_typesafe("save_data", {
+                data: JSON.stringify($students_list),
+            })
+        }}
+    >
+        Export Students List
     </button>
     <button
         on:click={async () => {
