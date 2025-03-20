@@ -1,6 +1,6 @@
 <script lang="ts">
     import { students_list } from "$lib/stores/students_list"
-    console.log({ students_list })
+    // console.log({ students_list })
 </script>
 
 <div>

@@ -3,7 +3,11 @@
     import { locally_generated_test } from "$lib/stores/locally_generated_test"
     import { writeText } from "@tauri-apps/plugin-clipboard-manager"
     import Swal from "sweetalert2"
-    import { DEFAULT_DATA, DEFAULT_TEX_FILE } from "../constants"
+    import {
+        DEFAULT_DATA,
+        DEFAULT_TEX_FILE,
+        DEFAULT_TEX_MULTIPLE_FILE,
+    } from "../constants"
     import { invoke_typesafe } from "../gen/commands"
     import { evaluateVariables } from "$lib/utils/parseVariables"
     import { fetch_data } from "$lib/utils/fetchData"
@@ -51,9 +55,17 @@
         })
     }
 
-    function getSomeBasicDataFromTest(key: StringKeys<JsonData>) {
+    function getSomeBasicDataFromTest(
+        key: StringKeys<JsonData>,
+        use_students_list = false
+    ) {
         if ($data[key] === "default") {
-            data.update((prev) => ({ ...prev, [key]: DEFAULT_TEX_FILE }))
+            data.update((prev) => ({
+                ...prev,
+                [key]: use_students_list
+                    ? DEFAULT_TEX_MULTIPLE_FILE
+                    : DEFAULT_TEX_FILE,
+            }))
         }
 
         const template_arr = $data[key].split("\n")
@@ -101,13 +113,15 @@
     async function genTest(
         { use_students_list } = { use_students_list: false }
     ) {
-        let { problems_iidx, template_arr } =
-            getSomeBasicDataFromTest("template")
+        let { problems_iidx, template_arr } = getSomeBasicDataFromTest(
+            "template",
+            use_students_list
+        )
 
         let {
             problems_iidx: problems_iidx_ans_sheet,
             template_arr: template_arr_ans_sheet,
-        } = getSomeBasicDataFromTest("ans_sheet_template")
+        } = getSomeBasicDataFromTest("ans_sheet_template", use_students_list)
 
         // console.log({ problems_iidx, template_arr })
 
