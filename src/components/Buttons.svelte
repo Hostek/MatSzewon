@@ -22,6 +22,7 @@
     import { toast } from "svelte-sonner"
     import { Circle } from "svelte-loading-spinners"
     import { importImages } from "$lib/utils/importImages"
+    import { backupImages } from "$lib/utils/backupImages"
 
     export function SaveChangesPopup(f: () => void, t = true) {
         if ($data === DEFAULT_DATA && t) {
@@ -307,21 +308,8 @@
     >
         show images dir
     </button>
-    <button
-        on:click={async () => {
-            await invoke_typesafe("backup_images", {})
-        }}
-    >
-        Backup Images
-    </button>
-
-    <button
-        on:click={async () => {
-            await importImages()
-        }}
-    >
-        Import Images
-    </button>
+    <button on:click={backupImages}> Backup Images </button>
+    <button on:click={importImages}> Import Images </button>
     <!-- {/if} -->
 </div>
 
