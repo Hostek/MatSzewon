@@ -1,6 +1,7 @@
 import Swal from "sweetalert2"
 import { invoke_typesafe } from "../../../gen/commands"
 import { toast } from "svelte-sonner"
+import { DEFAULT_TOAST_DATA } from "../../../constants"
 
 export async function importImages() {
     const res = await Swal.fire({
@@ -19,8 +20,7 @@ export async function importImages() {
     }
 
     toast.promise(invoke_typesafe("import_images", {}), {
-        loading: "Loading",
+        ...DEFAULT_TOAST_DATA,
         success: "Successfully imported images!",
-        error: "Some error occurred",
     })
 }

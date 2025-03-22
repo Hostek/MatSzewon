@@ -15,3 +15,9 @@ export const DEFAULT_DATA: JsonData = {
     test_name: "",
     test_short_name: "",
 }
+
+export const DEFAULT_TOAST_DATA = {
+    loading: "Loading",
+    success: "Success!",
+    error: "Some error occurred",
+} as const

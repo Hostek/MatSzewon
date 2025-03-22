@@ -7,6 +7,7 @@
         DEFAULT_DATA,
         DEFAULT_TEX_FILE,
         DEFAULT_TEX_MULTIPLE_FILE,
+        DEFAULT_TOAST_DATA,
     } from "../constants"
     import { invoke_typesafe } from "../gen/commands"
     import { evaluateVariables } from "$lib/utils/parseVariables"
@@ -172,6 +173,45 @@
             return { ...prev, problems: [...prev.problems, res] }
         })
     }
+
+    async function changeTemplate() {
+        const res = await invoke_typesafe("load_tex", {})
+
+        data.update((prev) => {
+            return { ...prev, template: res }
+        })
+    }
+
+    async function changeAnsSheetTemplate() {
+        const res = await invoke_typesafe("load_tex", {})
+
+        data.update((prev) => {
+            return { ...prev, ans_sheet_template: res }
+        })
+    }
+
+    async function importStudentsList() {
+        if ($students_list.students.length > 0) {
+            const res1 = await Swal.fire({
+                title: "Are you sure?",
+                text: "This will erase current students list!",
+                icon: "warning",
+                theme: "dark",
+                confirmButtonText: "Yes",
+                cancelButtonText: "Cancel",
+                confirmButtonColor: "#bf0a49",
+                showCancelButton: true,
+            })
+
+            if (!res1.isConfirmed) {
+                return
+            }
+        }
+
+        const res = await invoke_typesafe("load_students_list", {})
+
+        students_list.set(res)
+    }
 </script>
 
 <div class="btns">
@@ -182,81 +222,64 @@
     >
     <button
         on:click={async () => {
-            SaveChangesPopup(async () => await fetch_data())
+            SaveChangesPopup(() =>
+                toast.promise(fetch_data(), DEFAULT_TOAST_DATA)
+            )
         }}
     >
         Import
     </button>
     <button
         on:click={async () => {
-            if ($students_list.students.length > 0) {
-                const res1 = await Swal.fire({
-                    title: "Are you sure?",
-                    text: "This will erase current students list!",
-                    icon: "warning",
-                    theme: "dark",
-                    confirmButtonText: "Yes",
-                    cancelButtonText: "Cancel",
-                    confirmButtonColor: "#bf0a49",
-                    showCancelButton: true,
-                })
-
-                if (!res1.isConfirmed) {
-                    return
-                }
-            }
-
-            const res = await invoke_typesafe("load_students_list", {})
-
-            students_list.set(res)
+            toast.promise(importStudentsList, DEFAULT_TOAST_DATA)
         }}
     >
         Import Students List
     </button>
     <button
         on:click={() => {
-            invoke_typesafe("save_data", {
-                data: JSON.stringify($data),
-            })
+            toast.promise(
+                invoke_typesafe("save_data", {
+                    data: JSON.stringify($data),
+                }),
+                DEFAULT_TOAST_DATA
+            )
         }}
     >
         Export
     </button>
     <button
         on:click={async () => {
-            const res = await invoke_typesafe("save_data", {
-                data: JSON.stringify($students_list),
-            })
+            toast.promise(
+                invoke_typesafe("save_data", {
+                    data: JSON.stringify($students_list),
+                }),
+                DEFAULT_TOAST_DATA
+            )
         }}
     >
         Export Students List
     </button>
     <button
         on:click={async () => {
-            const res = await invoke_typesafe("load_tex", {})
-
-            data.update((prev) => {
-                return { ...prev, template: res }
-            })
+            toast.promise(changeTemplate(), DEFAULT_TOAST_DATA)
         }}
     >
         Change Template
     </button>
     <button
         on:click={async () => {
-            const res = await invoke_typesafe("load_tex", {})
-
-            data.update((prev) => {
-                return { ...prev, ans_sheet_template: res }
-            })
+            toast.promise(changeAnsSheetTemplate(), DEFAULT_TOAST_DATA)
         }}
     >
         Change Answer Sheet Template
     </button>
-    <button>add problem</button>
-    <button on:click={async () => await import_problem()}>import problem</button
-    >
     <button
+        on:click={async () => {
+            toast.promise(import_problem(), DEFAULT_TOAST_DATA)
+        }}>import problem</button
+    >
+    <!-- <button
         on:click={() => {
             console.log({
                 data1: evaluateVariables([
@@ -266,17 +289,20 @@
         }}
     >
         dev
-    </button>
+    </button> -->
     <button
         on:click={() => {
-            genTest()
+            toast.promise(genTest(), DEFAULT_TOAST_DATA)
         }}
     >
         gen
     </button>
     <button
         on:click={() => {
-            genTest({ use_students_list: true })
+            toast.promise(
+                genTest({ use_students_list: true }),
+                DEFAULT_TOAST_DATA
+            )
         }}
     >
         gen with students
@@ -284,14 +310,20 @@
 
     <button
         on:click={() => {
-            writeText($locally_generated_test)
+            toast.promise(
+                writeText($locally_generated_test),
+                DEFAULT_TOAST_DATA
+            )
         }}
     >
         copy to clipboard (generated test)
     </button>
     <button
         on:click={() => {
-            writeText($locally_generated_ans_sheet)
+            toast.promise(
+                writeText($locally_generated_ans_sheet),
+                DEFAULT_TOAST_DATA
+            )
         }}
     >
         copy to clipboard (ans sheet)
