@@ -1,5 +1,5 @@
 import Swal from "sweetalert2"
-import { invoke_typesafe } from "../../gen/commands"
+import { invoke_typesafe } from "../../../gen/commands"
 import { toast } from "svelte-sonner"
 
 export async function importImages() {

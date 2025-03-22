@@ -1,5 +1,5 @@
 import { toast } from "svelte-sonner"
-import { invoke_typesafe } from "../../gen/commands"
+import { invoke_typesafe } from "../../../gen/commands"
 
 export async function backupImages() {
     toast.promise(invoke_typesafe("backup_images", {}), {

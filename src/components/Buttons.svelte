@@ -21,8 +21,9 @@
     import { students_list } from "$lib/stores/students_list"
     import { toast } from "svelte-sonner"
     import { Circle } from "svelte-loading-spinners"
-    import { importImages } from "$lib/utils/importImages"
-    import { backupImages } from "$lib/utils/backupImages"
+    import { importImages } from "$lib/utils/onclick/importImages"
+    import { backupImages } from "$lib/utils/onclick/backupImages"
+    import { showImagesDirectory } from "$lib/utils/onclick/showImagesDirectory"
 
     export function SaveChangesPopup(f: () => void, t = true) {
         if ($data === DEFAULT_DATA && t) {
@@ -295,19 +296,7 @@
     >
         copy to clipboard (ans sheet)
     </button>
-    <button
-        on:click={async () => {
-            Swal.fire({
-                title: "Images Directory",
-                text: join(await appDataDir(), "img"),
-                icon: "info",
-                theme: "dark",
-                width: "70vw",
-            })
-        }}
-    >
-        show images dir
-    </button>
+    <button on:click={showImagesDirectory}> show images dir </button>
     <button on:click={backupImages}> Backup Images </button>
     <button on:click={importImages}> Import Images </button>
     <!-- {/if} -->
