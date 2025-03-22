@@ -2,6 +2,7 @@
 mod commands;
 use crate::commands::backup_images::backup_images;
 use crate::commands::copy_image::copy_image;
+use crate::commands::import_images::import_images;
 use crate::commands::load_data::load_data;
 use crate::commands::load_image_path::load_image_path;
 use crate::commands::load_problem::load_problem;
@@ -30,7 +31,8 @@ pub fn run() {
             load_image_path,
             copy_image,
             load_students_list,
-            backup_images
+            backup_images,
+            import_images
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

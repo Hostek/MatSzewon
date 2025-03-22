@@ -300,14 +300,24 @@
                 theme: "dark",
                 width: "70vw",
             })
-        }}>show images dir</button
+        }}
     >
+        show images dir
+    </button>
     <button
         on:click={async () => {
             await invoke_typesafe("backup_images", {})
         }}
     >
         Backup Images
+    </button>
+
+    <button
+        on:click={async () => {
+            await invoke_typesafe("import_images", {})
+        }}
+    >
+        Import Images
     </button>
     <!-- {/if} -->
 </div>
