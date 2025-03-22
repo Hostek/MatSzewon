@@ -32,6 +32,8 @@
         "fs": "^0.0.1-security",
         "path": "^0.12.7",
         "path-browserify": "^1.0.1",
+        "svelte-loading-spinners": "^0.3.6",
+        "svelte-sonner": "^0.3.28",
         "sweetalert2": "^11.17.2",
         "uuid": "^11.1.0"
     },

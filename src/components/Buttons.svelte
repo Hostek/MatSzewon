@@ -7,6 +7,8 @@
         DEFAULT_DATA,
         DEFAULT_TEX_FILE,
         DEFAULT_TEX_MULTIPLE_FILE,
+        DEFAULT_TOAST_DATA,
+        GREEN_COLOR,
     } from "../constants"
     import { invoke_typesafe } from "../gen/commands"
     import { evaluateVariables } from "$lib/utils/parseVariables"
@@ -19,6 +21,10 @@
     import { join } from "path-browserify"
     import { locally_generated_ans_sheet } from "$lib/stores/locally_generated_ans_sheet"
     import { students_list } from "$lib/stores/students_list"
+    import { toast } from "svelte-sonner"
+    import { importImages } from "$lib/utils/onclick/importImages"
+    import { backupImages } from "$lib/utils/onclick/backupImages"
+    import { showImagesDirectory } from "$lib/utils/onclick/showImagesDirectory"
 
     export function SaveChangesPopup(f: () => void, t = true) {
         if ($data === DEFAULT_DATA && t) {
@@ -31,6 +37,7 @@
             showCancelButton: true,
             confirmButtonText: "Save",
             denyButtonText: `Don't save`,
+            confirmButtonColor: GREEN_COLOR,
             icon: "warning",
             theme: "dark",
         }).then(async (result) => {
@@ -39,18 +46,20 @@
                     data: JSON.stringify($data),
                 })
                 f()
-                Swal.fire({
-                    title: "Saved!",
-                    icon: "success",
-                    theme: "dark",
-                })
+                toast.success("Successfully saved data!")
+                // Swal.fire({
+                //     title: "Saved!",
+                //     icon: "success",
+                //     theme: "dark",
+                // })
             } else if (result.isDenied) {
                 f()
-                Swal.fire({
-                    title: "Changes are not saved",
-                    icon: "info",
-                    theme: "dark",
-                })
+                toast.info("Changes are not saved.")
+                // Swal.fire({
+                //     title: "Changes are not saved",
+                //     icon: "info",
+                //     theme: "dark",
+                // })
             }
         })
     }
@@ -167,6 +176,45 @@
             return { ...prev, problems: [...prev.problems, res] }
         })
     }
+
+    async function changeTemplate() {
+        const res = await invoke_typesafe("load_tex", {})
+
+        data.update((prev) => {
+            return { ...prev, template: res }
+        })
+    }
+
+    async function changeAnsSheetTemplate() {
+        const res = await invoke_typesafe("load_tex", {})
+
+        data.update((prev) => {
+            return { ...prev, ans_sheet_template: res }
+        })
+    }
+
+    async function importStudentsList() {
+        if ($students_list.students.length > 0) {
+            const res1 = await Swal.fire({
+                title: "Are you sure?",
+                text: "This will erase current students list!",
+                icon: "warning",
+                theme: "dark",
+                confirmButtonText: "Yes",
+                cancelButtonText: "Cancel",
+                confirmButtonColor: "#bf0a49",
+                showCancelButton: true,
+            })
+
+            if (!res1.isConfirmed) {
+                return
+            }
+        }
+
+        const res = await invoke_typesafe("load_students_list", {})
+
+        students_list.set(res)
+    }
 </script>
 
 <div class="btns">
@@ -177,101 +225,76 @@
     >
     <button
         on:click={async () => {
-            SaveChangesPopup(async () => await fetch_data())
+            SaveChangesPopup(() =>
+                toast.promise(fetch_data(), DEFAULT_TOAST_DATA)
+            )
         }}
     >
         Import
     </button>
     <button
         on:click={async () => {
-            if ($students_list.students.length > 0) {
-                const res1 = await Swal.fire({
-                    title: "Are you sure?",
-                    text: "This will erase current students list!",
-                    icon: "warning",
-                    theme: "dark",
-                    confirmButtonText: "Yes",
-                    cancelButtonText: "Cancel",
-                    confirmButtonColor: "#bf0a49",
-                    showCancelButton: true,
-                })
-
-                if (!res1.isConfirmed) {
-                    return
-                }
-            }
-
-            const res = await invoke_typesafe("load_students_list", {})
-
-            students_list.set(res)
+            toast.promise(importStudentsList, DEFAULT_TOAST_DATA)
         }}
     >
         Import Students List
     </button>
     <button
         on:click={() => {
-            invoke_typesafe("save_data", {
-                data: JSON.stringify($data),
-            })
+            toast.promise(
+                invoke_typesafe("save_data", {
+                    data: JSON.stringify($data),
+                }),
+                DEFAULT_TOAST_DATA
+            )
         }}
     >
         Export
     </button>
     <button
         on:click={async () => {
-            const res = await invoke_typesafe("save_data", {
-                data: JSON.stringify($students_list),
-            })
+            toast.promise(
+                invoke_typesafe("save_data", {
+                    data: JSON.stringify($students_list),
+                }),
+                DEFAULT_TOAST_DATA
+            )
         }}
     >
         Export Students List
     </button>
     <button
         on:click={async () => {
-            const res = await invoke_typesafe("load_tex", {})
-
-            data.update((prev) => {
-                return { ...prev, template: res }
-            })
+            toast.promise(changeTemplate(), DEFAULT_TOAST_DATA)
         }}
     >
         Change Template
     </button>
     <button
         on:click={async () => {
-            const res = await invoke_typesafe("load_tex", {})
-
-            data.update((prev) => {
-                return { ...prev, ans_sheet_template: res }
-            })
+            toast.promise(changeAnsSheetTemplate(), DEFAULT_TOAST_DATA)
         }}
     >
         Change Answer Sheet Template
     </button>
-    <button>add problem</button>
-    <button on:click={async () => await import_problem()}>import problem</button
+    <button
+        on:click={async () => {
+            toast.promise(import_problem(), DEFAULT_TOAST_DATA)
+        }}>import problem</button
     >
     <button
         on:click={() => {
-            console.log({
-                data1: evaluateVariables([
-                    { var_name: "result", var_value: "2 + abc" },
-                ]),
-            })
-        }}
-    >
-        dev
-    </button>
-    <button
-        on:click={() => {
-            genTest()
+            toast.promise(genTest(), DEFAULT_TOAST_DATA)
         }}
     >
         gen
     </button>
     <button
         on:click={() => {
-            genTest({ use_students_list: true })
+            toast.promise(
+                genTest({ use_students_list: true }),
+                DEFAULT_TOAST_DATA
+            )
         }}
     >
         gen with students
@@ -279,29 +302,27 @@
 
     <button
         on:click={() => {
-            writeText($locally_generated_test)
+            toast.promise(
+                writeText($locally_generated_test),
+                DEFAULT_TOAST_DATA
+            )
         }}
     >
         copy to clipboard (generated test)
     </button>
     <button
         on:click={() => {
-            writeText($locally_generated_ans_sheet)
+            toast.promise(
+                writeText($locally_generated_ans_sheet),
+                DEFAULT_TOAST_DATA
+            )
         }}
     >
         copy to clipboard (ans sheet)
     </button>
-    <button
-        on:click={async () => {
-            Swal.fire({
-                title: "Images Directory",
-                text: join(await appDataDir(), "img"),
-                icon: "info",
-                theme: "dark",
-                width: "70vw",
-            })
-        }}>show images dir</button
-    >
+    <button on:click={showImagesDirectory}> show images dir </button>
+    <button on:click={backupImages}> Backup Images </button>
+    <button on:click={importImages}> Import Images </button>
     <!-- {/if} -->
 </div>
 

@@ -1,5 +1,6 @@
 <script lang="ts">
     import { locally_generated_test } from "$lib/stores/locally_generated_test"
+    import { Toaster } from "svelte-sonner"
     import Buttons from "../components/Buttons.svelte"
     import CreateProblemForm from "../components/CreateProblemForm.svelte"
     import EditStudentsList from "../components/EditStudentsList.svelte"
@@ -49,6 +50,8 @@
         </code>
     </div>
 </main>
+
+<Toaster richColors theme="dark" expand visibleToasts={5} duration={3000} />
 
 <style lang="scss">
     * {
