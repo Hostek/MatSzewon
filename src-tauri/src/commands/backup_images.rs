@@ -1,11 +1,37 @@
 use base64::{engine::general_purpose, Engine as _};
 use serde_json::{Map, Value};
 use tauri::Manager;
+use tauri_plugin_dialog::{DialogExt, Error};
+use tokio::sync::oneshot;
 use walkdir::WalkDir;
 
 #[tauri::command]
 #[allow(dead_code)]
 pub async fn backup_images(app: tauri::AppHandle) -> Result<String, String> {
+    let (tx, rx) = oneshot::channel();
+
+    let dialog = app
+        .dialog()
+        .file()
+        .add_filter("All Files", &["*"])
+        .set_file_name("images_backup.json");
+
+    dialog.save_file(move |file_path| {
+        let result = match file_path {
+            // Convert FilePath to PathBuf explicitly
+            Some(f) => {
+                Ok(f.into_path()).map_err(|e: Error| format!("Path conversion failed: {}", e))
+            }
+            None => Err("No file selected".into()),
+        };
+        let _ = tx.send(result);
+    });
+
+    let file_path = rx
+        .await
+        .map_err(|_| "Dialog closed unexpectedly".to_string())??
+        .map_err(|e| format!("Path conversion failed: {}", e))?;
+
     let app_data_dir = app
         .path()
         .app_data_dir()
@@ -64,9 +90,13 @@ pub async fn backup_images(app: tauri::AppHandle) -> Result<String, String> {
         .map_err(|e| format!("JSON serialization failed: {}", e))?;
 
     // Save to backup.json in app data directory
-    let backup_path = app_data_dir.join("backup.json");
-    std::fs::write(&backup_path, &json_string)
-        .map_err(|e| format!("Failed to write backup file: {}", e))?;
+    // let backup_path = app_data_dir.join("backup.json");
+    // std::fs::write(&backup_path, &json_string)
+    //     .map_err(|e| format!("Failed to write backup file: {}", e))?;
+
+    tokio::fs::write(&file_path, &json_string)
+        .await
+        .map_err(|e| format!("Failed to write file: {}", e))?;
 
     Ok(json_string)
 }
