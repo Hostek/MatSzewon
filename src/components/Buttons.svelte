@@ -8,6 +8,7 @@
         DEFAULT_TEX_FILE,
         DEFAULT_TEX_MULTIPLE_FILE,
         DEFAULT_TOAST_DATA,
+        GREEN_COLOR,
     } from "../constants"
     import { invoke_typesafe } from "../gen/commands"
     import { evaluateVariables } from "$lib/utils/parseVariables"
@@ -21,7 +22,6 @@
     import { locally_generated_ans_sheet } from "$lib/stores/locally_generated_ans_sheet"
     import { students_list } from "$lib/stores/students_list"
     import { toast } from "svelte-sonner"
-    import { Circle } from "svelte-loading-spinners"
     import { importImages } from "$lib/utils/onclick/importImages"
     import { backupImages } from "$lib/utils/onclick/backupImages"
     import { showImagesDirectory } from "$lib/utils/onclick/showImagesDirectory"
@@ -37,6 +37,7 @@
             showCancelButton: true,
             confirmButtonText: "Save",
             denyButtonText: `Don't save`,
+            confirmButtonColor: GREEN_COLOR,
             icon: "warning",
             theme: "dark",
         }).then(async (result) => {
@@ -45,18 +46,20 @@
                     data: JSON.stringify($data),
                 })
                 f()
-                Swal.fire({
-                    title: "Saved!",
-                    icon: "success",
-                    theme: "dark",
-                })
+                toast.success("Successfully saved data!")
+                // Swal.fire({
+                //     title: "Saved!",
+                //     icon: "success",
+                //     theme: "dark",
+                // })
             } else if (result.isDenied) {
                 f()
-                Swal.fire({
-                    title: "Changes are not saved",
-                    icon: "info",
-                    theme: "dark",
-                })
+                toast.info("Changes are not saved.")
+                // Swal.fire({
+                //     title: "Changes are not saved",
+                //     icon: "info",
+                //     theme: "dark",
+                // })
             }
         })
     }
@@ -279,17 +282,6 @@
             toast.promise(import_problem(), DEFAULT_TOAST_DATA)
         }}>import problem</button
     >
-    <!-- <button
-        on:click={() => {
-            console.log({
-                data1: evaluateVariables([
-                    { var_name: "result", var_value: "2 + abc" },
-                ]),
-            })
-        }}
-    >
-        dev
-    </button> -->
     <button
         on:click={() => {
             toast.promise(genTest(), DEFAULT_TOAST_DATA)

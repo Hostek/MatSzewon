@@ -21,3 +21,5 @@ export const DEFAULT_TOAST_DATA = {
     success: "Success!",
     error: "Some error occurred",
 } as const
+
+export const GREEN_COLOR = "#28a745" as const

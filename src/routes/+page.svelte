@@ -51,7 +51,7 @@
     </div>
 </main>
 
-<Toaster richColors theme="dark" />
+<Toaster richColors theme="dark" expand visibleToasts={5} duration={3000} />
 
 <style lang="scss">
     * {

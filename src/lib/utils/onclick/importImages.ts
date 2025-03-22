@@ -1,7 +1,7 @@
 import Swal from "sweetalert2"
 import { invoke_typesafe } from "../../../gen/commands"
 import { toast } from "svelte-sonner"
-import { DEFAULT_TOAST_DATA } from "../../../constants"
+import { DEFAULT_TOAST_DATA, GREEN_COLOR } from "../../../constants"
 
 export async function importImages() {
     const res = await Swal.fire({
@@ -10,7 +10,7 @@ export async function importImages() {
         icon: "warning",
         showCancelButton: true,
         cancelButtonColor: "#d33",
-        confirmButtonColor: "#28a745",
+        confirmButtonColor: GREEN_COLOR,
         confirmButtonText: "Yes",
         theme: "dark",
     })
