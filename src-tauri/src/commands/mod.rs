@@ -1,4 +1,5 @@
 // commands/mod.rs
+pub mod backup_images;
 pub mod copy_image;
 pub mod load_data;
 pub mod load_image_path;

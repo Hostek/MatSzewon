@@ -302,6 +302,13 @@
             })
         }}>show images dir</button
     >
+    <button
+        on:click={async () => {
+            await invoke_typesafe("backup_images", {})
+        }}
+    >
+        Backup Images
+    </button>
     <!-- {/if} -->
 </div>
 

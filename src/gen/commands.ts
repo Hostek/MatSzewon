@@ -4,6 +4,7 @@ import type { Problem } from "../../src-tauri/bindings/Problem"
 import type { StudentsJsonData } from "../../src-tauri/bindings/StudentsJsonData"
 
 export type names =
+    | `backup_images`
     | `copy_image`
     | `load_data`
     | `load_image_path`
@@ -12,6 +13,7 @@ export type names =
     | `load_tex`
     | `save_data`
 export type CommandArgs = {
+    backup_images: {}
     copy_image: { imgPath: string; imgName: string }
     load_data: {}
     load_image_path: {}
@@ -22,6 +24,7 @@ export type CommandArgs = {
 }
 
 export type CommandReturn = {
+    backup_images: string
     copy_image: string
     load_data: JsonData
     load_image_path: string
