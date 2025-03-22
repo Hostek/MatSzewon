@@ -21,6 +21,7 @@
     import { students_list } from "$lib/stores/students_list"
     import { toast } from "svelte-sonner"
     import { Circle } from "svelte-loading-spinners"
+    import { importImages } from "$lib/utils/importImages"
 
     export function SaveChangesPopup(f: () => void, t = true) {
         if ($data === DEFAULT_DATA && t) {
@@ -316,11 +317,7 @@
 
     <button
         on:click={async () => {
-            toast.promise(invoke_typesafe("import_images", {}), {
-                loading: "Loading",
-                success: "Successfully imported images!",
-                error: "Some error occurred",
-            })
+            await importImages()
         }}
     >
         Import Images
