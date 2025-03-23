@@ -25,6 +25,7 @@
     import { importImages } from "$lib/utils/onclick/importImages"
     import { backupImages } from "$lib/utils/onclick/backupImages"
     import { showImagesDirectory } from "$lib/utils/onclick/showImagesDirectory"
+    import { Button } from "flowbite-svelte"
 
     export function SaveChangesPopup(f: () => void, t = true) {
         if ($data === DEFAULT_DATA && t) {
@@ -218,12 +219,12 @@
 </script>
 
 <div class="btns">
-    <button
+    <Button
         on:click={() => {
             SaveChangesPopup(() => data.set(DEFAULT_DATA))
-        }}>New</button
+        }}>New</Button
     >
-    <button
+    <Button
         on:click={async () => {
             SaveChangesPopup(() =>
                 toast.promise(fetch_data(), DEFAULT_TOAST_DATA)
@@ -231,15 +232,15 @@
         }}
     >
         Import
-    </button>
-    <button
+    </Button>
+    <Button
         on:click={async () => {
             toast.promise(importStudentsList, DEFAULT_TOAST_DATA)
         }}
     >
         Import Students List
-    </button>
-    <button
+    </Button>
+    <Button
         on:click={() => {
             toast.promise(
                 invoke_typesafe("save_data", {
@@ -250,8 +251,8 @@
         }}
     >
         Export
-    </button>
-    <button
+    </Button>
+    <Button
         on:click={async () => {
             toast.promise(
                 invoke_typesafe("save_data", {
@@ -262,34 +263,34 @@
         }}
     >
         Export Students List
-    </button>
-    <button
+    </Button>
+    <Button
         on:click={async () => {
             toast.promise(changeTemplate(), DEFAULT_TOAST_DATA)
         }}
     >
         Change Template
-    </button>
-    <button
+    </Button>
+    <Button
         on:click={async () => {
             toast.promise(changeAnsSheetTemplate(), DEFAULT_TOAST_DATA)
         }}
     >
         Change Answer Sheet Template
-    </button>
-    <button
+    </Button>
+    <Button
         on:click={async () => {
             toast.promise(import_problem(), DEFAULT_TOAST_DATA)
-        }}>import problem</button
+        }}>import problem</Button
     >
-    <button
+    <Button
         on:click={() => {
             toast.promise(genTest(), DEFAULT_TOAST_DATA)
         }}
     >
         gen
-    </button>
-    <button
+    </Button>
+    <Button
         on:click={() => {
             toast.promise(
                 genTest({ use_students_list: true }),
@@ -298,9 +299,9 @@
         }}
     >
         gen with students
-    </button>
+    </Button>
 
-    <button
+    <Button
         on:click={() => {
             toast.promise(
                 writeText($locally_generated_test),
@@ -309,8 +310,8 @@
         }}
     >
         copy to clipboard (generated test)
-    </button>
-    <button
+    </Button>
+    <Button
         on:click={() => {
             toast.promise(
                 writeText($locally_generated_ans_sheet),
@@ -319,17 +320,12 @@
         }}
     >
         copy to clipboard (ans sheet)
-    </button>
-    <button on:click={showImagesDirectory}> show images dir </button>
-    <button on:click={backupImages}> Backup Images </button>
-    <button on:click={importImages}> Import Images </button>
+    </Button>
+    <Button on:click={showImagesDirectory}>show images dir</Button>
+    <Button on:click={backupImages}>Backup Images</Button>
+    <Button on:click={importImages}>Import Images</Button>
     <!-- {/if} -->
 </div>
 
 <style lang="scss">
-    .btns {
-        button {
-            font-size: 2rem;
-        }
-    }
 </style>
