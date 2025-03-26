@@ -30,7 +30,7 @@
         <Button
             type="button"
             variant="secondary"
-            on:click={async () => {
+            onClick={async () => {
                 const res = await invoke_typesafe("load_image_path", {})
                 imgPath = res
             }}

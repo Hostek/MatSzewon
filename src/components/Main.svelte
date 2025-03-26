@@ -10,15 +10,19 @@
     import ImageForm from "./main/sections/ImageForm.svelte"
     import StudentList from "./main/sections/StudentList.svelte"
     import PreviewSection from "./main/sections/PreviewSection.svelte"
+    import { variables } from "$lib/stores/variables"
+
+    console.log({ $variables })
 
     let problem_statement = ""
     let answer = ""
-    let variables: Variable[] = []
+    // let variables: Variable[] = []
 
     function clear_stuff() {
         problem_statement = ""
         answer = ""
-        variables = []
+        // variables = []
+        variables.set([])
     }
 
     let imgName = ""
@@ -56,7 +60,7 @@
                     id: v4(),
                     answer,
                     problem_statement,
-                    variables,
+                    variables: $variables,
                 },
             ],
         }))
@@ -105,7 +109,6 @@
 
         <Section title="Problem Management">
             <ProblemForm
-                {variables}
                 {problem_statement}
                 {answer}
                 handleSubmit={handleProblemSubmit}

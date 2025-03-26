@@ -26,7 +26,7 @@
 
     <Button
         variant="secondary"
-        on:click={() => {
+        onClick={() => {
             students_list.update((prev) => ({
                 students: [...prev.students, { name: "" }],
             }))

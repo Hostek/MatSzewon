@@ -1,6 +1,11 @@
 <script lang="ts">
     export let variant: "primary" | "secondary" = "primary"
     export let type: "button" | "submit" | "reset" = "button"
+    export let onClick: (
+        e: MouseEvent & {
+            currentTarget: EventTarget & HTMLButtonElement
+        }
+    ) => any = () => {}
 </script>
 
 <button
@@ -11,6 +16,7 @@
         : 'bg-gray-200 text-gray-800 hover:bg-gray-300 focus:ring-gray-400 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600 dark:focus:ring-gray-500'}
     disabled={$$props.disabled}"
     {...$$restProps}
+    on:click={onClick}
 >
     <slot />
 </button>
