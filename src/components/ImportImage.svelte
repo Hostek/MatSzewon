@@ -41,11 +41,11 @@
             // console.log({ res })
         }}
     >
-        Image name: <input type="text" bind:value={imgName} /><br />
-        Image new dir: <input type="text" bind:value={imgNewPath} /><br />
-        Image caption: <input type="text" bind:value={imgCaption} /><br />
+        Image name: <input bind:value={imgName} /><br />
+        Image new dir: <input bind:value={imgNewPath} /><br />
+        Image caption: <input bind:value={imgCaption} /><br />
         Image custom options:
-        <input type="text" bind:value={imgCustomOptions} /><br />
+        <input bind:value={imgCustomOptions} /><br />
         Image directory: {imgPath} <br />
         <button
             type="button"

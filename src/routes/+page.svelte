@@ -54,9 +54,11 @@
 <Toaster richColors theme="dark" expand visibleToasts={5} duration={3000} />
 
 <style lang="scss">
+    /*
     * {
         font-size: 2rem;
     }
+        */
 
     main {
         background-color: rgb(62, 50, 45);
