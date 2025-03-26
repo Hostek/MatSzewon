@@ -4,6 +4,8 @@
     import Problem from "../../Problem.svelte"
 </script>
 
+<!-- @TODO add nice text editor -->
+
 <div class="space-y-6">
     {#if $data}
         {#each $data.problems as problem}

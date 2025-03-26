@@ -104,7 +104,7 @@
             str.includes("END_DEFINE_COMMANDS")
         )
 
-        console.log({ setup_idx, end_setup_idx })
+        // console.log({ setup_idx, end_setup_idx })
 
         const setup_arr = [
             `\\newcommand{\\testdate}{${$data.test_date}}`,

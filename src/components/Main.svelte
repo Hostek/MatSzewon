@@ -12,7 +12,7 @@
     import PreviewSection from "./main/sections/PreviewSection.svelte"
     import { variables } from "$lib/stores/variables"
 
-    console.log({ $variables })
+    // console.log({ $variables })
 
     let problem_statement = ""
     let answer = ""
