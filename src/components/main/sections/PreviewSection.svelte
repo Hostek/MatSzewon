@@ -1,6 +1,7 @@
 <script lang="ts">
     import { data } from "$lib/stores/data"
     import { locally_generated_test } from "$lib/stores/locally_generated_test"
+    import LatexEditor from "../../LatexEditor.svelte"
     import Problem from "../../Problem.svelte"
 </script>
 
@@ -19,5 +20,7 @@
         </div>
         <pre
             class="text-xs font-mono text-gray-600 dark:text-gray-400 break-words">{locally_generated_test}</pre>
+
+        <LatexEditor />
     </div>
 </div>
