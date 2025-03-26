@@ -18,7 +18,7 @@
 
 <Buttons />
 
-<main class="ubuntu-mono-regular">
+<main class="mt-16 lg:pt-0">
     <div class="title">MatSzewon</div>
     <hr />
     <TestMetadata />

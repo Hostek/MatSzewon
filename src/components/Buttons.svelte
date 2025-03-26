@@ -25,6 +25,9 @@
     import { importImages } from "$lib/utils/onclick/importImages"
     import { backupImages } from "$lib/utils/onclick/backupImages"
     import { showImagesDirectory } from "$lib/utils/onclick/showImagesDirectory"
+    import Dropdown from "./navbar/Dropdown.svelte"
+    import MenuItem from "./navbar/MenuItem.svelte"
+    import MobileDropdown from "./navbar/MobileDropdown.svelte"
 
     let isMobileMenuOpen = false
     let activeDropdown: string | null = null
@@ -260,154 +263,80 @@
                     New Document
                 </button>
 
-                <!-- Data Dropdown -->
-                <div
-                    class="relative group"
-                    role="group"
-                    aria-label="Data management"
-                >
-                    <button
-                        class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md flex items-center gap-1 focus:ring-2 focus:ring-blue-500 border border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition-colors cursor-pointer"
-                        aria-haspopup="true"
+                <Dropdown title="Data">
+                    <MenuItem
+                        onClick={async () =>
+                            SaveChangesPopup(() =>
+                                toast.promise(fetch_data(), DEFAULT_TOAST_DATA)
+                            )}
                     >
-                        Data
-                        <svg
-                            class="w-4 h-4"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M19 9l-7 7-7-7"
-                            />
-                        </svg>
-                    </button>
+                        Import Data
+                    </MenuItem>
+                    <MenuItem
+                        onClick={async () =>
+                            toast.promise(
+                                importStudentsList,
+                                DEFAULT_TOAST_DATA
+                            )}
+                    >
+                        Import Student Roster
+                    </MenuItem>
                     <div
-                        class="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute top-full left-0 mt-1 w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md py-1 border border-gray-200 dark:border-gray-700 transition-all duration-200 ease-out cursor-pointer"
+                        class="border-t my-1 dark:border-gray-600"
+                        aria-hidden={true}
+                    ></div>
+                    <MenuItem
+                        onClick={() =>
+                            toast.promise(
+                                invoke_typesafe("save_data", {
+                                    data: JSON.stringify($data),
+                                }),
+                                DEFAULT_TOAST_DATA
+                            )}
                     >
-                        <button
-                            on:click={async () =>
-                                SaveChangesPopup(() =>
-                                    toast.promise(
-                                        fetch_data(),
-                                        DEFAULT_TOAST_DATA
-                                    )
-                                )}
-                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
-                            role="menuitem"
-                        >
-                            Import Data
-                        </button>
-                        <button
-                            on:click={async () =>
-                                toast.promise(
-                                    importStudentsList,
-                                    DEFAULT_TOAST_DATA
-                                )}
-                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
-                            role="menuitem"
-                        >
-                            Import Student Roster
-                        </button>
-                        <div class="border-t my-1 dark:border-gray-600"></div>
-                        <button
-                            on:click={() =>
-                                toast.promise(
-                                    invoke_typesafe("save_data", {
-                                        data: JSON.stringify($data),
-                                    }),
-                                    DEFAULT_TOAST_DATA
-                                )}
-                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
-                            role="menuitem"
-                        >
-                            Export Data
-                        </button>
-                        <button
-                            on:click={async () =>
-                                toast.promise(
-                                    invoke_typesafe("save_data", {
-                                        data: JSON.stringify($students_list),
-                                    }),
-                                    DEFAULT_TOAST_DATA
-                                )}
-                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
-                            role="menuitem"
-                        >
-                            Export Student Roster
-                        </button>
-                    </div>
-                </div>
+                        Export Data
+                    </MenuItem>
+                    <MenuItem
+                        onClick={async () =>
+                            toast.promise(
+                                invoke_typesafe("save_data", {
+                                    data: JSON.stringify($students_list),
+                                }),
+                                DEFAULT_TOAST_DATA
+                            )}
+                    >
+                        Export Student Roster
+                    </MenuItem>
+                </Dropdown>
 
-                <!-- Templates Dropdown -->
-                <div
-                    class="relative group"
-                    role="group"
-                    aria-label="Template management"
-                >
-                    <button
-                        class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md flex items-center gap-1 focus:ring-2 focus:ring-blue-500 border border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition-colors cursor-pointer"
-                        aria-haspopup="true"
+                <Dropdown title="Templates">
+                    <MenuItem
+                        onClick={async () =>
+                            toast.promise(changeTemplate(), DEFAULT_TOAST_DATA)}
                     >
-                        Templates
-                        <svg
-                            class="w-4 h-4"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M19 9l-7 7-7-7"
-                            />
-                        </svg>
-                    </button>
+                        Document Template
+                    </MenuItem>
+                    <MenuItem
+                        onClick={async () =>
+                            toast.promise(
+                                changeAnsSheetTemplate(),
+                                DEFAULT_TOAST_DATA
+                            )}
+                    >
+                        Answer Sheet Template
+                    </MenuItem>
                     <div
-                        class="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute top-full left-0 mt-1 w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md py-1 border border-gray-200 dark:border-gray-700 transition-all duration-200 ease-out cursor-pointer"
+                        class="border-t my-1 dark:border-gray-600"
+                        aria-hidden={true}
+                    ></div>
+                    <MenuItem
+                        onClick={async () =>
+                            toast.promise(import_problem(), DEFAULT_TOAST_DATA)}
                     >
-                        <button
-                            on:click={async () =>
-                                toast.promise(
-                                    changeTemplate(),
-                                    DEFAULT_TOAST_DATA
-                                )}
-                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
-                            role="menuitem"
-                        >
-                            Document Template
-                        </button>
-                        <button
-                            on:click={async () =>
-                                toast.promise(
-                                    changeAnsSheetTemplate(),
-                                    DEFAULT_TOAST_DATA
-                                )}
-                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
-                            role="menuitem"
-                        >
-                            Answer Sheet Template
-                        </button>
-                        <div class="border-t my-1 dark:border-gray-600"></div>
-                        <button
-                            on:click={async () =>
-                                toast.promise(
-                                    import_problem(),
-                                    DEFAULT_TOAST_DATA
-                                )}
-                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
-                            role="menuitem"
-                        >
-                            Import Problem Template
-                        </button>
-                    </div>
-                </div>
+                        Import Problem Template
+                    </MenuItem>
+                </Dropdown>
 
-                <!-- Generation Buttons -->
                 <div class="flex items-center space-x-2">
                     <button
                         on:click={() =>
@@ -431,110 +360,34 @@
 
             <!-- Desktop Right Section -->
             <div class="hidden lg:flex lg:items-center lg:space-x-2">
-                <!-- Clipboard Dropdown -->
-                <div
-                    class="relative group"
-                    role="group"
-                    aria-label="Clipboard actions"
-                >
-                    <button
-                        class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md flex items-center gap-1 focus:ring-2 focus:ring-blue-500 border border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition-colors cursor-pointer"
-                        aria-haspopup="true"
+                <Dropdown title="Clipboard" position="right">
+                    <MenuItem
+                        onClick={() =>
+                            toast.promise(
+                                writeText($locally_generated_test),
+                                DEFAULT_TOAST_DATA
+                            )}
                     >
-                        Clipboard
-                        <svg
-                            class="w-4 h-4"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M19 9l-7 7-7-7"
-                            />
-                        </svg>
-                    </button>
-                    <div
-                        class="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute top-full right-0 mt-1 w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md py-1 border border-gray-200 dark:border-gray-700 transition-all duration-200 ease-out cursor-pointer"
+                        Copy Generated Test
+                    </MenuItem>
+                    <MenuItem
+                        onClick={() =>
+                            toast.promise(
+                                writeText($locally_generated_ans_sheet),
+                                DEFAULT_TOAST_DATA
+                            )}
                     >
-                        <button
-                            on:click={() =>
-                                toast.promise(
-                                    writeText($locally_generated_test),
-                                    DEFAULT_TOAST_DATA
-                                )}
-                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
-                            role="menuitem"
-                        >
-                            Copy Generated Test
-                        </button>
-                        <button
-                            on:click={() =>
-                                toast.promise(
-                                    writeText($locally_generated_ans_sheet),
-                                    DEFAULT_TOAST_DATA
-                                )}
-                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
-                            role="menuitem"
-                        >
-                            Copy Answer Sheet
-                        </button>
-                    </div>
-                </div>
+                        Copy Answer Sheet
+                    </MenuItem>
+                </Dropdown>
 
-                <!-- Image Management -->
-                <div
-                    class="relative group"
-                    role="group"
-                    aria-label="Image management"
-                >
-                    <button
-                        class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md flex items-center gap-1 focus:ring-2 focus:ring-blue-500 border border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition-colors cursor-pointer"
-                        aria-haspopup="true"
-                    >
-                        Images
-                        <svg
-                            class="w-4 h-4"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M19 9l-7 7-7-7"
-                            />
-                        </svg>
-                    </button>
-                    <div
-                        class="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute top-full right-0 mt-1 w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md py-1 border border-gray-200 dark:border-gray-700 transition-all duration-200 ease-out cursor-pointer"
-                    >
-                        <button
-                            on:click={showImagesDirectory}
-                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
-                            role="menuitem"
-                        >
-                            Show Image Directory
-                        </button>
-                        <button
-                            on:click={backupImages}
-                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
-                            role="menuitem"
-                        >
-                            Backup Images
-                        </button>
-                        <button
-                            on:click={importImages}
-                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
-                            role="menuitem"
-                        >
-                            Import Images
-                        </button>
-                    </div>
-                </div>
+                <Dropdown title="Images" position="right">
+                    <MenuItem onClick={showImagesDirectory}>
+                        Show Image Directory
+                    </MenuItem>
+                    <MenuItem onClick={backupImages}>Backup Images</MenuItem>
+                    <MenuItem onClick={importImages}>Import Images</MenuItem>
+                </Dropdown>
             </div>
         </div>
     </div>
@@ -548,7 +401,6 @@
             role="menu"
         >
             <div class="px-2 pt-2 pb-3 space-y-1">
-                <!-- New Document -->
                 <button
                     on:click={() => {
                         SaveChangesPopup(() => data.set(DEFAULT_DATA))
@@ -559,37 +411,15 @@
                     New Document
                 </button>
 
-                <!-- Data Management Mobile -->
-                <div class="relative">
-                    <button
-                        on:click={() =>
-                            (activeDropdown =
-                                activeDropdown === "data" ? null : "data")}
-                        class="w-full flex justify-between items-center px-3 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md"
-                    >
-                        Data Management
-                        <svg
-                            class="w-4 h-4 transform transition-transform"
-                            class:rotate-180={activeDropdown === "data"}
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M19 9l-7 7-7-7"
-                            />
-                        </svg>
-                    </button>
-                    <div
-                        class:block={activeDropdown === "data"}
-                        class:hidden={activeDropdown !== "data"}
-                        class="pl-4"
-                    >
-                        <button
-                            on:click={() => {
+                <MobileDropdown
+                    section="data"
+                    {activeDropdown}
+                    setActive={(s) => (activeDropdown = s)}
+                >
+                    <span slot="title">Data Management</span>
+                    <div slot="content">
+                        <MenuItem
+                            onClick={() => {
                                 SaveChangesPopup(() =>
                                     toast.promise(
                                         fetch_data(),
@@ -598,25 +428,26 @@
                                 )
                                 isMobileMenuOpen = false
                             }}
-                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
                         >
                             Import Data
-                        </button>
-                        <button
-                            on:click={() => {
+                        </MenuItem>
+                        <MenuItem
+                            onClick={() => {
                                 toast.promise(
                                     importStudentsList,
                                     DEFAULT_TOAST_DATA
                                 )
                                 isMobileMenuOpen = false
                             }}
-                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
                         >
                             Import Student Roster
-                        </button>
-                        <div class="border-t my-1 dark:border-gray-600"></div>
-                        <button
-                            on:click={() => {
+                        </MenuItem>
+                        <div
+                            class="border-t my-1 dark:border-gray-600"
+                            aria-hidden={true}
+                        ></div>
+                        <MenuItem
+                            onClick={() => {
                                 toast.promise(
                                     invoke_typesafe("save_data", {
                                         data: JSON.stringify($data),
@@ -625,12 +456,11 @@
                                 )
                                 isMobileMenuOpen = false
                             }}
-                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
                         >
                             Export Data
-                        </button>
-                        <button
-                            on:click={() => {
+                        </MenuItem>
+                        <MenuItem
+                            onClick={() => {
                                 toast.promise(
                                     invoke_typesafe("save_data", {
                                         data: JSON.stringify($students_list),
@@ -639,85 +469,59 @@
                                 )
                                 isMobileMenuOpen = false
                             }}
-                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
                         >
                             Export Student Roster
-                        </button>
+                        </MenuItem>
                     </div>
-                </div>
+                </MobileDropdown>
 
-                <!-- Templates Mobile -->
-                <div class="relative">
-                    <button
-                        on:click={() =>
-                            (activeDropdown =
-                                activeDropdown === "templates"
-                                    ? null
-                                    : "templates")}
-                        class="w-full flex justify-between items-center px-3 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md"
-                    >
-                        Templates
-                        <svg
-                            class="w-4 h-4 transform transition-transform"
-                            class:rotate-180={activeDropdown === "templates"}
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M19 9l-7 7-7-7"
-                            />
-                        </svg>
-                    </button>
-                    <div
-                        class:block={activeDropdown === "templates"}
-                        class:hidden={activeDropdown !== "templates"}
-                        class="pl-4"
-                    >
-                        <button
-                            on:click={() => {
+                <MobileDropdown
+                    section="templates"
+                    {activeDropdown}
+                    setActive={(s) => (activeDropdown = s)}
+                >
+                    <span slot="title">Templates</span>
+                    <div slot="content">
+                        <MenuItem
+                            onClick={() => {
                                 toast.promise(
                                     changeTemplate(),
                                     DEFAULT_TOAST_DATA
                                 )
                                 isMobileMenuOpen = false
                             }}
-                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
                         >
                             Document Template
-                        </button>
-                        <button
-                            on:click={() => {
+                        </MenuItem>
+                        <MenuItem
+                            onClick={() => {
                                 toast.promise(
                                     changeAnsSheetTemplate(),
                                     DEFAULT_TOAST_DATA
                                 )
                                 isMobileMenuOpen = false
                             }}
-                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
                         >
                             Answer Sheet Template
-                        </button>
-                        <div class="border-t my-1 dark:border-gray-600"></div>
-                        <button
-                            on:click={() => {
+                        </MenuItem>
+                        <div
+                            class="border-t my-1 dark:border-gray-600"
+                            aria-hidden={true}
+                        ></div>
+                        <MenuItem
+                            onClick={() => {
                                 toast.promise(
                                     import_problem(),
                                     DEFAULT_TOAST_DATA
                                 )
                                 isMobileMenuOpen = false
                             }}
-                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
                         >
                             Import Problem Template
-                        </button>
+                        </MenuItem>
                     </div>
-                </div>
+                </MobileDropdown>
 
-                <!-- Generation Mobile -->
                 <button
                     on:click={() => {
                         toast.promise(genTest(), DEFAULT_TOAST_DATA)
@@ -740,122 +544,71 @@
                     Generate with Students
                 </button>
 
-                <!-- Clipboard Mobile -->
-                <div class="relative">
-                    <button
-                        on:click={() =>
-                            (activeDropdown =
-                                activeDropdown === "clipboard"
-                                    ? null
-                                    : "clipboard")}
-                        class="w-full flex justify-between items-center px-3 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md"
-                    >
-                        Clipboard
-                        <svg
-                            class="w-4 h-4 transform transition-transform"
-                            class:rotate-180={activeDropdown === "clipboard"}
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M19 9l-7 7-7-7"
-                            />
-                        </svg>
-                    </button>
-                    <div
-                        class:block={activeDropdown === "clipboard"}
-                        class:hidden={activeDropdown !== "clipboard"}
-                        class="pl-4"
-                    >
-                        <button
-                            on:click={() => {
+                <MobileDropdown
+                    section="clipboard"
+                    {activeDropdown}
+                    setActive={(s) => (activeDropdown = s)}
+                >
+                    <span slot="title">Clipboard</span>
+                    <div slot="content">
+                        <MenuItem
+                            onClick={() => {
                                 toast.promise(
                                     writeText($locally_generated_test),
                                     DEFAULT_TOAST_DATA
                                 )
                                 isMobileMenuOpen = false
                             }}
-                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
                         >
                             Copy Generated Test
-                        </button>
-                        <button
-                            on:click={() => {
+                        </MenuItem>
+                        <MenuItem
+                            onClick={() => {
                                 toast.promise(
                                     writeText($locally_generated_ans_sheet),
                                     DEFAULT_TOAST_DATA
                                 )
                                 isMobileMenuOpen = false
                             }}
-                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
                         >
                             Copy Answer Sheet
-                        </button>
+                        </MenuItem>
                     </div>
-                </div>
+                </MobileDropdown>
 
-                <!-- Images Mobile -->
-                <div class="relative">
-                    <button
-                        on:click={() =>
-                            (activeDropdown =
-                                activeDropdown === "images" ? null : "images")}
-                        class="w-full flex justify-between items-center px-3 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md"
-                    >
-                        Images
-                        <svg
-                            class="w-4 h-4 transform transition-transform"
-                            class:rotate-180={activeDropdown === "images"}
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M19 9l-7 7-7-7"
-                            />
-                        </svg>
-                    </button>
-                    <div
-                        class:block={activeDropdown === "images"}
-                        class:hidden={activeDropdown !== "images"}
-                        class="pl-4"
-                    >
-                        <button
-                            on:click={() => {
+                <MobileDropdown
+                    section="images"
+                    {activeDropdown}
+                    setActive={(s) => (activeDropdown = s)}
+                >
+                    <span slot="title">Images</span>
+                    <div slot="content">
+                        <MenuItem
+                            onClick={() => {
                                 showImagesDirectory()
                                 isMobileMenuOpen = false
                             }}
-                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
                         >
                             Show Image Directory
-                        </button>
-                        <button
-                            on:click={() => {
+                        </MenuItem>
+                        <MenuItem
+                            onClick={() => {
                                 backupImages()
                                 isMobileMenuOpen = false
                             }}
-                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
                         >
                             Backup Images
-                        </button>
-                        <button
-                            on:click={() => {
+                        </MenuItem>
+                        <MenuItem
+                            onClick={() => {
                                 importImages()
                                 isMobileMenuOpen = false
                             }}
-                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
                         >
                             Import Images
-                        </button>
+                        </MenuItem>
                     </div>
-                </div>
+                </MobileDropdown>
             </div>
         </div>
     </div>
