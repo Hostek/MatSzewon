@@ -26,6 +26,9 @@
     import { backupImages } from "$lib/utils/onclick/backupImages"
     import { showImagesDirectory } from "$lib/utils/onclick/showImagesDirectory"
 
+    let isMobileMenuOpen = false
+    let activeDropdown: string | null = null
+
     export function SaveChangesPopup(f: () => void, t = true) {
         if ($data === DEFAULT_DATA && t) {
             f()
@@ -223,7 +226,31 @@
 >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
-            <div class="flex items-center space-x-2">
+            <!-- Mobile menu button -->
+            <div class="flex items-center lg:hidden">
+                <button
+                    on:click={() => (isMobileMenuOpen = !isMobileMenuOpen)}
+                    class="p-2 rounded-md text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    aria-label="Open main menu"
+                >
+                    <svg
+                        class="h-6 w-6"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"
+                        />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Desktop Left Section -->
+            <div class="hidden lg:flex lg:items-center lg:space-x-2">
                 <button
                     on:click={() =>
                         SaveChangesPopup(() => data.set(DEFAULT_DATA))}
@@ -233,6 +260,7 @@
                     New Document
                 </button>
 
+                <!-- Data Dropdown -->
                 <div
                     class="relative group"
                     role="group"
@@ -314,6 +342,7 @@
                     </div>
                 </div>
 
+                <!-- Templates Dropdown -->
                 <div
                     class="relative group"
                     role="group"
@@ -378,6 +407,7 @@
                     </div>
                 </div>
 
+                <!-- Generation Buttons -->
                 <div class="flex items-center space-x-2">
                     <button
                         on:click={() =>
@@ -399,7 +429,9 @@
                 </div>
             </div>
 
-            <div class="flex items-center space-x-2">
+            <!-- Desktop Right Section -->
+            <div class="hidden lg:flex lg:items-center lg:space-x-2">
+                <!-- Clipboard Dropdown -->
                 <div
                     class="relative group"
                     role="group"
@@ -452,6 +484,7 @@
                     </div>
                 </div>
 
+                <!-- Image Management -->
                 <div
                     class="relative group"
                     role="group"
@@ -497,6 +530,327 @@
                             on:click={importImages}
                             class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
                             role="menuitem"
+                        >
+                            Import Images
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="lg:hidden relative">
+        <div
+            class="origin-top absolute left-0 right-0 bg-white dark:bg-gray-800 shadow-lg"
+            class:block={isMobileMenuOpen}
+            class:hidden={!isMobileMenuOpen}
+            role="menu"
+        >
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <!-- New Document -->
+                <button
+                    on:click={() => {
+                        SaveChangesPopup(() => data.set(DEFAULT_DATA))
+                        isMobileMenuOpen = false
+                    }}
+                    class="w-full block px-3 py-2 text-left rounded-md bg-blue-600 text-white hover:bg-blue-700"
+                >
+                    New Document
+                </button>
+
+                <!-- Data Management Mobile -->
+                <div class="relative">
+                    <button
+                        on:click={() =>
+                            (activeDropdown =
+                                activeDropdown === "data" ? null : "data")}
+                        class="w-full flex justify-between items-center px-3 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md"
+                    >
+                        Data Management
+                        <svg
+                            class="w-4 h-4 transform transition-transform"
+                            class:rotate-180={activeDropdown === "data"}
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"
+                            />
+                        </svg>
+                    </button>
+                    <div
+                        class:block={activeDropdown === "data"}
+                        class:hidden={activeDropdown !== "data"}
+                        class="pl-4"
+                    >
+                        <button
+                            on:click={() => {
+                                SaveChangesPopup(() =>
+                                    toast.promise(
+                                        fetch_data(),
+                                        DEFAULT_TOAST_DATA
+                                    )
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
+                        >
+                            Import Data
+                        </button>
+                        <button
+                            on:click={() => {
+                                toast.promise(
+                                    importStudentsList,
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
+                        >
+                            Import Student Roster
+                        </button>
+                        <div class="border-t my-1 dark:border-gray-600"></div>
+                        <button
+                            on:click={() => {
+                                toast.promise(
+                                    invoke_typesafe("save_data", {
+                                        data: JSON.stringify($data),
+                                    }),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
+                        >
+                            Export Data
+                        </button>
+                        <button
+                            on:click={() => {
+                                toast.promise(
+                                    invoke_typesafe("save_data", {
+                                        data: JSON.stringify($students_list),
+                                    }),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
+                        >
+                            Export Student Roster
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Templates Mobile -->
+                <div class="relative">
+                    <button
+                        on:click={() =>
+                            (activeDropdown =
+                                activeDropdown === "templates"
+                                    ? null
+                                    : "templates")}
+                        class="w-full flex justify-between items-center px-3 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md"
+                    >
+                        Templates
+                        <svg
+                            class="w-4 h-4 transform transition-transform"
+                            class:rotate-180={activeDropdown === "templates"}
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"
+                            />
+                        </svg>
+                    </button>
+                    <div
+                        class:block={activeDropdown === "templates"}
+                        class:hidden={activeDropdown !== "templates"}
+                        class="pl-4"
+                    >
+                        <button
+                            on:click={() => {
+                                toast.promise(
+                                    changeTemplate(),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
+                        >
+                            Document Template
+                        </button>
+                        <button
+                            on:click={() => {
+                                toast.promise(
+                                    changeAnsSheetTemplate(),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
+                        >
+                            Answer Sheet Template
+                        </button>
+                        <div class="border-t my-1 dark:border-gray-600"></div>
+                        <button
+                            on:click={() => {
+                                toast.promise(
+                                    import_problem(),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
+                        >
+                            Import Problem Template
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Generation Mobile -->
+                <button
+                    on:click={() => {
+                        toast.promise(genTest(), DEFAULT_TOAST_DATA)
+                        isMobileMenuOpen = false
+                    }}
+                    class="w-full block px-3 py-2 text-left rounded-md bg-emerald-600 text-white hover:bg-emerald-700"
+                >
+                    Generate Test
+                </button>
+                <button
+                    on:click={() => {
+                        toast.promise(
+                            genTest({ use_students_list: true }),
+                            DEFAULT_TOAST_DATA
+                        )
+                        isMobileMenuOpen = false
+                    }}
+                    class="w-full block px-3 py-2 text-left rounded-md bg-emerald-600 text-white hover:bg-emerald-700"
+                >
+                    Generate with Students
+                </button>
+
+                <!-- Clipboard Mobile -->
+                <div class="relative">
+                    <button
+                        on:click={() =>
+                            (activeDropdown =
+                                activeDropdown === "clipboard"
+                                    ? null
+                                    : "clipboard")}
+                        class="w-full flex justify-between items-center px-3 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md"
+                    >
+                        Clipboard
+                        <svg
+                            class="w-4 h-4 transform transition-transform"
+                            class:rotate-180={activeDropdown === "clipboard"}
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"
+                            />
+                        </svg>
+                    </button>
+                    <div
+                        class:block={activeDropdown === "clipboard"}
+                        class:hidden={activeDropdown !== "clipboard"}
+                        class="pl-4"
+                    >
+                        <button
+                            on:click={() => {
+                                toast.promise(
+                                    writeText($locally_generated_test),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
+                        >
+                            Copy Generated Test
+                        </button>
+                        <button
+                            on:click={() => {
+                                toast.promise(
+                                    writeText($locally_generated_ans_sheet),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
+                        >
+                            Copy Answer Sheet
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Images Mobile -->
+                <div class="relative">
+                    <button
+                        on:click={() =>
+                            (activeDropdown =
+                                activeDropdown === "images" ? null : "images")}
+                        class="w-full flex justify-between items-center px-3 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md"
+                    >
+                        Images
+                        <svg
+                            class="w-4 h-4 transform transition-transform"
+                            class:rotate-180={activeDropdown === "images"}
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"
+                            />
+                        </svg>
+                    </button>
+                    <div
+                        class:block={activeDropdown === "images"}
+                        class:hidden={activeDropdown !== "images"}
+                        class="pl-4"
+                    >
+                        <button
+                            on:click={() => {
+                                showImagesDirectory()
+                                isMobileMenuOpen = false
+                            }}
+                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
+                        >
+                            Show Image Directory
+                        </button>
+                        <button
+                            on:click={() => {
+                                backupImages()
+                                isMobileMenuOpen = false
+                            }}
+                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
+                        >
+                            Backup Images
+                        </button>
+                        <button
+                            on:click={() => {
+                                importImages()
+                                isMobileMenuOpen = false
+                            }}
+                            class="w-full px-3 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-md"
                         >
                             Import Images
                         </button>

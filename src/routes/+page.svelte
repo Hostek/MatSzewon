@@ -16,9 +16,10 @@
     // tester()
 </script>
 
+<Buttons />
+
 <main class="ubuntu-mono-regular">
     <div class="title">MatSzewon</div>
-    <Buttons />
     <hr />
     <TestMetadata />
     <hr />
