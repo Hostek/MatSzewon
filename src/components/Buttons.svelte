@@ -1,3 +1,5 @@
+<!-- @TODO code refactor this code .. like fr -->
+
 <script lang="ts">
     import { data } from "$lib/stores/data"
     import { locally_generated_test } from "$lib/stores/locally_generated_test"
@@ -25,6 +27,12 @@
     import { importImages } from "$lib/utils/onclick/importImages"
     import { backupImages } from "$lib/utils/onclick/backupImages"
     import { showImagesDirectory } from "$lib/utils/onclick/showImagesDirectory"
+    import Dropdown from "./navbar/Dropdown.svelte"
+    import MenuItem from "./navbar/MenuItem.svelte"
+    import MobileDropdown from "./navbar/MobileDropdown.svelte"
+
+    let isMobileMenuOpen = false
+    let activeDropdown: string | null = null
 
     export function SaveChangesPopup(f: () => void, t = true) {
         if ($data === DEFAULT_DATA && t) {
@@ -96,7 +104,7 @@
             str.includes("END_DEFINE_COMMANDS")
         )
 
-        console.log({ setup_idx, end_setup_idx })
+        // console.log({ setup_idx, end_setup_idx })
 
         const setup_arr = [
             `\\newcommand{\\testdate}{${$data.test_date}}`,
@@ -217,119 +225,393 @@
     }
 </script>
 
-<div class="btns">
-    <button
-        on:click={() => {
-            SaveChangesPopup(() => data.set(DEFAULT_DATA))
-        }}>New</button
-    >
-    <button
-        on:click={async () => {
-            SaveChangesPopup(() =>
-                toast.promise(fetch_data(), DEFAULT_TOAST_DATA)
-            )
-        }}
-    >
-        Import
-    </button>
-    <button
-        on:click={async () => {
-            toast.promise(importStudentsList, DEFAULT_TOAST_DATA)
-        }}
-    >
-        Import Students List
-    </button>
-    <button
-        on:click={() => {
-            toast.promise(
-                invoke_typesafe("save_data", {
-                    data: JSON.stringify($data),
-                }),
-                DEFAULT_TOAST_DATA
-            )
-        }}
-    >
-        Export
-    </button>
-    <button
-        on:click={async () => {
-            toast.promise(
-                invoke_typesafe("save_data", {
-                    data: JSON.stringify($students_list),
-                }),
-                DEFAULT_TOAST_DATA
-            )
-        }}
-    >
-        Export Students List
-    </button>
-    <button
-        on:click={async () => {
-            toast.promise(changeTemplate(), DEFAULT_TOAST_DATA)
-        }}
-    >
-        Change Template
-    </button>
-    <button
-        on:click={async () => {
-            toast.promise(changeAnsSheetTemplate(), DEFAULT_TOAST_DATA)
-        }}
-    >
-        Change Answer Sheet Template
-    </button>
-    <button
-        on:click={async () => {
-            toast.promise(import_problem(), DEFAULT_TOAST_DATA)
-        }}>import problem</button
-    >
-    <button
-        on:click={() => {
-            toast.promise(genTest(), DEFAULT_TOAST_DATA)
-        }}
-    >
-        gen
-    </button>
-    <button
-        on:click={() => {
-            toast.promise(
-                genTest({ use_students_list: true }),
-                DEFAULT_TOAST_DATA
-            )
-        }}
-    >
-        gen with students
-    </button>
+<nav
+    class="bg-white dark:bg-gray-800 shadow-sm fixed top-0 left-0 right-0 z-50 border-b border-gray-200 dark:border-gray-700"
+    aria-label="Main navigation"
+>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+            <!-- Mobile menu button -->
+            <div class="flex items-center lg:hidden">
+                <button
+                    on:click={() => (isMobileMenuOpen = !isMobileMenuOpen)}
+                    class="p-2 rounded-md text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    aria-label="Open main menu"
+                >
+                    <svg
+                        class="h-6 w-6"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"
+                        />
+                    </svg>
+                </button>
+            </div>
 
-    <button
-        on:click={() => {
-            toast.promise(
-                writeText($locally_generated_test),
-                DEFAULT_TOAST_DATA
-            )
-        }}
-    >
-        copy to clipboard (generated test)
-    </button>
-    <button
-        on:click={() => {
-            toast.promise(
-                writeText($locally_generated_ans_sheet),
-                DEFAULT_TOAST_DATA
-            )
-        }}
-    >
-        copy to clipboard (ans sheet)
-    </button>
-    <button on:click={showImagesDirectory}> show images dir </button>
-    <button on:click={backupImages}> Backup Images </button>
-    <button on:click={importImages}> Import Images </button>
-    <!-- {/if} -->
-</div>
+            <!-- Desktop Left Section -->
+            <div class="hidden lg:flex lg:items-center lg:space-x-2">
+                <button
+                    on:click={() =>
+                        SaveChangesPopup(() => data.set(DEFAULT_DATA))}
+                    class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors dark:focus:ring-offset-gray-800 cursor-pointer"
+                    aria-label="Create new document"
+                >
+                    New Document
+                </button>
 
-<style lang="scss">
-    .btns {
-        button {
-            font-size: 2rem;
-        }
-    }
-</style>
+                <Dropdown title="Data">
+                    <MenuItem
+                        onClick={async () =>
+                            SaveChangesPopup(() =>
+                                toast.promise(fetch_data(), DEFAULT_TOAST_DATA)
+                            )}
+                    >
+                        Import Data
+                    </MenuItem>
+                    <MenuItem
+                        onClick={async () =>
+                            toast.promise(
+                                importStudentsList,
+                                DEFAULT_TOAST_DATA
+                            )}
+                    >
+                        Import Student Roster
+                    </MenuItem>
+                    <div
+                        class="border-t my-1 dark:border-gray-600"
+                        aria-hidden={true}
+                    ></div>
+                    <MenuItem
+                        onClick={() =>
+                            toast.promise(
+                                invoke_typesafe("save_data", {
+                                    data: JSON.stringify($data),
+                                }),
+                                DEFAULT_TOAST_DATA
+                            )}
+                    >
+                        Export Data
+                    </MenuItem>
+                    <MenuItem
+                        onClick={async () =>
+                            toast.promise(
+                                invoke_typesafe("save_data", {
+                                    data: JSON.stringify($students_list),
+                                }),
+                                DEFAULT_TOAST_DATA
+                            )}
+                    >
+                        Export Student Roster
+                    </MenuItem>
+                </Dropdown>
+
+                <Dropdown title="Templates">
+                    <MenuItem
+                        onClick={async () =>
+                            toast.promise(changeTemplate(), DEFAULT_TOAST_DATA)}
+                    >
+                        Document Template
+                    </MenuItem>
+                    <MenuItem
+                        onClick={async () =>
+                            toast.promise(
+                                changeAnsSheetTemplate(),
+                                DEFAULT_TOAST_DATA
+                            )}
+                    >
+                        Answer Sheet Template
+                    </MenuItem>
+                    <div
+                        class="border-t my-1 dark:border-gray-600"
+                        aria-hidden={true}
+                    ></div>
+                    <MenuItem
+                        onClick={async () =>
+                            toast.promise(import_problem(), DEFAULT_TOAST_DATA)}
+                    >
+                        Import Problem Template
+                    </MenuItem>
+                </Dropdown>
+
+                <div class="flex items-center space-x-2">
+                    <button
+                        on:click={() =>
+                            toast.promise(genTest(), DEFAULT_TOAST_DATA)}
+                        class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors dark:focus:ring-offset-gray-800 cursor-pointer"
+                    >
+                        Generate Test
+                    </button>
+                    <button
+                        on:click={() =>
+                            toast.promise(
+                                genTest({ use_students_list: true }),
+                                DEFAULT_TOAST_DATA
+                            )}
+                        class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors dark:focus:ring-offset-gray-800 cursor-pointer"
+                    >
+                        Generate with Students
+                    </button>
+                </div>
+            </div>
+
+            <!-- Desktop Right Section -->
+            <div class="hidden lg:flex lg:items-center lg:space-x-2">
+                <Dropdown title="Clipboard" position="right">
+                    <MenuItem
+                        onClick={() =>
+                            toast.promise(
+                                writeText($locally_generated_test),
+                                DEFAULT_TOAST_DATA
+                            )}
+                    >
+                        Copy Generated Test
+                    </MenuItem>
+                    <MenuItem
+                        onClick={() =>
+                            toast.promise(
+                                writeText($locally_generated_ans_sheet),
+                                DEFAULT_TOAST_DATA
+                            )}
+                    >
+                        Copy Answer Sheet
+                    </MenuItem>
+                </Dropdown>
+
+                <Dropdown title="Images" position="right">
+                    <MenuItem onClick={showImagesDirectory}>
+                        Show Image Directory
+                    </MenuItem>
+                    <MenuItem onClick={backupImages}>Backup Images</MenuItem>
+                    <MenuItem onClick={importImages}>Import Images</MenuItem>
+                </Dropdown>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="lg:hidden relative">
+        <div
+            class="origin-top absolute left-0 right-0 bg-white dark:bg-gray-800 shadow-lg"
+            class:block={isMobileMenuOpen}
+            class:hidden={!isMobileMenuOpen}
+            role="menu"
+        >
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <button
+                    on:click={() => {
+                        SaveChangesPopup(() => data.set(DEFAULT_DATA))
+                        isMobileMenuOpen = false
+                    }}
+                    class="w-full block px-3 py-2 text-left rounded-md bg-blue-600 text-white hover:bg-blue-700"
+                >
+                    New Document
+                </button>
+
+                <MobileDropdown
+                    section="data"
+                    {activeDropdown}
+                    setActive={(s) => (activeDropdown = s)}
+                >
+                    <span slot="title">Data Management</span>
+                    <div slot="content">
+                        <MenuItem
+                            onClick={() => {
+                                SaveChangesPopup(() =>
+                                    toast.promise(
+                                        fetch_data(),
+                                        DEFAULT_TOAST_DATA
+                                    )
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                        >
+                            Import Data
+                        </MenuItem>
+                        <MenuItem
+                            onClick={() => {
+                                toast.promise(
+                                    importStudentsList,
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                        >
+                            Import Student Roster
+                        </MenuItem>
+                        <div
+                            class="border-t my-1 dark:border-gray-600"
+                            aria-hidden={true}
+                        ></div>
+                        <MenuItem
+                            onClick={() => {
+                                toast.promise(
+                                    invoke_typesafe("save_data", {
+                                        data: JSON.stringify($data),
+                                    }),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                        >
+                            Export Data
+                        </MenuItem>
+                        <MenuItem
+                            onClick={() => {
+                                toast.promise(
+                                    invoke_typesafe("save_data", {
+                                        data: JSON.stringify($students_list),
+                                    }),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                        >
+                            Export Student Roster
+                        </MenuItem>
+                    </div>
+                </MobileDropdown>
+
+                <MobileDropdown
+                    section="templates"
+                    {activeDropdown}
+                    setActive={(s) => (activeDropdown = s)}
+                >
+                    <span slot="title">Templates</span>
+                    <div slot="content">
+                        <MenuItem
+                            onClick={() => {
+                                toast.promise(
+                                    changeTemplate(),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                        >
+                            Document Template
+                        </MenuItem>
+                        <MenuItem
+                            onClick={() => {
+                                toast.promise(
+                                    changeAnsSheetTemplate(),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                        >
+                            Answer Sheet Template
+                        </MenuItem>
+                        <div
+                            class="border-t my-1 dark:border-gray-600"
+                            aria-hidden={true}
+                        ></div>
+                        <MenuItem
+                            onClick={() => {
+                                toast.promise(
+                                    import_problem(),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                        >
+                            Import Problem Template
+                        </MenuItem>
+                    </div>
+                </MobileDropdown>
+
+                <button
+                    on:click={() => {
+                        toast.promise(genTest(), DEFAULT_TOAST_DATA)
+                        isMobileMenuOpen = false
+                    }}
+                    class="w-full block px-3 py-2 text-left rounded-md bg-emerald-600 text-white hover:bg-emerald-700"
+                >
+                    Generate Test
+                </button>
+                <button
+                    on:click={() => {
+                        toast.promise(
+                            genTest({ use_students_list: true }),
+                            DEFAULT_TOAST_DATA
+                        )
+                        isMobileMenuOpen = false
+                    }}
+                    class="w-full block px-3 py-2 text-left rounded-md bg-emerald-600 text-white hover:bg-emerald-700"
+                >
+                    Generate with Students
+                </button>
+
+                <MobileDropdown
+                    section="clipboard"
+                    {activeDropdown}
+                    setActive={(s) => (activeDropdown = s)}
+                >
+                    <span slot="title">Clipboard</span>
+                    <div slot="content">
+                        <MenuItem
+                            onClick={() => {
+                                toast.promise(
+                                    writeText($locally_generated_test),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                        >
+                            Copy Generated Test
+                        </MenuItem>
+                        <MenuItem
+                            onClick={() => {
+                                toast.promise(
+                                    writeText($locally_generated_ans_sheet),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                        >
+                            Copy Answer Sheet
+                        </MenuItem>
+                    </div>
+                </MobileDropdown>
+
+                <MobileDropdown
+                    section="images"
+                    {activeDropdown}
+                    setActive={(s) => (activeDropdown = s)}
+                >
+                    <span slot="title">Images</span>
+                    <div slot="content">
+                        <MenuItem
+                            onClick={() => {
+                                showImagesDirectory()
+                                isMobileMenuOpen = false
+                            }}
+                        >
+                            Show Image Directory
+                        </MenuItem>
+                        <MenuItem
+                            onClick={() => {
+                                backupImages()
+                                isMobileMenuOpen = false
+                            }}
+                        >
+                            Backup Images
+                        </MenuItem>
+                        <MenuItem
+                            onClick={() => {
+                                importImages()
+                                isMobileMenuOpen = false
+                            }}
+                        >
+                            Import Images
+                        </MenuItem>
+                    </div>
+                </MobileDropdown>
+            </div>
+        </div>
+    </div>
+</nav>
