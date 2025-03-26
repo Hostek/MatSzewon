@@ -60,14 +60,14 @@
     }
         */
 
-    main {
-        background-color: rgb(62, 50, 45);
-        color: white;
-        min-height: 100vh;
+    // main {
+    //     background-color: rgb(62, 50, 45);
+    //     color: white;
+    //     min-height: 100vh;
 
-        .title {
-            text-align: center;
-            font-size: 3rem;
-        }
-    }
+    //     .title {
+    //         text-align: center;
+    //         font-size: 3rem;
+    //     }
+    // }
 </style>

@@ -217,5 +217,292 @@
     }
 </script>
 
-<style lang="scss">
-</style>
+<nav
+    class="bg-white dark:bg-gray-800 shadow-sm fixed top-0 left-0 right-0 z-50 border-b border-gray-200 dark:border-gray-700"
+    aria-label="Main navigation"
+>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+            <div class="flex items-center space-x-2">
+                <button
+                    on:click={() =>
+                        SaveChangesPopup(() => data.set(DEFAULT_DATA))}
+                    class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors dark:focus:ring-offset-gray-800 cursor-pointer"
+                    aria-label="Create new document"
+                >
+                    New Document
+                </button>
+
+                <div
+                    class="relative group"
+                    role="group"
+                    aria-label="Data management"
+                >
+                    <button
+                        class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md flex items-center gap-1 focus:ring-2 focus:ring-blue-500 border border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition-colors cursor-pointer"
+                        aria-haspopup="true"
+                    >
+                        Data
+                        <svg
+                            class="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"
+                            />
+                        </svg>
+                    </button>
+                    <div
+                        class="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute top-full left-0 mt-1 w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md py-1 border border-gray-200 dark:border-gray-700 transition-all duration-200 ease-out cursor-pointer"
+                    >
+                        <button
+                            on:click={async () =>
+                                SaveChangesPopup(() =>
+                                    toast.promise(
+                                        fetch_data(),
+                                        DEFAULT_TOAST_DATA
+                                    )
+                                )}
+                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
+                            role="menuitem"
+                        >
+                            Import Data
+                        </button>
+                        <button
+                            on:click={async () =>
+                                toast.promise(
+                                    importStudentsList,
+                                    DEFAULT_TOAST_DATA
+                                )}
+                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
+                            role="menuitem"
+                        >
+                            Import Student Roster
+                        </button>
+                        <div class="border-t my-1 dark:border-gray-600"></div>
+                        <button
+                            on:click={() =>
+                                toast.promise(
+                                    invoke_typesafe("save_data", {
+                                        data: JSON.stringify($data),
+                                    }),
+                                    DEFAULT_TOAST_DATA
+                                )}
+                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
+                            role="menuitem"
+                        >
+                            Export Data
+                        </button>
+                        <button
+                            on:click={async () =>
+                                toast.promise(
+                                    invoke_typesafe("save_data", {
+                                        data: JSON.stringify($students_list),
+                                    }),
+                                    DEFAULT_TOAST_DATA
+                                )}
+                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
+                            role="menuitem"
+                        >
+                            Export Student Roster
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="relative group"
+                    role="group"
+                    aria-label="Template management"
+                >
+                    <button
+                        class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md flex items-center gap-1 focus:ring-2 focus:ring-blue-500 border border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition-colors cursor-pointer"
+                        aria-haspopup="true"
+                    >
+                        Templates
+                        <svg
+                            class="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"
+                            />
+                        </svg>
+                    </button>
+                    <div
+                        class="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute top-full left-0 mt-1 w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md py-1 border border-gray-200 dark:border-gray-700 transition-all duration-200 ease-out cursor-pointer"
+                    >
+                        <button
+                            on:click={async () =>
+                                toast.promise(
+                                    changeTemplate(),
+                                    DEFAULT_TOAST_DATA
+                                )}
+                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
+                            role="menuitem"
+                        >
+                            Document Template
+                        </button>
+                        <button
+                            on:click={async () =>
+                                toast.promise(
+                                    changeAnsSheetTemplate(),
+                                    DEFAULT_TOAST_DATA
+                                )}
+                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
+                            role="menuitem"
+                        >
+                            Answer Sheet Template
+                        </button>
+                        <div class="border-t my-1 dark:border-gray-600"></div>
+                        <button
+                            on:click={async () =>
+                                toast.promise(
+                                    import_problem(),
+                                    DEFAULT_TOAST_DATA
+                                )}
+                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
+                            role="menuitem"
+                        >
+                            Import Problem Template
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <button
+                        on:click={() =>
+                            toast.promise(genTest(), DEFAULT_TOAST_DATA)}
+                        class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors dark:focus:ring-offset-gray-800 cursor-pointer"
+                    >
+                        Generate Test
+                    </button>
+                    <button
+                        on:click={() =>
+                            toast.promise(
+                                genTest({ use_students_list: true }),
+                                DEFAULT_TOAST_DATA
+                            )}
+                        class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors dark:focus:ring-offset-gray-800 cursor-pointer"
+                    >
+                        Generate with Students
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2">
+                <div
+                    class="relative group"
+                    role="group"
+                    aria-label="Clipboard actions"
+                >
+                    <button
+                        class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md flex items-center gap-1 focus:ring-2 focus:ring-blue-500 border border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition-colors cursor-pointer"
+                        aria-haspopup="true"
+                    >
+                        Clipboard
+                        <svg
+                            class="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"
+                            />
+                        </svg>
+                    </button>
+                    <div
+                        class="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute top-full right-0 mt-1 w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md py-1 border border-gray-200 dark:border-gray-700 transition-all duration-200 ease-out cursor-pointer"
+                    >
+                        <button
+                            on:click={() =>
+                                toast.promise(
+                                    writeText($locally_generated_test),
+                                    DEFAULT_TOAST_DATA
+                                )}
+                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
+                            role="menuitem"
+                        >
+                            Copy Generated Test
+                        </button>
+                        <button
+                            on:click={() =>
+                                toast.promise(
+                                    writeText($locally_generated_ans_sheet),
+                                    DEFAULT_TOAST_DATA
+                                )}
+                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
+                            role="menuitem"
+                        >
+                            Copy Answer Sheet
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="relative group"
+                    role="group"
+                    aria-label="Image management"
+                >
+                    <button
+                        class="px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md flex items-center gap-1 focus:ring-2 focus:ring-blue-500 border border-transparent hover:border-gray-300 dark:hover:border-gray-600 transition-colors cursor-pointer"
+                        aria-haspopup="true"
+                    >
+                        Images
+                        <svg
+                            class="w-4 h-4"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"
+                            />
+                        </svg>
+                    </button>
+                    <div
+                        class="invisible opacity-0 group-hover:visible group-hover:opacity-100 absolute top-full right-0 mt-1 w-48 bg-white dark:bg-gray-800 shadow-lg rounded-md py-1 border border-gray-200 dark:border-gray-700 transition-all duration-200 ease-out cursor-pointer"
+                    >
+                        <button
+                            on:click={showImagesDirectory}
+                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
+                            role="menuitem"
+                        >
+                            Show Image Directory
+                        </button>
+                        <button
+                            on:click={backupImages}
+                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
+                            role="menuitem"
+                        >
+                            Backup Images
+                        </button>
+                        <button
+                            on:click={importImages}
+                            class="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:bg-gray-50 dark:focus:bg-gray-700"
+                            role="menuitem"
+                        >
+                            Import Images
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
