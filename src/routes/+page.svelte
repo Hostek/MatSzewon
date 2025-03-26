@@ -9,6 +9,3 @@
 <Main />
 
 <Toaster richColors theme="dark" expand visibleToasts={5} duration={3000} />
-
-<style lang="scss">
-</style>
