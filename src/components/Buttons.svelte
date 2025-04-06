@@ -403,7 +403,7 @@
     <!-- Mobile Menu -->
     <div class="lg:hidden relative">
         <div
-            class="origin-top absolute left-0 right-0bg-gray-800 shadow-lg"
+            class="origin-top absolute left-0 right-0 bg-gray-800 shadow-lg"
             class:block={isMobileMenuOpen}
             class:hidden={!isMobileMenuOpen}
             role="menu"
