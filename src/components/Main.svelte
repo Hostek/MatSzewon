@@ -11,6 +11,7 @@
     import StudentList from "./main/sections/StudentList.svelte"
     import PreviewSection from "./main/sections/PreviewSection.svelte"
     import { variables } from "$lib/stores/variables"
+    import ProblemListSection from "./main/sections/ProblemListSection.svelte"
 
     // console.log({ $variables })
 
@@ -122,6 +123,10 @@
 
         <Section title="Student Roster">
             <StudentList />
+        </Section>
+
+        <Section title="Problems List">
+            <ProblemListSection />
         </Section>
 
         <Section title="Test Preview">
