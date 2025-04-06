@@ -7,7 +7,7 @@
 <div class="space-y-4">
     {#each $students_list.students as student, i}
         <div class="flex items-center gap-3">
-            <span class="w-20 text-gray-700 dark:text-gray-300"
+            <span class="w-20 text-gray-700 text-gray-300"
                 >Student #{i + 1}</span
             >
             <Input

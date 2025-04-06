@@ -88,19 +88,13 @@
     }
 </script>
 
-<main
-    class="min-h-screen bg-gray-50 dark:bg-gray-900 p-6 md:p-8 transition-colors"
->
+<main class="min-h-screen bg-gray-900 p-6 md:p-8 transition-colors">
     <div class="max-w-5xl mx-auto space-y-8">
         <header class="text-center space-y-3">
-            <h1
-                class="text-3xl md:text-4xl font-bold text-indigo-600 dark:text-indigo-400"
-            >
+            <h1 class="text-3xl md:text-4xl font-boldtext-indigo-400">
                 MatSzewon
             </h1>
-            <p class="text-gray-600 dark:text-gray-400 text-lg">
-                Test Configuration System
-            </p>
+            <p class="text-gray-400 text-lg">Test Configuration System</p>
         </header>
 
         <Section title="Test Metadata">

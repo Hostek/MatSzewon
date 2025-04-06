@@ -225,17 +225,19 @@
     }
 </script>
 
+<!-- bg-white ; border-gray-200 -->
 <nav
-    class="bg-white dark:bg-gray-800 shadow-sm fixed top-0 left-0 right-0 z-50 border-b border-gray-200 dark:border-gray-700"
+    class="bg-gray-800 shadow-sm fixed top-0 left-0 right-0 z-50 border-b border-gray-700"
     aria-label="Main navigation"
 >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <!-- Mobile menu button -->
             <div class="flex items-center lg:hidden">
+                <!-- text-gray-700 ; hover:bg-gray-100 -->
                 <button
                     on:click={() => (isMobileMenuOpen = !isMobileMenuOpen)}
-                    class="p-2 rounded-md text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    class="p-2 rounded-md text-gray-200 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     aria-label="Open main menu"
                 >
                     <svg
@@ -256,10 +258,12 @@
 
             <!-- Desktop Left Section -->
             <div class="hidden lg:flex lg:items-center lg:space-x-2">
+                <!-- focus:ring-blue-500  -->
                 <button
                     on:click={() =>
                         SaveChangesPopup(() => data.set(DEFAULT_DATA))}
-                    class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors dark:focus:ring-offset-gray-800 cursor-pointer"
+                    class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md focus:ring-2 transition-colors focus:ring-offset-2 focus:ring-blue-500
+                    focus:ring-offset-gray-800 cursor-pointer"
                     aria-label="Create new document"
                 >
                     New Document
@@ -283,8 +287,9 @@
                     >
                         Import Student Roster
                     </MenuItem>
+                    <!-- border no styles -->
                     <div
-                        class="border-t my-1 dark:border-gray-600"
+                        class="border-t my-1 border-gray-600"
                         aria-hidden={true}
                     ></div>
                     <MenuItem
@@ -328,7 +333,7 @@
                         Answer Sheet Template
                     </MenuItem>
                     <div
-                        class="border-t my-1 dark:border-gray-600"
+                        class="border-t my-1 border-gray-600"
                         aria-hidden={true}
                     ></div>
                     <MenuItem
@@ -340,10 +345,11 @@
                 </Dropdown>
 
                 <div class="flex items-center space-x-2">
+                    <!--focus:ring-emerald-500 -->
                     <button
                         on:click={() =>
                             toast.promise(genTest(), DEFAULT_TOAST_DATA)}
-                        class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors dark:focus:ring-offset-gray-800 cursor-pointer"
+                        class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md focus:ring-2 focus:ring-offset-2 transition-colors focus:ring-offset-gray-800 cursor-pointer"
                     >
                         Generate Test
                     </button>
@@ -353,7 +359,7 @@
                                 genTest({ use_students_list: true }),
                                 DEFAULT_TOAST_DATA
                             )}
-                        class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors dark:focus:ring-offset-gray-800 cursor-pointer"
+                        class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors focus:ring-offset-gray-800 cursor-pointer"
                     >
                         Generate with Students
                     </button>
@@ -397,7 +403,7 @@
     <!-- Mobile Menu -->
     <div class="lg:hidden relative">
         <div
-            class="origin-top absolute left-0 right-0 bg-white dark:bg-gray-800 shadow-lg"
+            class="origin-top absolute left-0 right-0bg-gray-800 shadow-lg"
             class:block={isMobileMenuOpen}
             class:hidden={!isMobileMenuOpen}
             role="menu"
@@ -445,7 +451,7 @@
                             Import Student Roster
                         </MenuItem>
                         <div
-                            class="border-t my-1 dark:border-gray-600"
+                            class="border-t my-1 border-gray-600"
                             aria-hidden={true}
                         ></div>
                         <MenuItem
@@ -507,7 +513,7 @@
                             Answer Sheet Template
                         </MenuItem>
                         <div
-                            class="border-t my-1 dark:border-gray-600"
+                            class="border-t my-1 border-gray-600"
                             aria-hidden={true}
                         ></div>
                         <MenuItem
