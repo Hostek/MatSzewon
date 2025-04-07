@@ -1,6 +1,8 @@
 <script lang="ts">
-    import { onMount } from "svelte"
+    import { onDestroy, onMount } from "svelte"
     import * as monaco from "monaco-editor"
+    import { locally_generated_test } from "$lib/stores/locally_generated_test"
+    import { DEFAULT_EDITOR_VALUE } from "../constants"
 
     let editor: monaco.editor.IStandaloneCodeEditor
     let container: HTMLDivElement
@@ -25,11 +27,8 @@
 
         // Create the Monaco Editor instance.
         editor = monaco.editor.create(container, {
-            value: `% Start writing your LaTeX here
-  \\documentclass{article}
-  \\begin{document}
-  Hello, LaTeX!
-  \\end{document}`,
+            value: DEFAULT_EDITOR_VALUE,
+            readOnly: true,
             language: "latex",
             theme: "vs-dark",
             automaticLayout: true,
@@ -42,6 +41,13 @@
             }
         }
     })
+
+    const unsubscribe = locally_generated_test.subscribe((value) => {
+        if (value) return editor.setValue(value)
+        else return DEFAULT_EDITOR_VALUE
+    })
+
+    onDestroy(unsubscribe)
 </script>
 
 <div bind:this={container} class="editor-container"></div>

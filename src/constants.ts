@@ -23,3 +23,5 @@ export const DEFAULT_TOAST_DATA = {
 } as const
 
 export const GREEN_COLOR = "#28a745" as const
+
+export const DEFAULT_EDITOR_VALUE = `% generate test to see the results!`

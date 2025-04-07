@@ -52,11 +52,38 @@
     }
 </script>
 
-<div>
-    <button on:click={() => moveProblemUp(id)}>up</button>
-    <button on:click={() => moveProblemDown(id)}>down</button>
-    <span>{statement}</span>
-    <button on:click={() => export_problem()}>export</button>
-    <button on:click={() => delete_problem()}>delete</button>
-    <!-- <span>id: {id}</span> -->
+<div
+    class="flex items-center gap-4 p-4 bg-gray-800 rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-200 border border-gray-700"
+>
+    <div class="flex items-center gap-2">
+        <button
+            on:click={() => moveProblemUp(id)}
+            class="px-3 py-1.5 bg-gray-700 hover:bg-gray-600 text-gray-200 rounded-md text-sm font-medium transition-colors duration-150 hover:ring-1 hover:ring-gray-500"
+        >
+            ↑
+        </button>
+        <button
+            on:click={() => moveProblemDown(id)}
+            class="px-3 py-1.5 bg-gray-700 hover:bg-gray-600 text-gray-200 rounded-md text-sm font-medium transition-colors duration-150 hover:ring-1 hover:ring-gray-500"
+        >
+            ↓
+        </button>
+    </div>
+
+    <span class="flex-1 text-gray-300 font-medium truncate">{statement}</span>
+
+    <div class="flex items-center gap-2">
+        <button
+            on:click={() => export_problem()}
+            class="px-3 py-1.5 bg-blue-900/30 hover:bg-blue-800/40 text-blue-300 rounded-md text-sm font-medium transition-colors duration-150 hover:ring-1 hover:ring-blue-400"
+        >
+            Export
+        </button>
+        <button
+            on:click={() => delete_problem()}
+            class="px-3 py-1.5 bg-red-900/30 hover:bg-red-800/40 text-red-300 rounded-md text-sm font-medium transition-colors duration-150 hover:ring-1 hover:ring-red-400"
+        >
+            Delete
+        </button>
+    </div>
 </div>

@@ -17,11 +17,11 @@
     <Input label="Caption" bind:value={imgCaption} />
     <Input label="Custom Options" bind:value={imgCustomOptions} />
 
-    <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded-lg">
-        <div class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+    <div class=" bg-gray-700 p-3 rounded-lg">
+        <div class="text-sm font-medium text-gray-300 mb-1">
             Current Image Directory:
         </div>
-        <div class="text-gray-600 dark:text-gray-400 break-words text-sm">
+        <div class=" text-gray-400 break-words text-sm">
             {imgPath}
         </div>
     </div>
