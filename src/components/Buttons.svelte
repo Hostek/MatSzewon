@@ -218,7 +218,6 @@
                 return
             }
         }
-
         const res = await invoke_typesafe("load_students_list", {})
 
         students_list.set(res)
@@ -270,6 +269,17 @@
                 </button>
 
                 <Dropdown title="Data">
+                    <MenuItem
+                        onClick={async () => {
+                            toast.promise(import_problem(), DEFAULT_TOAST_DATA)
+                        }}
+                    >
+                        Import Problem
+                    </MenuItem>
+                    <div
+                        class="border-t my-1 border-gray-600"
+                        aria-hidden={true}
+                    ></div>
                     <MenuItem
                         onClick={async () =>
                             SaveChangesPopup(() =>
@@ -332,7 +342,7 @@
                     >
                         Answer Sheet Template
                     </MenuItem>
-                    <div
+                    <!-- <div
                         class="border-t my-1 border-gray-600"
                         aria-hidden={true}
                     ></div>
@@ -341,7 +351,7 @@
                             toast.promise(import_problem(), DEFAULT_TOAST_DATA)}
                     >
                         Import Problem Template
-                    </MenuItem>
+                    </MenuItem> -->
                 </Dropdown>
 
                 <div class="flex items-center space-x-2">
@@ -426,6 +436,21 @@
                 >
                     <span slot="title">Data Management</span>
                     <div slot="content">
+                        <MenuItem
+                            onClick={async () => {
+                                toast.promise(
+                                    import_problem(),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                        >
+                            Import Problem
+                        </MenuItem>
+                        <div
+                            class="border-t my-1 border-gray-600"
+                            aria-hidden={true}
+                        ></div>
                         <MenuItem
                             onClick={() => {
                                 SaveChangesPopup(() =>
@@ -512,7 +537,7 @@
                         >
                             Answer Sheet Template
                         </MenuItem>
-                        <div
+                        <!-- <div
                             class="border-t my-1 border-gray-600"
                             aria-hidden={true}
                         ></div>
@@ -526,7 +551,7 @@
                             }}
                         >
                             Import Problem Template
-                        </MenuItem>
+                        </MenuItem> -->
                     </div>
                 </MobileDropdown>
 
