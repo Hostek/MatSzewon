@@ -30,6 +30,7 @@
     import Dropdown from "./navbar/Dropdown.svelte"
     import MenuItem from "./navbar/MenuItem.svelte"
     import MobileDropdown from "./navbar/MobileDropdown.svelte"
+    import Divider from "./navbar/Divider.svelte"
 
     let isMobileMenuOpen = false
     let activeDropdown: string | null = null
@@ -218,7 +219,6 @@
                 return
             }
         }
-
         const res = await invoke_typesafe("load_students_list", {})
 
         students_list.set(res)
@@ -271,6 +271,14 @@
 
                 <Dropdown title="Data">
                     <MenuItem
+                        onClick={async () => {
+                            toast.promise(import_problem(), DEFAULT_TOAST_DATA)
+                        }}
+                    >
+                        Import Problem
+                    </MenuItem>
+                    <Divider />
+                    <MenuItem
                         onClick={async () =>
                             SaveChangesPopup(() =>
                                 toast.promise(fetch_data(), DEFAULT_TOAST_DATA)
@@ -287,11 +295,7 @@
                     >
                         Import Student Roster
                     </MenuItem>
-                    <!-- border no styles -->
-                    <div
-                        class="border-t my-1 border-gray-600"
-                        aria-hidden={true}
-                    ></div>
+                    <Divider />
                     <MenuItem
                         onClick={() =>
                             toast.promise(
@@ -331,16 +335,6 @@
                             )}
                     >
                         Answer Sheet Template
-                    </MenuItem>
-                    <div
-                        class="border-t my-1 border-gray-600"
-                        aria-hidden={true}
-                    ></div>
-                    <MenuItem
-                        onClick={async () =>
-                            toast.promise(import_problem(), DEFAULT_TOAST_DATA)}
-                    >
-                        Import Problem Template
                     </MenuItem>
                 </Dropdown>
 
@@ -427,6 +421,18 @@
                     <span slot="title">Data Management</span>
                     <div slot="content">
                         <MenuItem
+                            onClick={async () => {
+                                toast.promise(
+                                    import_problem(),
+                                    DEFAULT_TOAST_DATA
+                                )
+                                isMobileMenuOpen = false
+                            }}
+                        >
+                            Import Problem
+                        </MenuItem>
+                        <Divider />
+                        <MenuItem
                             onClick={() => {
                                 SaveChangesPopup(() =>
                                     toast.promise(
@@ -450,10 +456,7 @@
                         >
                             Import Student Roster
                         </MenuItem>
-                        <div
-                            class="border-t my-1 border-gray-600"
-                            aria-hidden={true}
-                        ></div>
+                        <Divider />
                         <MenuItem
                             onClick={() => {
                                 toast.promise(
@@ -511,21 +514,6 @@
                             }}
                         >
                             Answer Sheet Template
-                        </MenuItem>
-                        <div
-                            class="border-t my-1 border-gray-600"
-                            aria-hidden={true}
-                        ></div>
-                        <MenuItem
-                            onClick={() => {
-                                toast.promise(
-                                    import_problem(),
-                                    DEFAULT_TOAST_DATA
-                                )
-                                isMobileMenuOpen = false
-                            }}
-                        >
-                            Import Problem Template
                         </MenuItem>
                     </div>
                 </MobileDropdown>
