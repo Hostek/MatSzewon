@@ -30,6 +30,7 @@
     import Dropdown from "./navbar/Dropdown.svelte"
     import MenuItem from "./navbar/MenuItem.svelte"
     import MobileDropdown from "./navbar/MobileDropdown.svelte"
+    import Divider from "./navbar/Divider.svelte"
 
     let isMobileMenuOpen = false
     let activeDropdown: string | null = null
@@ -276,10 +277,7 @@
                     >
                         Import Problem
                     </MenuItem>
-                    <div
-                        class="border-t my-1 border-gray-600"
-                        aria-hidden={true}
-                    ></div>
+                    <Divider />
                     <MenuItem
                         onClick={async () =>
                             SaveChangesPopup(() =>
@@ -297,11 +295,7 @@
                     >
                         Import Student Roster
                     </MenuItem>
-                    <!-- border no styles -->
-                    <div
-                        class="border-t my-1 border-gray-600"
-                        aria-hidden={true}
-                    ></div>
+                    <Divider />
                     <MenuItem
                         onClick={() =>
                             toast.promise(
@@ -447,10 +441,7 @@
                         >
                             Import Problem
                         </MenuItem>
-                        <div
-                            class="border-t my-1 border-gray-600"
-                            aria-hidden={true}
-                        ></div>
+                        <Divider />
                         <MenuItem
                             onClick={() => {
                                 SaveChangesPopup(() =>
@@ -475,10 +466,7 @@
                         >
                             Import Student Roster
                         </MenuItem>
-                        <div
-                            class="border-t my-1 border-gray-600"
-                            aria-hidden={true}
-                        ></div>
+                        <Divider />
                         <MenuItem
                             onClick={() => {
                                 toast.promise(
