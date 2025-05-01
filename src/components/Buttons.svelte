@@ -336,16 +336,6 @@
                     >
                         Answer Sheet Template
                     </MenuItem>
-                    <!-- <div
-                        class="border-t my-1 border-gray-600"
-                        aria-hidden={true}
-                    ></div>
-                    <MenuItem
-                        onClick={async () =>
-                            toast.promise(import_problem(), DEFAULT_TOAST_DATA)}
-                    >
-                        Import Problem Template
-                    </MenuItem> -->
                 </Dropdown>
 
                 <div class="flex items-center space-x-2">
@@ -525,21 +515,6 @@
                         >
                             Answer Sheet Template
                         </MenuItem>
-                        <!-- <div
-                            class="border-t my-1 border-gray-600"
-                            aria-hidden={true}
-                        ></div>
-                        <MenuItem
-                            onClick={() => {
-                                toast.promise(
-                                    import_problem(),
-                                    DEFAULT_TOAST_DATA
-                                )
-                                isMobileMenuOpen = false
-                            }}
-                        >
-                            Import Problem Template
-                        </MenuItem> -->
                     </div>
                 </MobileDropdown>
 
