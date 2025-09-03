@@ -25,24 +25,24 @@ end
 -- Main function to generate the TeX content
 local function generate_exam_content()
     local specs = {
-        { id = 'problem1', args = { 5, 8 } },
-        { id = 'problem1', args = { 7, function() return R(10, 15) end } },
-        { id = 'problem2', args = { 3, function() return R(4, 9) end } },
+        { id = 'problem1', args = { 5, 8, "5cm" } },
+        { id = 'problem1', args = { 7, function() return R(10, 15) end }, nil },
+        { id = 'problem2', args = { 3, function() return R(4, 9) end },   nil },
         {
             id = 'problem3',
             args = { function() return R(2, 9) end,
                 function() return R(1, 9) end,
-                function() return R(10, 20) end }
+                function() return R(10, 20) end, nil }
         },
         {
             id = 'problem4',
             args = { function() return R(30, 60) end,
                 function() return R(10, 30) end,
-                function() return R(2, 4) end }
+                function() return R(2, 4) end, nil }
         },
-        { id = 'problem5', args = { 5, 3 } },
-        { id = 'problem3', args = { 2, 5, 17 } },
-        { id = 'problem2', args = { function() return R(6, 12) end, 11 } },
+        { id = 'problem5', args = { 5, 3, nil } },
+        { id = 'problem3', args = { 2, 5, 17, nil } },
+        { id = 'problem2', args = { function() return R(6, 12) end, 11 }, nil },
     }
 
     local output_parts = {} -- A list to hold the TeX for each problem
