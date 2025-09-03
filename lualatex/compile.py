@@ -68,6 +68,7 @@ def main():
     # Step 6: Clean up temporary files
     print("\n--- Cleaning up ---")
     extensions_to_clean = [".aux", ".log", ".out", ".texinc", "_build_exam.tex"]
+    # extensions_to_clean = [".aux", ".log", ".out", "_build_exam.tex"]
     for ext in extensions_to_clean:
         filename = TEMP_TEX_FILE.replace(".tex", ext) if ext != ".texinc" and ext != "_build_exam.tex" else ext.replace("_build_exam.tex", TEMP_TEX_FILE) if ext == "_build_exam.tex" else ext
         
