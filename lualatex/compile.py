@@ -4,6 +4,7 @@ import subprocess
 import sys
 
 # --- Configuration ---
+CONFIG_GENERATOR = "config_generator.py"
 LUA_SCRIPT = "exam_builder.lua"
 TEMPLATE_TEX = "main.tex"
 GENERATED_CONTENT = "exam_problems.texinc"
@@ -31,6 +32,8 @@ def run_command(command, description):
         sys.exit(1)
 
 def main():
+    run_command(["python3", CONFIG_GENERATOR], "Generating Lua config from YAML")
+
     # Step 1: Run the Lua script to generate the problem content
     run_command(["lua", LUA_SCRIPT], "Generating TeX problems with Lua")
 
