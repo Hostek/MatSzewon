@@ -1,16 +1,17 @@
--- problem 3: solve linear equation ax + b = c
--- expects integers a, b, c with a \neq 0
-function problemStatement_problem3(a, b, c)
-    return string.format([[Solve for $x$: $%d x + %d = %d$.]], a, b, c)
+function problemStatement_problem3(a, b, c, space)
+    local stmt = string.format("Solve for $x$: $%dx + %d = %d$.", a, b, c)
+    if space and space ~= "" then
+        stmt = stmt .. "\n\n\\vspace*{" .. space .. "}"
+    end
+    return stmt
 end
 
+-- The ans_ function remains unchanged.
 function ans_problem3(a, b, c)
-    -- x = (c - b) / a (exact rational allowed)
     local num = (c - b)
     if num % a == 0 then
         return tostring(num // a)
     else
-        -- return as a simplified fraction
         local function gcd(x, y)
             while y ~= 0 do x, y = y, x % y end
             return math.abs(x)
