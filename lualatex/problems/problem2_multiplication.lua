@@ -1,11 +1,24 @@
-function problemStatement_problem2(a, b, space)
-    local stmt = string.format("Compute $%d \\times %d$.", a, b)
-    if space and space ~= "" then
-        stmt = stmt .. "\n\n\\vspace*{" .. space .. "}"
-    end
-    return stmt
+-- File: problems/problem2_multiplication.lua
+
+-- Import the base class
+local Problem = require('problem_base')
+
+-- Create the MultiplicationProblem CLASS that inherits from Problem
+local MultiplicationProblem = {}
+MultiplicationProblem.__index = MultiplicationProblem
+setmetatable(MultiplicationProblem, { __index = Problem })
+
+-- Implement the required method for the statement
+function MultiplicationProblem:get_statement_text()
+    local a, b = table.unpack(self.params)
+    return string.format("Compute $%d \\times %d$.", a, b)
 end
 
-function ans_problem2(a, b)
+-- Implement the answer method
+function MultiplicationProblem:get_answer_text()
+    local a, b = table.unpack(self.params)
     return tostring(a * b)
 end
+
+-- Export the new class
+return MultiplicationProblem
