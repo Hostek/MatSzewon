@@ -1,0 +1,67 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=1in,headheight=45pt]{geometry} % Increased headheight for the new header
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{hyperref}
+
+% ---------- Custom Commands ----------
+% A command for a fill-in-the-blank line
+\newcommand{\fillin}[2]{\textbf{#1:}\ \rule{#2}{0.4pt}}
+
+\newcommand{\problempts}[1]{\hfill\normalsize\textit{[\,#1 pts\,]}}
+
+% ---------- Header / Footer Setup ----------
+\pagestyle{fancy}
+\fancyhf{} % Clear all header and footer fields
+
+% Define the header content
+\fancyhead[L]{%
+  \begin{tabular}{@{}l@{}} % Use a tabular for clean vertical alignment
+    \fillin{Name}{7cm} \\
+    \fillin{Class}{4.5cm} \hspace{1cm} \fillin{Date}{3.5cm}
+  \end{tabular}%
+}
+\fancyhead[R]{%
+  \begin{tabular}{|l|} % A framed box for the grade
+  \hline
+  \textbf{Grade:} \\
+  \hspace{3cm} \\
+  \hline
+  \end{tabular}%
+}
+
+% Define the footer content
+\fancyfoot[C]{Page\ \thepage\ of\ \pageref{LastPage}}
+
+% Rules
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+
+% ---------- Problem formatting ----------
+\newcounter{problemctr}
+\newenvironment{problem}{%
+  \par
+  \refstepcounter{problemctr}%
+  \vspace{0.75em}\noindent\textbf{Problem~\theproblemctr.}\ \itshape
+}{\par\vspace{1em}}
+
+
+% --- NO TITLE PAGE ---
+% We removed \title, \author, \date, \maketitle
+% The header serves this purpose now.
+
+\begin{document}
+
+% The body of the document is now just the problems.
+% The header and footer will appear on every page automatically.
+
+% [BEGIN EXAM PROBLEMS]
+% The Python script will replace this section.
+% [END EXAM PROBLEMS]
+
+\end{document}

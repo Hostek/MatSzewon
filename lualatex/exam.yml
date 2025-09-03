@@ -1,0 +1,102 @@
+# File: exam.yml (Updated)
+
+# =======================================================
+#         Exam Configuration File for Teachers
+# =======================================================
+#
+# Instructions:
+# 1. Edit the 'title' and 'author'.
+# 2. For each problem, the 'type' must be the exact Lua module path
+#    (e.g., 'problems.problem1_addition').
+# 3. Specify 'count', 'points', and randomization parameters.
+#
+
+title: "Advanced Mathematics Final Exam"
+author: "The Exam Generation System"
+
+problems:
+    - type: problems.problem1_addition
+      count: 2
+      points: 1
+      space_for_answer: "3cm"
+      parameters:
+          - random_int: [100, 999]
+          - random_int: [100, 999]
+
+    - type: problems.problem2_multiplication
+      count: 2
+      points: 1
+      space_for_answer: "3cm"
+      parameters:
+          - random_int: [10, 25]
+          - random_int: [5, 15]
+
+    - type: problems.problem3_linear
+      count: 2
+      points: 2
+      space_for_answer: "4cm"
+      parameters:
+          - random_int: [2, 9]
+          - random_int: [1, 10]
+          - random_int: [11, 50]
+
+    - type: problems.problem4_longword
+      count: 1
+      points: 5
+      space_for_answer: "7cm"
+      parameters:
+          - random_int: [3, 6]
+          - random_int: [8, 12]
+          - random_int: [2, 4]
+
+    - type: problems.problem5_combinatorics
+      count: 1
+      points: 3
+      space_for_answer: "4cm"
+      parameters:
+          - random_int: [5, 8]
+          - random_int: [2, 5]
+
+    - type: problems.problem6_digit_combinatorics
+      count: 1
+      points: 4
+      space_for_answer: "2cm"
+      parameters:
+          - value: 0
+
+    - type: problems.problem7_mean_scaling
+      count: 1
+      points: 3
+      space_for_answer: "2cm"
+      parameters:
+          - random_int: [10, 20]
+          - random_int: [2, 4]
+          - random_int: [3, 5]
+
+    - type: problems.problem8_probability
+      count: 1
+      points: 5
+      space_for_answer: "6cm"
+      parameters:
+          - value: [-5, 5]
+          - random_int: [5, 7]
+          - value: [-5, 5]
+          - random_int: [5, 7]
+
+    - type: problems.problem9_geometry
+      count: 1
+      points: 3
+      space_for_answer: "5cm"
+      parameters:
+          - random_int: [3, 15]
+          - random_int: [4, 20]
+
+    - type: problems.problem10_quadratic
+      count: 1
+      points: 2
+      space_for_answer: "2cm"
+      parameters:
+          - random_int: [1, 5]
+          - random_int: [-5, 5]
+          - random_int: [-10, 10]
+          - random_int: [-3, 3]

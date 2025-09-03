@@ -1,0 +1,41 @@
+% File: ans.tex
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=1in,headheight=45pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{hyperref}
+
+% ---------- Custom Commands ----------
+\newcommand{\problempts}[1]{\hfill\normalsize\textit{[\,#1 pts\,]}}
+
+% ---------- Header / Footer Setup ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\huge\textbf{ANSWER KEY}}
+\fancyhead[R]{\bfseries Mathematics Midterm Examination} % Or get from YAML later
+\fancyfoot[C]{Page\ \thepage\ of\ \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ---------- Problem formatting (for answers) ----------
+\newcounter{problemctr}
+\newenvironment{problem}{%
+  \par
+  \refstepcounter{problemctr}%
+  % For the answer key, we make the problem number stand out more.
+  \vspace{1em}\noindent\textbf{Answer to Problem~\theproblemctr.}
+}{\par\vspace{1em}\hrulefill} % Add a rule after each answer for clarity.
+
+
+\begin{document}
+
+% The body of the document contains the answers.
+% [BEGIN EXAM PROBLEMS]
+% The Python script will replace this section with the answers.
+% [END EXAM PROBLEMS]
+
+\end{document}
