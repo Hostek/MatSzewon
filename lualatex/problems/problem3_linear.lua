@@ -1,13 +1,22 @@
-function problemStatement_problem3(a, b, c, space)
-    local stmt = string.format("Solve for $x$: $%dx + %d = %d$.", a, b, c)
-    if space and space ~= "" then
-        stmt = stmt .. "\n\n\\vspace*{" .. space .. "}"
-    end
-    return stmt
+-- File: problems/problem3_linear.lua
+
+-- Import the base class
+local Problem = require('problem_base')
+
+-- Create the LinearProblem CLASS that inherits from Problem
+local LinearProblem = {}
+LinearProblem.__index = LinearProblem
+setmetatable(LinearProblem, {__index = Problem})
+
+-- Implement the required method for the statement
+function LinearProblem:get_statement_text()
+    local a, b, c = table.unpack(self.params)
+    return string.format("Solve for $x$: $%dx + %d = %d$.", a, b, c)
 end
 
--- The ans_ function remains unchanged.
-function ans_problem3(a, b, c)
+-- Implement the answer method
+function LinearProblem:get_answer_text()
+    local a, b, c = table.unpack(self.params)
     local num = (c - b)
     if num % a == 0 then
         return tostring(num // a)
@@ -17,6 +26,9 @@ function ans_problem3(a, b, c)
             return math.abs(x)
         end
         local g = gcd(num, a)
-        return string.format("%d/%d", num / g, a / g)
+        return string.format("$%d/%d$", num / g, a / g)
     end
 end
+
+-- Export the new class
+return LinearProblem
