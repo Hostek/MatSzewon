@@ -1,42 +1,53 @@
--- File: problem_base.lua
+-- File: problem_base.lua (Updated)
 
 -- Define the Problem base "class"
 local Problem = {}
-Problem.__index =
-Problem                   -- This is the magic for inheritance: if a key is not in an instance, look for it in the class table.
+Problem.__index = Problem
 
 -- The "constructor" for our class.
--- It takes a table of parameters for the problem.
 function Problem:new(params)
     local instance = {}
-    instance.params = params or {} -- Store the parameters
-    setmetatable(instance, self)   -- Make it an "instance" of this class
+    instance.params = params or {}
+    setmetatable(instance, self)
     return instance
 end
 
--- This is a "virtual" method. Subclasses MUST implement it.
+-- "Virtual" method for the problem statement text.
 function Problem:get_statement_text()
     error("Subclass must implement get_statement_text()")
 end
 
--- This is a "virtual" method for the answer key.
+-- "Virtual" method for the answer key text.
 function Problem:get_answer_text()
     error("Subclass must implement get_answer_text()")
 end
 
--- This is the common logic that was repetitive before.
--- It calls the specific implementation and adds the spacing.
-function Problem:render_statement(space)
-    -- 1. Get the core text from the subclass
-    local stmt = self:get_statement_text()
+-- This is the common rendering logic, now with points and spacing.
+function Problem:render_statement(spec)
+    -- spec is now a table, e.g., { space = '5cm', points = 3 }
+    local space = spec and spec.space or nil
+    local points = spec and spec.points or nil
 
-    -- 2. Add the optional spacing (common logic)
-    if space and space ~= "" then
-        stmt = stmt .. "\n\n\\vspace*{" .. space .. "}"
+    -- 1. Get the core text from the subclass
+    local core_stmt = self:get_statement_text()
+
+    -- 2. Construct the points label if provided
+    local points_label = ""
+    if points and points > 0 then
+        -- We'll use a LaTeX command to handle the formatting.
+        points_label = string.format("\\problempts{%d}", points)
     end
 
-    -- 3. Return the final, complete string
-    return stmt
+    -- 3. Combine the problem statement and the points label
+    local full_stmt = core_stmt .. points_label
+
+    -- 4. Add the optional spacing for the answer
+    if space and space ~= "" then
+        full_stmt = full_stmt .. "\n\n\\vspace*{" .. space .. "}"
+    end
+
+    -- 5. Return the final, complete string
+    return full_stmt
 end
 
 return Problem
