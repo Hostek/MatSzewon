@@ -12,7 +12,7 @@ local function shuffle_table(t)
     return t
 end
 
-local function eval_args(func_table)
+local function eval_arg_funcs(func_table)
     local out = {}
     for i, func in ipairs(func_table or {}) do
         out[i] = func()
@@ -20,29 +20,60 @@ local function eval_args(func_table)
     return out
 end
 
-local function generate_exam_content()
-    -- 1. Load the spec definitions from the auto-generated file.
-    local specs = require('exam_config')
+-- Main function to orchestrate the entire generation process.
+local function main()
+    -- STAGE 1: INSTANTIATION
+    -- Load the exam structure and create all problem objects with "frozen" random values.
 
-    -- 2. Shuffle the entire list of problems for random order.
+    local specs = require('exam_config')
     shuffle_table(specs)
 
-    -- 3. Render the problems into TeX code.
-    local output_parts = {}
+    local problem_instances = {}
     for i, spec in ipairs(specs) do
         local ProblemClass = require(spec.class)
-        local final_args = eval_args(spec.args)
-        local problem_instance = ProblemClass:new(final_args)
-        local stmt = problem_instance:render_statement(spec)
-        table.insert(output_parts, '\\begin{problem}\n' .. stmt .. '\n\\end{problem}\n')
+        -- Evaluate the random functions ONCE to get the fixed parameters.
+        local final_args = eval_arg_funcs(spec.args)
+        -- Create the object.
+        local instance = ProblemClass:new(final_args)
+        -- Store the instance AND its spec data (for points/space) together.
+        table.insert(problem_instances, { instance = instance, spec = spec })
     end
 
-    return table.concat(output_parts, '\n')
+    -- STAGE 2: RENDER PROBLEM STATEMENTS
+    local statement_parts = {}
+    for _, data in ipairs(problem_instances) do
+        -- Use the stored instance and spec to render the statement.
+        local stmt = data.instance:render_statement(data.spec)
+        table.insert(statement_parts, '\\begin{problem}\n' .. stmt .. '\n\\end{problem}\n')
+    end
+
+    -- Write the exam problems file.
+    local problems_outfile = io.open("exam_problems.texinc", "w")
+    problems_outfile:write(table.concat(statement_parts, '\n'))
+    problems_outfile:close()
+    print("Successfully generated exam_problems.texinc")
+
+    -- STAGE 3: RENDER ANSWER KEY
+    local answer_parts = {}
+    for _, data in ipairs(problem_instances) do
+        -- Use the SAME instance to get the answer text.
+        local ans_text = data.instance:get_answer_text()
+
+        -- Format the answer. We'll include the points for reference.
+        local points_label = ""
+        if data.spec.points and data.spec.points > 0 then
+            points_label = string.format("\\problempts{%s}", tostring(data.spec.points))
+        end
+
+        table.insert(answer_parts, '\\begin{problem}\n' .. ans_text .. points_label .. '\n\\end{problem}\n')
+    end
+
+    -- Write the answer key file.
+    local answers_outfile = io.open("exam_answers.texinc", "w")
+    answers_outfile:write(table.concat(answer_parts, '\n'))
+    answers_outfile:close()
+    print("Successfully generated exam_answers.texinc")
 end
 
-local exam_tex = generate_exam_content()
-local outfile = io.open("exam_problems.texinc", "w")
-outfile:write(exam_tex)
-outfile:close()
-
-print("Successfully generated exam_problems.texinc from config.")
+-- Run the main function.
+main()
