@@ -1,4 +1,4 @@
-# File: compile.py
+# File: compile.py (Updated)
 import os
 import subprocess
 import sys
@@ -6,10 +6,18 @@ import sys
 # --- Configuration ---
 CONFIG_GENERATOR = "config_generator.py"
 LUA_SCRIPT = "exam_builder.lua"
-TEMPLATE_TEX = "main.tex"
-GENERATED_CONTENT = "exam_problems.texinc"
-TEMP_TEX_FILE = "_build_exam.tex"
-PDF_NAME = "generated_exam.pdf"
+
+# Exam file configurations
+EXAM_TEMPLATE_TEX = "main.tex"
+GENERATED_EXAM_CONTENT = "exam_problems.texinc"
+TEMP_EXAM_TEX_FILE = "_build_exam.tex"
+FINAL_EXAM_PDF_NAME = "generated_exam.pdf"
+
+# Answer key file configurations
+ANSWER_TEMPLATE_TEX = "ans.tex"
+GENERATED_ANSWERS_CONTENT = "exam_answers.texinc"
+TEMP_ANSWERS_TEX_FILE = "_build_answers.tex"
+FINAL_ANSWERS_PDF_NAME = "generated_exam_answers.pdf"
 
 BEGIN_MARKER = "% [BEGIN EXAM PROBLEMS]"
 END_MARKER = "% [END EXAM PROBLEMS]"
@@ -18,10 +26,8 @@ def run_command(command, description):
     """Runs a command and checks for errors."""
     print(f"--- {description} ---")
     try:
-        # For Python 3.7+ use capture_output=True, text=True
-        # For older Python, use stdout=subprocess.PIPE, stderr=subprocess.PIPE
-        result = subprocess.run(command, check=True, capture_output=True, text=True)
-        print(result.stdout)
+        result = subprocess.run(command, check=True, capture_output=True, text=True, encoding='utf-8')
+        # print(result.stdout) # Uncomment for verbose output from commands
     except FileNotFoundError:
         print(f"Error: Command '{command[0]}' not found. Is it installed and in your PATH?")
         sys.exit(1)
@@ -31,64 +37,80 @@ def run_command(command, description):
         print(e.stderr)
         sys.exit(1)
 
-def main():
-    run_command(["python3", CONFIG_GENERATOR], "Generating Lua config from YAML")
+def build_pdf(template_file, content_file, temp_file, final_pdf_name):
+    """Generic function to build a PDF from a template and content."""
+    print(f"\n=== Building {final_pdf_name} ===")
+    
+    if not os.path.exists(template_file):
+        print(f"Error: Template file '{template_file}' not found. Skipping build.")
+        return
 
-    # Step 1: Run the Lua script to generate the problem content
-    run_command(["lua", LUA_SCRIPT], "Generating TeX problems with Lua")
-
-    # Step 2: Read the template and the generated content
-    print("\n--- Reading template and generated content ---")
-    with open(TEMPLATE_TEX, "r", encoding="utf-8") as f:
+    # Read template and content
+    with open(template_file, "r", encoding="utf-8") as f:
         template_content = f.read()
-    with open(GENERATED_CONTENT, "r", encoding="utf-8") as f:
+    with open(content_file, "r", encoding="utf-8") as f:
         problem_content = f.read()
     
-    # Step 3: Inject the content into the template
+    # Inject content into the template
     start_index = template_content.find(BEGIN_MARKER)
     end_index = template_content.find(END_MARKER)
 
     if start_index == -1 or end_index == -1:
-        print(f"Error: Could not find markers '{BEGIN_MARKER}' and '{END_MARKER}' in {TEMPLATE_TEX}")
-        sys.exit(1)
+        print(f"Error: Could not find markers in {template_file}")
+        return
         
     final_tex = (
-        template_content[:start_index] + 
-        problem_content + 
-        template_content[end_index + len(END_MARKER):]
+        template_content[:start_index + len(BEGIN_MARKER)] + "\n" +
+        problem_content + "\n" +
+        template_content[end_index:]
     )
 
-    # Step 4: Write the final, complete TeX file
-    with open(TEMP_TEX_FILE, "w", encoding="utf-8") as f:
+    # Write the final, complete TeX file
+    with open(temp_file, "w", encoding="utf-8") as f:
         f.write(final_tex)
-    print(f"Created temporary file: {TEMP_TEX_FILE}")
+    print(f"Created temporary file: {temp_file}")
 
-    # Step 5: Compile the final TeX file with XeLaTeX
-    # We run it twice to ensure all references (like LastPage) are correct.
-    run_command(["xelatex", "-interaction=nonstopmode", TEMP_TEX_FILE], "Compiling with XeLaTeX (Pass 1)")
-    run_command(["xelatex", "-interaction=nonstopmode", TEMP_TEX_FILE], "Compiling with XeLaTeX (Pass 2)")
+    # Compile the final TeX file twice
+    run_command(["xelatex", "-interaction=nonstopmode", temp_file], f"Compiling {temp_file} (Pass 1)")
+    run_command(["xelatex", "-interaction=nonstopmode", temp_file], f"Compiling {temp_file} (Pass 2)")
+
+    # Rename the final PDF
+    final_pdf_temp_name = temp_file.replace(".tex", ".pdf")
+    if os.path.exists(final_pdf_temp_name):
+        if os.path.exists(final_pdf_name):
+            os.remove(final_pdf_name)
+        os.rename(final_pdf_temp_name, final_pdf_name)
+        print(f"Success! Final PDF created: {final_pdf_name}")
+
+
+def main():
+    # Step 1: Generate Lua config from YAML
+    run_command(["python3", CONFIG_GENERATOR], "Generating Lua config from YAML")
+
+    # Step 2: Run Lua script to generate BOTH problems and answers .texinc files
+    run_command(["lua", LUA_SCRIPT], "Generating TeX content for exam and answers")
+
+    # Step 3: Build the main exam PDF
+    build_pdf(EXAM_TEMPLATE_TEX, GENERATED_EXAM_CONTENT, TEMP_EXAM_TEX_FILE, FINAL_EXAM_PDF_NAME)
     
-    # Step 6: Clean up temporary files
+    # Step 4: Build the answer key PDF
+    build_pdf(ANSWER_TEMPLATE_TEX, GENERATED_ANSWERS_CONTENT, TEMP_ANSWERS_TEX_FILE, FINAL_ANSWERS_PDF_NAME)
+    
+    # Step 5: Clean up all temporary files
     print("\n--- Cleaning up ---")
-    extensions_to_clean = [".aux", ".log", ".out", ".texinc", "_build_exam.tex"]
-    # extensions_to_clean = [".aux", ".log", ".out", "_build_exam.tex"]
-    for ext in extensions_to_clean:
-        filename = TEMP_TEX_FILE.replace(".tex", ext) if ext != ".texinc" and ext != "_build_exam.tex" else ext.replace("_build_exam.tex", TEMP_TEX_FILE) if ext == "_build_exam.tex" else ext
-        
-        # Adjust filename logic for the specific temp files
-        if ext == ".texinc": filename = GENERATED_CONTENT
-        elif ext == "_build_exam.tex": filename = TEMP_TEX_FILE
-        else: filename = TEMP_TEX_FILE.replace(".tex", ext)
+    files_to_clean = [
+        "exam_config.lua", GENERATED_EXAM_CONTENT, GENERATED_ANSWERS_CONTENT,
+        TEMP_EXAM_TEX_FILE, TEMP_ANSWERS_TEX_FILE,
+    ]
+    # Add associated build files like .log, .aux, etc.
+    for temp_base in [TEMP_EXAM_TEX_FILE, TEMP_ANSWERS_TEX_FILE]:
+        for ext in [".aux", ".log", ".out"]:
+            files_to_clean.append(temp_base.replace(".tex", ext))
 
+    for filename in files_to_clean:
         if os.path.exists(filename):
             os.remove(filename)
             print(f"Removed {filename}")
-
-    # Rename the final PDF
-    final_pdf_temp_name = TEMP_TEX_FILE.replace(".tex", ".pdf")
-    if os.path.exists(final_pdf_temp_name):
-        os.rename(final_pdf_temp_name, PDF_NAME)
-        print(f"Success! Final PDF created: {PDF_NAME}")
 
 
 if __name__ == "__main__":
