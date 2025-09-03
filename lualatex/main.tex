@@ -1,0 +1,40 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{hyperref}
+
+% ---------- Header / Footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textbf{Name:} \rule{6cm}{0.4pt} \hspace{1cm} \textbf{Class:} \rule{3.5cm}{0.4pt}}
+\fancyhead[R]{\textbf{Date:} \rule{3.5cm}{0.4pt}}
+\fancyfoot[C]{Page\ \thepage\ of\ \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ---------- Problem formatting ----------
+\newcounter{problemctr}
+\newenvironment{problem}{%
+  \par % This is still good practice for robustness
+  \refstepcounter{problemctr}%
+  \vspace{0.75em}\noindent\textbf{Problem~\theproblemctr.}\ \itshape
+}{\par\vspace{1em}}
+
+
+\title{\Large Generated Exam}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+% [BEGIN EXAM PROBLEMS]
+% The Python script will replace this section.
+% [END EXAM PROBLEMS]
+
+\end{document}
