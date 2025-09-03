@@ -1,5 +1,6 @@
 # File: config_generator.py (Updated)
 import sys
+import argparse
 
 try:
     import yaml
@@ -26,10 +27,10 @@ def format_lua_value(val):
         return "nil"
     return str(val)
 
-def generate_lua_config():
+def generate_lua_config(config_file):
     """Reads the YAML config and generates a Lua file for the exam builder."""
     print(f"--- Reading configuration from {YAML_CONFIG_FILE} ---")
-    with open(YAML_CONFIG_FILE, 'r', encoding='utf-8') as f:
+    with open(config_file, 'r', encoding='utf-8') as f:
         config = yaml.safe_load(f)
 
     lua_specs = []
@@ -79,4 +80,11 @@ return {{
     print(f"Successfully generated {LUA_OUTPUT_FILE}")
 
 if __name__ == "__main__":
-    generate_lua_config()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--config', required=True, help="Path to the input YAML file.")
+    args = parser.parse_args()
+    
+    # Define LUA_OUTPUT_FILE here as it's a constant
+    LUA_OUTPUT_FILE = "exam_config.lua"
+
+    generate_lua_config(args.config)
