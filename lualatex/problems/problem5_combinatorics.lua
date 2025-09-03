@@ -1,9 +1,11 @@
--- problem 5: simple permutations without repetition
--- n: number of distinct letters available; k: word length (k <= n)
-function problemStatement_problem5(n, k)
-    return string.format(
-    [[How many distinct %d-letter strings can be formed using letters from a set of %d distinct letters, if no letter may be repeated?]],
+function problemStatement_problem5(n, k, space)
+    local stmt = string.format(
+        "How many distinct %d-letter strings can be formed using letters from a set of %d distinct letters, if no letter may be repeated?",
         k, n)
+    if space and space ~= "" then
+        stmt = stmt .. "\n\n\\vspace*{" .. space .. "}"
+    end
+    return stmt
 end
 
 function ans_problem5(n, k)
