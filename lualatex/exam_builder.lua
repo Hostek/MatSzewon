@@ -1,19 +1,11 @@
 -- File: exam_builder.lua
 
--- Load all problem definitions first
-dofile('problems/problem1_addition.lua')
-dofile('problems/problem2_multiplication.lua')
-dofile('problems/problem3_linear.lua')
-dofile('problems/problem4_longword.lua')
-dofile('problems/problem5_combinatorics.lua')
+-- Note: We no longer need to load all problem files here.
+-- The 'require' function will handle it dynamically.
 
--- Seed RNG
 math.randomseed(os.time())
-
--- Helper for random integers
 function R(a, b) return math.random(a, b) end
 
--- Helper to evaluate function arguments
 local function eval_args(args)
     local out = {}
     for i, v in ipairs(args or {}) do
@@ -22,48 +14,45 @@ local function eval_args(args)
     return out
 end
 
--- Main function to generate the TeX content
 local function generate_exam_content()
+    -- The spec is now much more declarative and readable
     local specs = {
-        { id = 'problem1', args = { 5, 8, "5cm" } },
-        { id = 'problem1', args = { 7, function() return R(10, 15) end }, nil },
-        { id = 'problem2', args = { 3, function() return R(4, 9) end },   nil },
+        { class = 'problems.problem1_addition',       args = { 5, 8 },                           space = '3cm' },
+        { class = 'problems.problem1_addition',       args = { 7, function() return R(10, 15) end } }, -- No space
+        { class = 'problems.problem2_multiplication', args = { 3, function() return R(4, 9) end }, space = '3cm' },
+        { class = 'problems.problem3_linear',         args = { 2, 5, 17 },                       space = '4cm' },
         {
-            id = 'problem3',
-            args = { function() return R(2, 9) end,
-                function() return R(1, 9) end,
-                function() return R(10, 20) end, nil }
-        },
-        {
-            id = 'problem4',
+            class = 'problems.problem4_longword',
             args = { function() return R(30, 60) end,
                 function() return R(10, 30) end,
-                function() return R(2, 4) end, nil }
+                function() return R(2, 4) end },
+            space = '7cm'
         },
-        { id = 'problem5', args = { 5, 3, nil } },
-        { id = 'problem3', args = { 2, 5, 17, nil } },
-        { id = 'problem2', args = { function() return R(6, 12) end, 11 }, nil },
+        { class = 'problems.problem5_combinatorics', args = { 5, 3 }, space = '4cm' },
     }
 
-    local output_parts = {} -- A list to hold the TeX for each problem
+    local output_parts = {}
 
     for i, spec in ipairs(specs) do
-        local fn_name = 'problemStatement_' .. spec.id
-        local fn = _G[fn_name]
-        if not fn then
-            table.insert(output_parts, '\\par\\textbf{[Error]} Problem function ' .. fn_name .. ' not found.\\par\n')
-        else
-            local args = eval_args(spec.args)
-            local stmt = fn(table.unpack(args))
-            -- Use the standard 'problem' environment we defined in main.tex
-            table.insert(output_parts, '\\begin{problem}\n' .. stmt .. '\n\\end{problem}\n')
-        end
+        -- 1. Dynamically load the problem class
+        local ProblemClass = require(spec.class)
+
+        -- 2. Evaluate the arguments
+        local evaluated_args = eval_args(spec.args)
+
+        -- 3. Create an instance of the problem
+        local problem_instance = ProblemClass:new(evaluated_args)
+
+        -- 4. Render the statement using the common method from the base class
+        local stmt = problem_instance:render_statement(spec.space)
+
+        table.insert(output_parts, '\\begin{problem}\n' .. stmt .. '\n\\end{problem}\n')
     end
 
-    return table.concat(output_parts, '\n') -- Join all parts with newlines
+    return table.concat(output_parts, '\n')
 end
 
--- Execute the logic
+-- Execute the logic (no changes here)
 local exam_tex = generate_exam_content()
 local outfile = io.open("exam_problems.texinc", "w")
 outfile:write(exam_tex)
