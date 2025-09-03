@@ -1,37 +1,37 @@
+# File: exam.yml (Updated)
+
 # =======================================================
 #         Exam Configuration File for Teachers
 # =======================================================
 #
 # Instructions:
-# 1. Edit the 'title' and 'author' below.
-# 2. In the 'problems' section, list each type of problem you want.
-# 3. For each problem, specify the 'count' (how many) and 'points'.
-# 4. You can customize the random numbers by changing the [min, max] values.
+# 1. Edit the 'title' and 'author'.
+# 2. For each problem, the 'type' must be the exact Lua module path
+#    (e.g., 'problems.problem1_addition').
+# 3. Specify 'count', 'points', and randomization parameters.
 #
 
-title: "Mathematics Midterm Examination"
-author: "Your Name Here"
+title: "Advanced Mathematics Final Exam"
+author: "The Exam Generation System"
 
-# The list of problems to be included in the exam.
-# The script will generate 'count' instances of each type and then shuffle them all.
 problems:
-    - type: addition
+    - type: problems.problem1_addition
       count: 2
       points: 1
       space_for_answer: "3cm"
       parameters:
-          - random_int: [10, 99]
-          - random_int: [10, 99]
+          - random_int: [100, 999]
+          - random_int: [100, 999]
 
-    - type: multiplication
+    - type: problems.problem2_multiplication
       count: 2
       points: 1
       space_for_answer: "3cm"
       parameters:
-          - random_int: [2, 12]
-          - random_int: [2, 12]
+          - random_int: [10, 25]
+          - random_int: [5, 15]
 
-    - type: linear_equation
+    - type: problems.problem3_linear
       count: 2
       points: 2
       space_for_answer: "4cm"
@@ -40,63 +40,63 @@ problems:
           - random_int: [1, 10]
           - random_int: [11, 50]
 
-    - type: long_word_problem
+    - type: problems.problem4_longword
       count: 1
       points: 5
       space_for_answer: "7cm"
       parameters:
-          - random_int: [3, 6] # Speed 1
-          - random_int: [8, 12] # Speed 2
-          - random_int: [2, 4] # Time 1
+          - random_int: [3, 6]
+          - random_int: [8, 12]
+          - random_int: [2, 4]
 
-    - type: combinatorics
+    - type: problems.problem5_combinatorics
       count: 1
       points: 3
       space_for_answer: "4cm"
       parameters:
-          - random_int: [5, 8] # n
-          - random_int: [2, 5] # k (must be <= n, but we'll trust the user for simplicity)
+          - random_int: [5, 8]
+          - random_int: [2, 5]
 
-    - type: digit_combinatorics
+    - type: problems.problem6_digit_combinatorics
       count: 1
       points: 4
       space_for_answer: "2cm"
       parameters:
-          - value: 0 # The digit to count
+          - value: 0
 
-    - type: mean_scaling
+    - type: problems.problem7_mean_scaling
       count: 1
       points: 3
       space_for_answer: "2cm"
       parameters:
-          - random_int: [10, 20] # Initial mean
-          - random_int: [2, 4] # k1
-          - random_int: [3, 5] # k2
+          - random_int: [10, 20]
+          - random_int: [2, 4]
+          - random_int: [3, 5]
 
-    - type: probability
+    - type: problems.problem8_probability
       count: 1
       points: 5
       space_for_answer: "6cm"
       parameters:
-          - value: [-5, 5] # X range
-          - random_int: [5, 7] # X size
-          - value: [-5, 5] # Y range
-          - random_int: [5, 7] # Y size
+          - value: [-5, 5]
+          - random_int: [5, 7]
+          - value: [-5, 5]
+          - random_int: [5, 7]
 
-    - type: geometry
+    - type: problems.problem9_geometry
       count: 1
       points: 3
       space_for_answer: "5cm"
       parameters:
-          - random_int: [3, 15] # leg 1
-          - random_int: [4, 20] # leg 2
+          - random_int: [3, 15]
+          - random_int: [4, 20]
 
-    - type: quadratic_evaluation
+    - type: problems.problem10_quadratic
       count: 1
       points: 2
       space_for_answer: "2cm"
       parameters:
-          - random_int: [1, 5] # a
-          - random_int: [-5, 5] # b
-          - random_int: [-10, 10] # c
-          - random_int: [-3, 3] # x
+          - random_int: [1, 5]
+          - random_int: [-5, 5]
+          - random_int: [-10, 10]
+          - random_int: [-3, 3]
