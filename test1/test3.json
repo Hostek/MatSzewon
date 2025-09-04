@@ -1,0 +1,1701 @@
+{
+    "problems": [
+        {
+            "problem_statement": "JBCaJ35A625nxdlyBRUx: #0Bec | $x^2 = Yl$ |",
+            "id": "",
+            "answer": "FF2lPhyAcH",
+            "variables": [
+                {
+                    "var_name": "0Bec",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "QDe",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "RJS",
+                    "var_value": "9"
+                }
+            ]
+        },
+        {
+            "problem_statement": "AcoQQ43hwB78TWkyex3s: #EDUq | $x^2 = jS$ |",
+            "id": "",
+            "answer": "le4lDKE4fa",
+            "variables": [
+                {
+                    "var_name": "EDUq",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "Vrl",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "7K8",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "MLD",
+                    "var_value": "7"
+                }
+            ]
+        },
+        {
+            "problem_statement": "VlI1BsXs6EgI5DzKkYOj: #EiSE | $x^2 = PN$ |",
+            "id": "",
+            "answer": "gQyQNXMNkB",
+            "variables": [
+                {
+                    "var_name": "EiSE",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "Iba",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "mqf",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "e7y",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "8oy",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "1uQ",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "Toq",
+                    "var_value": "8"
+                }
+            ]
+        },
+        {
+            "problem_statement": "0kA066YZPfUsknAkyRrx: #eHZz | $x^2 = qT$ |",
+            "id": "",
+            "answer": "ytNSXrvkSn",
+            "variables": [
+                {
+                    "var_name": "eHZz",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "lBs",
+                    "var_value": "5"
+                }
+            ]
+        },
+        {
+            "problem_statement": "5EsSpxhBSR7ZD1SI5rdt: #1v5e | $x^2 = di$ |",
+            "id": "",
+            "answer": "qflocvG7nZ",
+            "variables": [
+                {
+                    "var_name": "1v5e",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "lOS",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "NB4",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "Gzy",
+                    "var_value": "8"
+                }
+            ]
+        },
+        {
+            "problem_statement": "kYi06VxImotO4WSf8PeH: #Pa5F | $x^2 = nv$ |",
+            "id": "",
+            "answer": "Ufk3M4BOaL",
+            "variables": [
+                {
+                    "var_name": "Pa5F",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "SQJ",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "Mf1",
+                    "var_value": "8"
+                }
+            ]
+        },
+        {
+            "problem_statement": "NllVPSjVR3USR5aT0vM0: #HVfV | $x^2 = X8$ |",
+            "id": "",
+            "answer": "R5h1ehCyQr",
+            "variables": [
+                {
+                    "var_name": "HVfV",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "T5y",
+                    "var_value": "4"
+                }
+            ]
+        },
+        {
+            "problem_statement": "c0w08TPIsZ7ai9duqyN6: #yotO | $x^2 = yL$ |",
+            "id": "",
+            "answer": "9bl2MFBKcV",
+            "variables": [
+                {
+                    "var_name": "yotO",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "kpE",
+                    "var_value": "3"
+                }
+            ]
+        },
+        {
+            "problem_statement": "mtovdWoA0Sbp3BDnZ4u4: #4t7O | $x^2 = xl$ |",
+            "id": "",
+            "answer": "ubGUhnz9on",
+            "variables": [
+                {
+                    "var_name": "4t7O",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "GNE",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "SMp",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "yye",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "rvF",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "Q6w",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "FyU",
+                    "var_value": "6"
+                }
+            ]
+        },
+        {
+            "problem_statement": "6OgOo4HM4SUt1emdU7v6: #qZgG | $x^2 = Jr$ |",
+            "id": "",
+            "answer": "kUP6TWtBcq",
+            "variables": [
+                {
+                    "var_name": "qZgG",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "ww7",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "QE8",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "jY0",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "zfg",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "fjv",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "to8",
+                    "var_value": "5"
+                }
+            ]
+        },
+        {
+            "problem_statement": "ObPtkq8pqU1G58Nc7pnW: #S2Sf | $x^2 = ue$ |",
+            "id": "",
+            "answer": "hbTgJlFYTC",
+            "variables": [
+                {
+                    "var_name": "S2Sf",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "PV8",
+                    "var_value": "7"
+                }
+            ]
+        },
+        {
+            "problem_statement": "uK4bnQXNxDRhQxMkzqpR: #hXzG | $x^2 = BM$ |",
+            "id": "",
+            "answer": "MTIwDUfHRr",
+            "variables": [
+                {
+                    "var_name": "hXzG",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "KgI",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "rug",
+                    "var_value": "8"
+                }
+            ]
+        },
+        {
+            "problem_statement": "Vks0UeVVvAG1vM4hTNko: #RSP8 | $x^2 = 8p$ |",
+            "id": "",
+            "answer": "3kuQpBLRDC",
+            "variables": [
+                {
+                    "var_name": "RSP8",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "1hW",
+                    "var_value": "7"
+                }
+            ]
+        },
+        {
+            "problem_statement": "vHmrJUXQj63rAxR4BbPp: #tgG7 | $x^2 = zt$ |",
+            "id": "",
+            "answer": "mFs8ogndBa",
+            "variables": [
+                {
+                    "var_name": "tgG7",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "K77",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "qBV",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "Q2y",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "AvA",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "2ly",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "igi",
+                    "var_value": "4"
+                }
+            ]
+        },
+        {
+            "problem_statement": "2VLTNdzt1QnQ47sadPoq: #F5Cu | $x^2 = UF$ |",
+            "id": "",
+            "answer": "EYV39H2n4J",
+            "variables": [
+                {
+                    "var_name": "F5Cu",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "Yx2",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "qdC",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "wYs",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "IOu",
+                    "var_value": "2"
+                }
+            ]
+        },
+        {
+            "problem_statement": "5eNqQBUONyZNC9rTqliL: #XkGn | $x^2 = vm$ |",
+            "id": "",
+            "answer": "3SqiKYmwkl",
+            "variables": [
+                {
+                    "var_name": "XkGn",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "xj9",
+                    "var_value": "9"
+                }
+            ]
+        },
+        {
+            "problem_statement": "5xxekWZ05TToBfm8o8Ce: #BjtF | $x^2 = n0$ |",
+            "id": "",
+            "answer": "tGOZcWvr61",
+            "variables": [
+                {
+                    "var_name": "BjtF",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "axi",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "8Uk",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "YXD",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "brg",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "E5L",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "7Mk",
+                    "var_value": "7"
+                }
+            ]
+        },
+        {
+            "problem_statement": "TUbRdCkjmBkmwIZ0X84J: #N3eP | $x^2 = Cr$ |",
+            "id": "",
+            "answer": "5I2CzO7F5C",
+            "variables": [
+                {
+                    "var_name": "N3eP",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "AOs",
+                    "var_value": "6"
+                }
+            ]
+        },
+        {
+            "problem_statement": "fMy80eyFLxthFHvzNzGm: #C3xF | $x^2 = 1X$ |",
+            "id": "",
+            "answer": "DTCnGa0Ojt",
+            "variables": [
+                {
+                    "var_name": "C3xF",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "QYs",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "7Kx",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "hkr",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "zvQ",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "AKu",
+                    "var_value": "1"
+                }
+            ]
+        },
+        {
+            "problem_statement": "cNod9pAZHEMC5MmLHMrm: #wK9Q | $x^2 = VF$ |",
+            "id": "",
+            "answer": "KYA4kgqpjd",
+            "variables": [
+                {
+                    "var_name": "wK9Q",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "pzS",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "z6M",
+                    "var_value": "7"
+                }
+            ]
+        },
+        {
+            "problem_statement": "zV05cf1WMu4QvOcTEeAj: #r1yD | $x^2 = G2$ |",
+            "id": "",
+            "answer": "ZkZcOJul0l",
+            "variables": [
+                {
+                    "var_name": "r1yD",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "6wh",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "QZd",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "5ql",
+                    "var_value": "1"
+                }
+            ]
+        },
+        {
+            "problem_statement": "V6bFzkD9HMnTOXE3CCj9: #Yg0O | $x^2 = bd$ |",
+            "id": "",
+            "answer": "EW6fOk84TS",
+            "variables": [
+                {
+                    "var_name": "Yg0O",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "xFM",
+                    "var_value": "6"
+                }
+            ]
+        },
+        {
+            "problem_statement": "TKBlyLkzgIcMIlDIdWJN: #ReZV | $x^2 = VF$ |",
+            "id": "",
+            "answer": "QNwoEwConf",
+            "variables": [
+                {
+                    "var_name": "ReZV",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "6Ry",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "fNN",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "QKj",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "mY9",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "cUO",
+                    "var_value": "5"
+                }
+            ]
+        },
+        {
+            "problem_statement": "aF5jnUQEIWkUv4CT89hE: #IMpu | $x^2 = vJ$ |",
+            "id": "",
+            "answer": "k3StHoqlQk",
+            "variables": [
+                {
+                    "var_name": "IMpu",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "BrZ",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "89l",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "7vt",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "Cur",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "63S",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "d18",
+                    "var_value": "5"
+                }
+            ]
+        },
+        {
+            "problem_statement": "3TCkYPq7vXygAQEmFByn: #tWHd | $x^2 = SG$ |",
+            "id": "",
+            "answer": "qjUGF4AOvi",
+            "variables": [
+                {
+                    "var_name": "tWHd",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "nkq",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "zJy",
+                    "var_value": "3"
+                }
+            ]
+        },
+        {
+            "problem_statement": "V2Cw3PFvLBYWZTQi6u06: #jDIx | $x^2 = nS$ |",
+            "id": "",
+            "answer": "ljn4WKAVqW",
+            "variables": [
+                {
+                    "var_name": "jDIx",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "xy9",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "QDi",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "HDH",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "3z8",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "uMI",
+                    "var_value": "6"
+                }
+            ]
+        },
+        {
+            "problem_statement": "T58LTv0vgBoJloMU9paW: #EaOK | $x^2 = aX$ |",
+            "id": "",
+            "answer": "iKQ6vbv9Vw",
+            "variables": [
+                {
+                    "var_name": "EaOK",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "GeG",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "KVB",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "xlR",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "r2e",
+                    "var_value": "8"
+                }
+            ]
+        },
+        {
+            "problem_statement": "I2fSZs0XcBUpjyPuGdfX: #a7V1 | $x^2 = 9H$ |",
+            "id": "",
+            "answer": "diuncJqZno",
+            "variables": [
+                {
+                    "var_name": "a7V1",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "wAJ",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "jWP",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "gY4",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "OZo",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "fzB",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "ccp",
+                    "var_value": "6"
+                }
+            ]
+        },
+        {
+            "problem_statement": "paa1sWglcSZvuaEGm7pF: #nq6l | $x^2 = x9$ |",
+            "id": "",
+            "answer": "U0EvmKAnz1",
+            "variables": [
+                {
+                    "var_name": "nq6l",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "1cU",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "MyF",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "319",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "Xr0",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "TRW",
+                    "var_value": "2"
+                }
+            ]
+        },
+        {
+            "problem_statement": "xajyvPMpURH62NU2ggF0: #N1yt | $x^2 = 59$ |",
+            "id": "",
+            "answer": "BkQKgCLJIa",
+            "variables": [
+                {
+                    "var_name": "N1yt",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "jZl",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "EPs",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "0hV",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "FiU",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "VDQ",
+                    "var_value": "9"
+                }
+            ]
+        },
+        {
+            "problem_statement": "3dF9alR3PlDpdpqrHk1F: #CBTH | $x^2 = vw$ |",
+            "id": "",
+            "answer": "EPztKeHzlN",
+            "variables": [
+                {
+                    "var_name": "CBTH",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "5AU",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "7gX",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "33r",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "bK6",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "9TS",
+                    "var_value": "9"
+                }
+            ]
+        },
+        {
+            "problem_statement": "wibj57nXiPqhIsukX4lc: #Ors2 | $x^2 = QK$ |",
+            "id": "",
+            "answer": "dHP4NPcggq",
+            "variables": [
+                {
+                    "var_name": "Ors2",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "9Ce",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "fvg",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "K78",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "MqO",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "F9O",
+                    "var_value": "9"
+                }
+            ]
+        },
+        {
+            "problem_statement": "YdXL95vqCBFJxQ5IMs7w: #fKPF | $x^2 = tO$ |",
+            "id": "",
+            "answer": "4e6WGOU1bR",
+            "variables": [
+                {
+                    "var_name": "fKPF",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "FYe",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "fGX",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "1vr",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "GpF",
+                    "var_value": "7"
+                }
+            ]
+        },
+        {
+            "problem_statement": "KNvc1B3VlYrmadtkYPeF: #FTLr | $x^2 = 5c$ |",
+            "id": "",
+            "answer": "09yJL8dKNg",
+            "variables": [
+                {
+                    "var_name": "FTLr",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "hRX",
+                    "var_value": "4"
+                }
+            ]
+        },
+        {
+            "problem_statement": "gxkQKd8k5oMlyZDl0X8X: #ELi3 | $x^2 = 0g$ |",
+            "id": "",
+            "answer": "jsoT29UoFJ",
+            "variables": [
+                {
+                    "var_name": "ELi3",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "CDS",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "USD",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "JY1",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "QFL",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "w3D",
+                    "var_value": "8"
+                }
+            ]
+        },
+        {
+            "problem_statement": "AH19NGBGARJLRuE4qxnQ: #UwXV | $x^2 = qz$ |",
+            "id": "",
+            "answer": "O2wmjRmGyN",
+            "variables": [
+                {
+                    "var_name": "UwXV",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "amW",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "mqx",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "Ru8",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "qxs",
+                    "var_value": "5"
+                }
+            ]
+        },
+        {
+            "problem_statement": "iDBzGAfXZQugVuIdPOoL: #wdes | $x^2 = EM$ |",
+            "id": "",
+            "answer": "7hwq5e8fFW",
+            "variables": [
+                {
+                    "var_name": "wdes",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "jG2",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "ZJD",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "7qX",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "CNE",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "l7Z",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "XHk",
+                    "var_value": "10"
+                }
+            ]
+        },
+        {
+            "problem_statement": "0yi3qGYbVN2HFMJeZTJB: #dxoR | $x^2 = E1$ |",
+            "id": "",
+            "answer": "PYM9ge0vCn",
+            "variables": [
+                {
+                    "var_name": "dxoR",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "bvS",
+                    "var_value": "2"
+                }
+            ]
+        },
+        {
+            "problem_statement": "YlqCkO1ipyQ1N6Ss8Hg6: #Lyvg | $x^2 = 2A$ |",
+            "id": "",
+            "answer": "YrfIduO75W",
+            "variables": [
+                {
+                    "var_name": "Lyvg",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "CHI",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "SpR",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "HU3",
+                    "var_value": "2"
+                }
+            ]
+        },
+        {
+            "problem_statement": "wN83Zr9JqA7WFu2ra2xB: #fbDo | $x^2 = BQ$ |",
+            "id": "",
+            "answer": "25TStcV0JF",
+            "variables": [
+                {
+                    "var_name": "fbDo",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "4VL",
+                    "var_value": "10"
+                }
+            ]
+        },
+        {
+            "problem_statement": "26HAb9egAbKa40ytO2da: #qNNT | $x^2 = 1t$ |",
+            "id": "",
+            "answer": "59i1zJa4zV",
+            "variables": [
+                {
+                    "var_name": "qNNT",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "atq",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "P2Q",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "jeJ",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "A0o",
+                    "var_value": "4"
+                }
+            ]
+        },
+        {
+            "problem_statement": "BcP07bNYh06ii56eichI: #BViW | $x^2 = oz$ |",
+            "id": "",
+            "answer": "mpOT4avNAL",
+            "variables": [
+                {
+                    "var_name": "BViW",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "NWi",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "MRr",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "iPq",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "qxi",
+                    "var_value": "2"
+                }
+            ]
+        },
+        {
+            "problem_statement": "lCap5RcIiicKekRqokin: #YZpU | $x^2 = 58$ |",
+            "id": "",
+            "answer": "C4dqXjfq2b",
+            "variables": [
+                {
+                    "var_name": "YZpU",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "i1I",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "suR",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "j6n",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "4px",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "0JA",
+                    "var_value": "9"
+                }
+            ]
+        },
+        {
+            "problem_statement": "UoR5aYUB4zQn0Vi92Y2J: #uVyx | $x^2 = PZ$ |",
+            "id": "",
+            "answer": "dWhwqSImno",
+            "variables": [
+                {
+                    "var_name": "uVyx",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "9S0",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "u1X",
+                    "var_value": "9"
+                }
+            ]
+        },
+        {
+            "problem_statement": "rzESqUNBS0z016ZtIcd0: #V0kV | $x^2 = Jh$ |",
+            "id": "",
+            "answer": "ObM8MX8DLi",
+            "variables": [
+                {
+                    "var_name": "V0kV",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "tuE",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "Eud",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "ygI",
+                    "var_value": "7"
+                }
+            ]
+        },
+        {
+            "problem_statement": "93MhtoIJn0bUBtgAXEa0: #w970 | $x^2 = LH$ |",
+            "id": "",
+            "answer": "ItulVyOkZM",
+            "variables": [
+                {
+                    "var_name": "w970",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "bs0",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "OzN",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "F74",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "aej",
+                    "var_value": "9"
+                }
+            ]
+        },
+        {
+            "problem_statement": "nq3xU10KP74CiKHEwAhH: #suJ0 | $x^2 = xu$ |",
+            "id": "",
+            "answer": "57yBAjjWiR",
+            "variables": [
+                {
+                    "var_name": "suJ0",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "egh",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "aVo",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "BLr",
+                    "var_value": "7"
+                }
+            ]
+        },
+        {
+            "problem_statement": "LAaOQavI6hFxFNZ5a859: #scO7 | $x^2 = v3$ |",
+            "id": "",
+            "answer": "ZbT5RNFEMn",
+            "variables": [
+                {
+                    "var_name": "scO7",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "vqu",
+                    "var_value": "7"
+                }
+            ]
+        },
+        {
+            "problem_statement": "r75xb2ro67iFBfkvnNWv: #0NJs | $x^2 = CM$ |",
+            "id": "",
+            "answer": "zjmFEClvuz",
+            "variables": [
+                {
+                    "var_name": "0NJs",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "vQm",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "BMS",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "PSG",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "JUn",
+                    "var_value": "5"
+                }
+            ]
+        },
+        {
+            "problem_statement": "qgmuzV7oILLUidY6J41g: #gzCz | $x^2 = ZY$ |",
+            "id": "",
+            "answer": "fkSwfL4Nw9",
+            "variables": [
+                {
+                    "var_name": "gzCz",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "G4V",
+                    "var_value": "3"
+                }
+            ]
+        },
+        {
+            "problem_statement": "PkhNjlpEnBDAqQ7gkFez: #V3aq | $x^2 = Cp$ |",
+            "id": "",
+            "answer": "PPjfdNnOs7",
+            "variables": [
+                {
+                    "var_name": "V3aq",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "QHQ",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "g5l",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "ePj",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "kLP",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "SU6",
+                    "var_value": "4"
+                }
+            ]
+        },
+        {
+            "problem_statement": "XNPawbyYCvvE62RAhnqN: #AqPJ | $x^2 = AO$ |",
+            "id": "",
+            "answer": "TgwaH3OlW0",
+            "variables": [
+                {
+                    "var_name": "AqPJ",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "i46",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "P0W",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "H1S",
+                    "var_value": "1"
+                }
+            ]
+        },
+        {
+            "problem_statement": "YPGzkL5A0nEgDv8gsyut: #47gy | $x^2 = rK$ |",
+            "id": "",
+            "answer": "b54Sy6WV0S",
+            "variables": [
+                {
+                    "var_name": "47gy",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "XwW",
+                    "var_value": "2"
+                }
+            ]
+        },
+        {
+            "problem_statement": "l3dDJYMgeUUmrnNpYTf4: #9vNa | $x^2 = cK$ |",
+            "id": "",
+            "answer": "d5v1Sc4ate",
+            "variables": [
+                {
+                    "var_name": "9vNa",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "ZcA",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "82Q",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "4ES",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "gHH",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "w8N",
+                    "var_value": "5"
+                }
+            ]
+        },
+        {
+            "problem_statement": "jBhw06A5rsF5YG7OEfVM: #rilR | $x^2 = 5q$ |",
+            "id": "",
+            "answer": "pET3g2d4SN",
+            "variables": [
+                {
+                    "var_name": "rilR",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "Grs",
+                    "var_value": "6"
+                }
+            ]
+        },
+        {
+            "problem_statement": "GJevhVrb7sOWNnhVPhst: #YAhU | $x^2 = 1x$ |",
+            "id": "",
+            "answer": "OWIcbnIFKw",
+            "variables": [
+                {
+                    "var_name": "YAhU",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "JVP",
+                    "var_value": "4"
+                }
+            ]
+        },
+        {
+            "problem_statement": "CrG4SxaycBtQCLmKEurx: #S1Bv | $x^2 = eL$ |",
+            "id": "",
+            "answer": "lAeguzJEvu",
+            "variables": [
+                {
+                    "var_name": "S1Bv",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "Q53",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "ypI",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "Rdf",
+                    "var_value": "2"
+                }
+            ]
+        },
+        {
+            "problem_statement": "TMXEHBbWs8kW1Nd470Kn: #W6ym | $x^2 = Sq$ |",
+            "id": "",
+            "answer": "VIsKXQzEio",
+            "variables": [
+                {
+                    "var_name": "W6ym",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "YCI",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "5Yx",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "skJ",
+                    "var_value": "3"
+                }
+            ]
+        },
+        {
+            "problem_statement": "XccSuUjefH6wiGHC18or: #KlBC | $x^2 = TY$ |",
+            "id": "",
+            "answer": "YzBQv7N3Ms",
+            "variables": [
+                {
+                    "var_name": "KlBC",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "n3F",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "NQp",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "ahk",
+                    "var_value": "10"
+                }
+            ]
+        },
+        {
+            "problem_statement": "UDmOedUj57sTMFk3SRTM: #HpaL | $x^2 = FD$ |",
+            "id": "",
+            "answer": "wJpozPX7Na",
+            "variables": [
+                {
+                    "var_name": "HpaL",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "gnE",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "NrZ",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "d79",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "Cot",
+                    "var_value": "10"
+                }
+            ]
+        },
+        {
+            "problem_statement": "DJsMydbpjlfKxxjutosf: #98Tl | $x^2 = BB$ |",
+            "id": "",
+            "answer": "7JK6n4zwpR",
+            "variables": [
+                {
+                    "var_name": "98Tl",
+                    "var_value": "6"
+                },
+                {
+                    "var_name": "kja",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "kWF",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "w2k",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "2u2",
+                    "var_value": "9"
+                }
+            ]
+        },
+        {
+            "problem_statement": "zEkhEcOH06x2HCL3DBxA: #qVeX | $x^2 = zP$ |",
+            "id": "",
+            "answer": "AhZbWSEOrg",
+            "variables": [
+                {
+                    "var_name": "qVeX",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "jK1",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "fnd",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "I1Z",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "l4Q",
+                    "var_value": "4"
+                },
+                {
+                    "var_name": "XEV",
+                    "var_value": "8"
+                }
+            ]
+        },
+        {
+            "problem_statement": "hBeSxArLPDNI6XoDcVWr: #mAuy | $x^2 = zJ$ |",
+            "id": "",
+            "answer": "zHW2NOEl6F",
+            "variables": [
+                {
+                    "var_name": "mAuy",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "dY0",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "thV",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "dfh",
+                    "var_value": "4"
+                }
+            ]
+        },
+        {
+            "problem_statement": "0zPfxNR2rzymOnCWMlsn: #hYfL | $x^2 = gK$ |",
+            "id": "",
+            "answer": "BLuufWIThs",
+            "variables": [
+                {
+                    "var_name": "hYfL",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "HpG",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "n5t",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "4Iz",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "RRH",
+                    "var_value": "9"
+                }
+            ]
+        },
+        {
+            "problem_statement": "TajvbykDZBIJrhk54CbL: #Zjw6 | $x^2 = VW$ |",
+            "id": "",
+            "answer": "YbRWto9ioT",
+            "variables": [
+                {
+                    "var_name": "Zjw6",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "cJd",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "71m",
+                    "var_value": "10"
+                }
+            ]
+        },
+        {
+            "problem_statement": "GMDAKgBtrH9xdJAe9jHb: #I8E3 | $x^2 = J7$ |",
+            "id": "",
+            "answer": "KcMxyHOB57",
+            "variables": [
+                {
+                    "var_name": "I8E3",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "kpI",
+                    "var_value": "10"
+                }
+            ]
+        },
+        {
+            "problem_statement": "5Hm9e1Y4YFRnAqjMveeW: #WVhO | $x^2 = 3u$ |",
+            "id": "",
+            "answer": "ukOSSLCSR0",
+            "variables": [
+                {
+                    "var_name": "WVhO",
+                    "var_value": "8"
+                },
+                {
+                    "var_name": "Yfn",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "tL0",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "NT5",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "OrR",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "Qx7",
+                    "var_value": "4"
+                }
+            ]
+        },
+        {
+            "problem_statement": "LukUImUNNuCrQW5SDC8U: #OPxF | $x^2 = Dr$ |",
+            "id": "",
+            "answer": "954XlifTli",
+            "variables": [
+                {
+                    "var_name": "OPxF",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "GQb",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "uhy",
+                    "var_value": "9"
+                },
+                {
+                    "var_name": "3Oy",
+                    "var_value": "2"
+                },
+                {
+                    "var_name": "ibC",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "oIc",
+                    "var_value": "1"
+                },
+                {
+                    "var_name": "KSt",
+                    "var_value": "1"
+                }
+            ]
+        },
+        {
+            "problem_statement": "ilmLHp97zJVUo2gy1llW: #p8CH | $x^2 = bZ$ |",
+            "id": "",
+            "answer": "Oh90Y86F9L",
+            "variables": [
+                {
+                    "var_name": "p8CH",
+                    "var_value": "7"
+                },
+                {
+                    "var_name": "C3l",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "hX7",
+                    "var_value": "10"
+                },
+                {
+                    "var_name": "8aM",
+                    "var_value": "5"
+                },
+                {
+                    "var_name": "Z8t",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "hIj",
+                    "var_value": "3"
+                },
+                {
+                    "var_name": "9pr",
+                    "var_value": "7"
+                }
+            ]
+        }
+    ],
+    "test_date": "\\today",
+    "test_name": "oUUmowIfqyNv",
+    "test_short_name": "24XExUm",
+    "template": "default",
+    "ans_sheet_template": "default",
+    "images": []
+}

@@ -1,13 +1,13 @@
 51. MatSzewon ;
+-> fix problem with ProblemForm
 -> important: Can Edit and show variables of a problem
 -> maybe add nice problem picker from available problems? (like some nice square grid?)
--> generate "test" but each student gets his own unique data (https://chat.deepseek.com/a/chat/s/58bfc458-d1e0-4c2b-a510-70fac5fa8430)
+-> generate "test" but each student gets his own unique data 
 -> add tips on how to use this tool
 	-> usage of $, @@, ran .
 	-> how to import images
 	-> maybe create basic db of problems?
 -> make app compatible for web (and maybe mobile with capacitor?)
--> say about lualatex
 
 ----- END MATSZEWON ----
 
